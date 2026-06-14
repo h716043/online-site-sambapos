@@ -1,0 +1,490 @@
+/* ─── Page Layout ──────────────────────────────────────────── */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.loadingWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.pageTitle {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin: 0 0 4px 0;
+}
+
+.pageSubtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.headerActions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.savedBtn {
+  background: var(--success, #10b981) !important;
+  border-color: var(--success, #10b981) !important;
+  color: #fff !important;
+}
+
+/* ─── Presets Banner ──────────────────────────────────────── */
+.presetsCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+
+.presetsTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.presetButtons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ─── Two-column editor layout ────────────────────────────── */
+.editorLayout {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 1060px) {
+  .editorLayout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── Left controls ───────────────────────────────────────── */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ─── Tabs Header ─────────────────────────────────────────── */
+.tabsHeader {
+  display: flex;
+  border-bottom: 2px solid var(--border);
+  background: var(--bg-card);
+  border-radius: 12px 12px 0 0;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  overflow: hidden;
+  flex-wrap: wrap;
+}
+
+.tabBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+  flex: 1;
+  justify-content: center;
+}
+
+.tabBtn:last-child {
+  border-right: none;
+}
+
+.tabBtn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.tabBtnActive {
+  background: var(--primary);
+  color: #fff;
+}
+
+.tabBtnActive:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ─── Card inside tab ─────────────────────────────────────── */
+.sectionTitle {
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+  color: var(--text-primary);
+}
+
+.subCard {
+  background: var(--bg-secondary, rgba(0,0,0,0.04));
+  border-radius: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+}
+
+.subCardTitle {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin: 0 0 12px 0;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+
+.fieldLabel {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.fieldHint {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+/* ─── Range input ─────────────────────────────────────────── */
+.rangeInput {
+  width: 100%;
+  accent-color: var(--primary);
+}
+
+/* ─── Radio group ─────────────────────────────────────────── */
+.radioGroup {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.radioLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+
+/* ─── Select grid ─────────────────────────────────────────── */
+.selectGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+/* ─── 2-col grid ──────────────────────────────────────────── */
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* ─── Logo Preview ────────────────────────────────────────── */
+.logoPreviewContainer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 8px;
+  background: var(--bg-secondary);
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.logoThumb {
+  height: 36px;
+  max-width: 80px;
+  object-fit: contain;
+}
+
+/* ─── Toggle switches ─────────────────────────────────────── */
+.toggleList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.toggleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  gap: 12px;
+}
+
+.toggleRow:last-child {
+  border-bottom: none;
+}
+
+.toggleLabel {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  user-select: none;
+  flex: 1;
+}
+
+.toggle {
+  width: 40px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--bg-input);
+  border: 1.5px solid var(--border);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  flex-shrink: 0;
+}
+
+.toggleOn {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.toggleKnob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.toggleOn .toggleKnob {
+  transform: translateX(18px);
+}
+
+/* ─── Right: Preview panel ────────────────────────────────── */
+.previewWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: sticky;
+  top: 80px;
+}
+
+.previewLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.badge {
+  background: var(--primary);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.previewScroller {
+  background: #e0e0e0;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+  min-height: 400px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+/* ─── Receipt itself ──────────────────────────────────────── */
+.receipt {
+  font-family: 'Courier New', Courier, monospace;
+  color: #000;
+  background: #fff;
+  padding: 12px;
+  border-radius: 4px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+  line-height: 1.4;
+  align-self: flex-start;
+}
+
+.receipt80 {
+  width: 302px; /* ~80mm at 96dpi */
+}
+
+.receipt58 {
+  width: 219px; /* ~58mm at 96dpi */
+}
+
+.sep {
+  margin: 6px 0;
+  font-size: 11px;
+  color: #444;
+  overflow: hidden;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+/* Header */
+.rHeader {
+  text-align: center;
+  padding-bottom: 4px;
+}
+
+.rTitle {
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.rOrderId {
+  font-size: 13px;
+  font-weight: bold;
+  margin-top: 2px;
+}
+
+/* Meta */
+.rMeta {
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.rMetaRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.rMetaFull {
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Note */
+.rNote {
+  border: 1px solid #000;
+  padding: 4px 6px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.rNoteLabel {
+  margin-bottom: 2px;
+}
+
+/* Items */
+.rItemsHeader {
+  display: flex;
+  font-size: 11px;
+  font-weight: bold;
+  padding-bottom: 4px;
+}
+
+.rItemsSep {
+  border-top: 1px dashed #000;
+  margin-bottom: 4px;
+}
+
+.rItem {
+  display: flex;
+  font-size: 12px;
+  padding: 2px 0;
+  align-items: baseline;
+}
+
+/* Items grouped */
+.rItems {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Totals */
+.rTotals {
+  font-size: 12px;
+}
+
+.rTotalRow {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 0;
+  font-weight: bold;
+}
+
+.rTotalMuted {
+  font-weight: normal;
+  color: #555;
+  font-size: 11px;
+}
+
+.rGrandTotal {
+  font-size: 15px;
+  font-weight: 800;
+  border-top: 1px dashed #000;
+  padding-top: 4px;
+  margin-top: 4px;
+}
+
+/* Footer */
+.rFooter {
+  text-align: center;
+  font-size: 11px;
+}
+
+.rInfo {
+  margin-bottom: 4px;
+  font-style: italic;
+}
+
+.rDate {
+  margin-top: 4px;
+  font-size: 10px;
+  color: #555;
+}

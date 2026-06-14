@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SambaPOS Entegre Dijital QR Menü & Sipariş Sistemi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #fbbf24;
+            --primary-hover: #f59e0b;
+            --primary-light: rgba(251, 191, 36, 0.1);
+            --bg-dark: #070d19;
+            --bg-card: #0f172a;
+            --bg-card-hover: #1e293b;
+            --text-light: #f8fafc;
+            --text-gray: #cbd5e1;
+            --text-muted: #64748b;
+            --border: #1e293b;
+            --accent-green: #10b981;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-gray);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Container helper */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header / Navbar */
+        header {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background-color: rgba(7, 13, 25, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #070d19;
+            font-weight: 900;
+            font-size: 22px;
+        }
+
+        .brand-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-light);
+        }
+
+        .btn-cta {
+            background-color: var(--primary);
+            color: #070d19;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+            box-shadow: 0 4px 14px rgba(251, 191, 36, 0.3);
+        }
+
+        .btn-cta:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(251, 191, 36, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0 80px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.08) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 12px;
+            padding: 6px 16px;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(251, 191, 36, 0.2);
+        }
+
+        .hero h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--text-light);
+            line-height: 1.15;
+            max-width: 800px;
+            margin: 0 auto 24px auto;
+        }
+
+        .hero h2 span {
+            background: linear-gradient(to right, var(--primary), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-gray);
+            max-width: 650px;
+            margin: 0 auto 40px auto;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .section-title h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            font-size: 16px;
+            color: var(--text-muted);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .feature-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 36px 30px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            background-color: var(--bg-card-hover);
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background-color: var(--primary-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            margin-bottom: 24px;
+        }
+
+        .feature-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .feature-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        /* How it Works / Workflow */
+        .workflow {
+            padding: 80px 0;
+            background-color: rgba(15, 23, 42, 0.5);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 56px;
+            position: relative;
+        }
+
+        .step-item {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-num {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            color: #070d19;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 20px;
+            margin: 0 auto 24px auto;
+            box-shadow: 0 4px 10px rgba(251, 191, 36, 0.4);
+        }
+
+        .step-item h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .step-item p {
+            font-size: 13px;
+            color: var(--text-gray);
+            max-width: 220px;
+            margin: 0 auto;
+        }
+
+        /* Comparison Section */
+        .comparison {
+            padding: 80px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 48px;
+        }
+
+        .comp-card {
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+        }
+
+        .comp-card.old {
+            background-color: rgba(239, 68, 68, 0.03);
+            border-color: rgba(239, 68, 68, 0.1);
+        }
+
+        .comp-card.new {
+            background-color: rgba(16, 185, 129, 0.03);
+            border-color: rgba(16, 185, 129, 0.1);
+        }
+
+        .comp-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .comp-card.old h3 { color: var(--accent-red); }
+        .comp-card.new h3 { color: var(--accent-green); }
+
+        .comp-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .comp-list li {
+            font-size: 14px;
+            position: relative;
+            padding-left: 28px;
+        }
+
+        .comp-list li::before {
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .comp-card.old .comp-list li::before { content: '❌'; }
+        .comp-card.new .comp-list li::before { content: '✅'; }
+
+        /* Pricing Table */
+        .pricing {
+            padding: 80px 0;
+            background-color: rgba(15, 23, 42, 0.3);
+            border-top: 1px solid var(--border);
+        }
+
+        .price-card {
+            background-color: var(--bg-card);
+            border: 2px solid var(--primary);
+            border-radius: var(--radius-lg);
+            padding: 48px;
+            text-align: center;
+            max-width: 500px;
+            margin: 48px auto 0 auto;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .price-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--primary);
+            color: #070d19;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 6px 18px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .price-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 16px;
+        }
+
+        .price-amount {
+            font-family: 'Outfit', sans-serif;
+            font-size: 44px;
+            font-weight: 900;
+            color: var(--text-light);
+            margin-bottom: 24px;
+        }
+
+        .price-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            text-align: left;
+            margin-bottom: 36px;
+            border-top: 1px solid var(--border);
+            padding-top: 24px;
+        }
+
+        .price-features li {
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .price-features li::before {
+            content: '✓';
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            padding: 48px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            background-color: #040810;
+        }
+
+        footer p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .hero h2 { font-size: 32px; }
+            .hero p { font-size: 15px; }
+            .comparison-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ─── ROI Calculator ─── */
+        .roi-calculator {
+            padding: 80px 0;
+            background-color: rgba(15, 23, 42, 0.2);
+            border-top: 1px solid var(--border);
+        }
+
+        .roi-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 48px;
+            margin-top: 48px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 48px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            align-items: center;
+        }
+
+        .roi-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .roi-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .roi-input-label {
+            font-size: 14px;
+            color: var(--text-light);
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .roi-input-val {
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .roi-range {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--border);
+            outline: none;
+        }
+
+        .roi-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(251, 191, 36, 0.6);
+            transition: var(--transition);
+        }
+
+        .roi-range::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+            background: var(--primary-hover);
+        }
+
+        .roi-results {
+            background: rgba(251, 191, 36, 0.02);
+            border: 1.5px solid rgba(251, 191, 36, 0.2);
+            border-radius: var(--radius-md);
+            padding: 36px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 20px rgba(251, 191, 36, 0.05);
+        }
+
+        .roi-results::before {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.15) 0%, transparent 70%);
+            top: -50px;
+            right: -50px;
+            pointer-events: none;
+        }
+
+        .roi-result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+        }
+
+        .roi-result-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-top: 10px;
+        }
+
+        .roi-result-label {
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        .roi-result-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .roi-result-total {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--primary);
+            text-shadow: 0 0 15px rgba(251, 191, 36, 0.4);
+        }
+
+        /* ─── Mini-Demo CSS Animation ─── */
+        .demo-animation-container {
+            margin-top: 60px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .demo-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .demo-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            z-index: 2;
+            width: 220px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .demo-icon-wrapper {
+            width: 80px;
+            height: 80px;
+            background: var(--bg-dark);
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            position: relative;
+            transition: var(--transition);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+        }
+
+        .demo-node.active .demo-icon-wrapper {
+            border-color: var(--primary);
+            box-shadow: 0 0 25px rgba(251, 191, 36, 0.4);
+            transform: scale(1.08);
+        }
+
+        .demo-node-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .demo-node-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .demo-line {
+            position: absolute;
+            top: 40px;
+            left: 90px;
+            right: 90px;
+            height: 3px;
+            background: var(--border);
+            z-index: 1;
+        }
+
+        .demo-signal {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 30px;
+            background: linear-gradient(to right, transparent, var(--primary), transparent);
+            filter: blur(2px);
+            animation: flowSignal 4s infinite linear;
+        }
+
+        @keyframes flowSignal {
+            0% { left: 0%; }
+            100% { left: 100%; }
+        }
+
+        .pulse-ring {
+            position: absolute;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            animation: pulseRing 1.5s infinite ease-out;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes pulseRing {
+            0% { transform: scale(0.9); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: scale(1.3); opacity: 0; }
+        }
+
+        /* Responsive adjustments for demo animation */
+        @media (max-width: 768px) {
+            .roi-card { grid-template-columns: 1fr; gap: 32px; padding: 24px; }
+            .demo-flow { flex-direction: column; gap: 40px; }
+            .demo-line { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="#" class="brand">
+                    <div class="brand-logo">S</div>
+                    <span class="brand-name">SambaPOS Sync</span>
+                </a>
+                <a href="#demo" class="btn-cta">Hemen Demo İsteyin</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <span class="hero-tag">YENİ NESİL RESTORAN OTOMASYONU</span>
+            <h2>Restoranınızı <span>QR Menü & SambaPOS Entegrasyonu</span> ile Uçuşa Geçirin!</h2>
+            <p>Müşterileriniz temassız QR kodlar üzerinden siparişini versin; bu siparişler milisaniyeler içinde yerel ağınızdaki SambaPOS 5 adisyon ekranlarına otomatik düşsün!</p>
+            <a href="#demo" class="btn-cta" style="padding: 16px 36px; font-size: 16px;">Ücretsiz Demo Kurulumu</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Benzersiz Özelliklerle Donatıldı</h2>
+                <p>İşletmenizi dijitalleştirirken garson yükünü azaltın ve sipariş hızını %40 arttırın.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    </div>
+                    <h3>⚡ Anlık Sipariş Aktarımı</h3>
+                    <p>Bulut veri tabanı üzerinden gelen siparişler, yerel GraphQL API köprüsüyle anında SambaPOS adisyon sistemine kaydedilir.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </div>
+                    <h3>🔔 Windows Masaüstü Bildirici</h3>
+                    <p>Masaüstü uygulaması ile arka planda yeni sipariş geldiğinde C-Majör akorlu zil çalar, adisyon basılır ve ekranın sağından pencereler sıralanır.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                    </div>
+                    <h3>🛵 Canlı Kurye Takibi</h3>
+                    <p>Yöneticilerin kurye tanımlayıp atayabildiği sistemde, müşteri harita üzerinde kuryenin kendisine gelişini canlı animasyonla izleyebilir.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    </div>
+                    <h3>🔄 3 Farklı Entegrasyon Modu</h3>
+                    <p>SambaPOS'tan tek tıkla "Fiyatları", "Seçenekleri (Tags)" veya "Tam Menüyü" Firestore ile kolayca eşitleyebilirsiniz.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workflow Section -->
+    <section class="workflow">
+        <div class="container">
+            <div class="section-title">
+                <h2>Süreç Nasıl İşler?</h2>
+                <p>3 Adımda müşterinin vermesinden SambaPOS ekranına siparişin düşüşü</p>
+            </div>
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-num">1</div>
+                    <h3>QR Kod Okutma</h3>
+                    <p>Müşteri masadaki QR kodunu veya web linkini açıp şık menüden siparişini oluşturur.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">2</div>
+                    <h3>Anlık Bulut İletimi</h3>
+                    <p>Sipariş güvenli şifreleme ve Firestore veritabanı ile buluta iletilir.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">3</div>
+                    <h3>Adisyon ve Yazıcı Fişi</h3>
+                    <p>SiparişBildirici yerel ağda siparişi yakalar, SambaPOS'a işler ve mutfak termal yazıcısından fiş otomatik basılır.</p>
+                </div>
+            </div>
+
+            <!-- Mini-Demo CSS Animation -->
+            <div class="demo-animation-container">
+                <div class="demo-line">
+                    <div class="demo-signal"></div>
+                </div>
+                <div class="demo-flow">
+                    <div class="demo-node" id="node-phone">
+                        <div class="demo-icon-wrapper">📱</div>
+                        <div class="demo-node-title">1. Müşteri Telefonu</div>
+                        <div class="demo-node-desc">QR Kodu taratır, ürünü seçer ve siparişi onaylar.</div>
+                    </div>
+                    <div class="demo-node" id="node-cloud">
+                        <div class="demo-icon-wrapper">☁️</div>
+                        <div class="demo-node-title">2. Güvenli Bulut Veritabanı</div>
+                        <div class="demo-node-desc">Firestore ile veri şifrelenir ve anında iletilir.</div>
+                    </div>
+                    <div class="demo-node" id="node-printer">
+                        <div class="demo-icon-wrapper">🖨️</div>
+                        <div class="demo-node-title">3. SambaPOS & Mutfak</div>
+                        <div class="demo-node-desc">Adisyon basılır, mutfak ekranına bildirim düşer.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const nodes = document.querySelectorAll('.demo-node');
+            let activeIndex = 0;
+
+            function updateDemo() {
+                nodes.forEach((node, idx) => {
+                    if (idx === activeIndex) {
+                        node.classList.add('active');
+                        // Add pulse ring
+                        const ring = document.createElement('div');
+                        ring.className = 'pulse-ring';
+                        node.querySelector('.demo-icon-wrapper').appendChild(ring);
+                        setTimeout(() => ring.remove(), 1500);
+                    } else {
+                        node.classList.remove('active');
+                    }
+                });
+                
+                activeIndex = (activeIndex + 1) % nodes.length;
+            }
+
+            setInterval(updateDemo, 2000);
+            updateDemo();
+        });
+    </script>
+
+    <!-- Comparison Section -->
+    <section class="comparison">
+        <div class="container">
+            <div class="section-title">
+                <h2>Eski Yöntemlere Veda Edin</h2>
+                <p>Klasik manuel sipariş süreçleri ile SambaPOS Entegre Dijital Akış karşılaştırması</p>
+            </div>
+            <div class="comparison-grid">
+                <div class="comp-card old">
+                    <h3>Eski Yöntemler</h3>
+                    <ul class="comp-list">
+                        <li>Garsonun yoğun saatlerde sipariş almak için gecikmesi.</li>
+                        <li>Sözlü alınan siparişlerdeki yanlış anlaşılmalar ve hatalar.</li>
+                        <li>El yazısı adisyonların SambaPOS'a elle girilme zahmeti.</li>
+                        <li>Müşterinin kurye veya hazırlık durumunu canlı görememesi.</li>
+                    </ul>
+                </div>
+                <div class="comp-card new">
+                    <h3>SambaPOS Web Entegrasyonu</h3>
+                    <ul class="comp-list">
+                        <li>Müşteri masadan garson beklemeden siparişini anında verir.</li>
+                        <li>Seçenekler ve porsiyonlar seçmeli olduğu için hata payı %0'dır.</li>
+                        <li>Masaüstü bildirici siparişi doğrudan SambaPOS'a işler, insan gücü gerektirmez.</li>
+                        <li>Canlı durum şeridi ve kurye motor animasyonu ile takip sunulur.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROI Calculator Section -->
+    <section class="roi-calculator">
+        <div class="container">
+            <div class="section-title">
+                <h2>Kazanç Hesaplama Cetveli (ROI)</h2>
+                <p>İşletmenizin hacmini girin, SambaPOS entegrasyonuyla aylık ne kadar tasarruf edeceğinizi görün.</p>
+            </div>
+            <div class="roi-card">
+                <div class="roi-inputs">
+                    <div class="roi-input-group">
+                        <div class="roi-input-label">
+                            <span>Aylık Sipariş Sayısı:</span>
+                            <span class="roi-input-val" id="lbl-orders">2,500</span>
+                        </div>
+                        <input type="range" class="roi-range" id="roi-orders" min="500" max="10000" step="100" value="2500" oninput="calculateROI()">
+                    </div>
+                    <div class="roi-input-group">
+                        <div class="roi-input-label">
+                            <span>Ortalama Sepet Tutarı:</span>
+                            <span class="roi-input-val" id="lbl-basket">300 TL</span>
+                        </div>
+                        <input type="range" class="roi-range" id="roi-basket" min="50" max="1000" step="10" value="300" oninput="calculateROI()">
+                    </div>
+                    <div class="roi-input-group">
+                        <div class="roi-input-label">
+                            <span>Garson İşgücü Tasarrufu (%):</span>
+                            <span class="roi-input-val" id="lbl-savings">25%</span>
+                        </div>
+                        <input type="range" class="roi-range" id="roi-savings" min="10" max="50" step="5" value="25" oninput="calculateROI()">
+                    </div>
+                </div>
+                <div class="roi-results">
+                    <div class="roi-result-item">
+                        <span class="roi-result-label">Kazanılan Garson Süresi (Aylık):</span>
+                        <span class="roi-result-value" id="val-time-saved">208 Saat</span>
+                    </div>
+                    <div class="roi-result-item">
+                        <span class="roi-result-label">Hata Önleme Tasarrufu (Aylık):</span>
+                        <span class="roi-result-value" id="val-error-savings">12,500 TL</span>
+                    </div>
+                    <div class="roi-result-item">
+                        <span class="roi-result-label">Hızdan Doğan Ekstra Ciro (Aylık):</span>
+                        <span class="roi-result-value" id="val-extra-rev">112,500 TL</span>
+                    </div>
+                    <div class="roi-result-item">
+                        <span class="roi-result-label" style="font-weight:700; color:var(--text-light)">Toplam Tahmini Aylık Kazanç:</span>
+                        <span class="roi-result-total" id="val-total-savings">143,750 TL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function calculateROI() {
+            const orders = parseInt(document.getElementById('roi-orders').value);
+            const basket = parseInt(document.getElementById('roi-basket').value);
+            const savingsPercent = parseInt(document.getElementById('roi-savings').value) / 100;
+
+            // Update range labels
+            document.getElementById('lbl-orders').innerText = orders.toLocaleString('tr-TR');
+            document.getElementById('lbl-basket').innerText = `${basket} TL`;
+            document.getElementById('lbl-savings').innerText = `${Math.round(savingsPercent * 100)}%`;
+
+            // Waiter Time Saved (in minutes, then converted to hours)
+            const timeSaved = Math.round((orders * 5) / 60);
+            document.getElementById('val-time-saved').innerText = `${timeSaved} Saat`;
+
+            // Extra Revenue from turnover increase (15% turnover increase)
+            const extraRevenue = Math.round(orders * basket * 0.15);
+            document.getElementById('val-extra-rev').innerText = `${extraRevenue.toLocaleString('tr-TR')} TL`;
+
+            // Error cost savings (average 5 TL per order)
+            const errorSavings = Math.round(orders * 5);
+            document.getElementById('val-error-savings').innerText = `${errorSavings.toLocaleString('tr-TR')} TL`;
+
+            // Waiter efficiency savings (average waiter cost 25000 TL, assuming 3 waiters)
+            const waiterSavings = Math.round(savingsPercent * 25000 * 3);
+            
+            // Total monthly savings/earnings
+            const totalMonthly = waiterSavings + extraRevenue + errorSavings;
+            document.getElementById('val-total-savings').innerText = `${totalMonthly.toLocaleString('tr-TR')} TL`;
+        }
+
+        // Run calculation once on load
+        document.addEventListener('DOMContentLoaded', calculateROI);
+    </script>
+
+    <!-- Pricing / Contact Section -->
+    <section id="demo" class="pricing">
+        <div class="container">
+            <div class="section-title">
+                <h2>Hemen Kullanmaya Başlayın</h2>
+                <p>İşletmeniz için en uygun, uygun fiyatlı lisanslama planları</p>
+            </div>
+            <div class="price-card">
+                <div class="price-badge">POPÜLER SEÇENEK</div>
+                <div class="price-title">Tam Restoran Paketi</div>
+                <div class="price-amount">Sorunuz 📞</div>
+                <ul class="price-features">
+                    <li>Sınırsız QR Masa Menü Lisansı</li>
+                    <li>SambaPOS 5 GraphQL Entegrasyon Köprüsü</li>
+                    <li>Windows Masaüstü Sipariş Bildirici Lisansı</li>
+                    <li>Termal Fiş, PDF ve Excel Rapor Çıktıları</li>
+                    <li>5 Dilde (TR, EN, DE, RU, AR) Menü & Çeviri Desteği</li>
+                    <li>Canlı Kurye Harita ve Animasyon Modülü</li>
+                </ul>
+                <a href="mailto:yildizhanpos@gmail.com" class="btn-cta" style="display: block;">Hemen Başvurun & Demo Talep Edin</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2026 SambaPOS Entegrasyon Sistemi. Tüm hakları saklıdır. Bu bir tanıtım / reklam sayfasıdır.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

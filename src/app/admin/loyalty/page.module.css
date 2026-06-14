@@ -1,0 +1,691 @@
+.page {
+  padding: 24px;
+  max-width: 1400px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.statCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  border-left: 4px solid var(--primary);
+}
+
+.statIcon {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.statValue {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.leftPanel, .rightPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cardTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.settingRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+
+.settingHint {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.switchLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.switchLabel input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+.userList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.userRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.userRow:hover {
+  background: var(--bg-secondary, rgba(0,0,0,0.04));
+}
+
+.userRowSelected {
+  background: rgba(var(--primary-rgb, 99, 102, 241), 0.08) !important;
+  border: 1px solid rgba(var(--primary-rgb, 99, 102, 241), 0.2);
+}
+
+.userRank {
+  font-size: 16px;
+  width: 30px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.userInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.userName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.userEmail {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.userPoints {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.pointValue {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.pointLabel {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* Detail Panel */
+.userDetailStats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.pointBig {
+  background: var(--bg-secondary, rgba(0,0,0,0.04));
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+
+.pointBigValue {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1;
+}
+
+.pointBigLabel {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.adjustSection {
+  background: var(--bg-secondary, rgba(0,0,0,0.03));
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+}
+
+.adjustTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.adjustBtns {
+  display: flex;
+  gap: 10px;
+}
+
+.txSection {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+.txList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.txRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: var(--bg-secondary, rgba(0,0,0,0.03));
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.txIcon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.txInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.txDesc {
+  font-size: 13px;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.txDate {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.txPoints {
+  font-size: 15px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.txPositive {
+  color: #22c55e;
+}
+
+.txNegative {
+  color: #ef4444;
+}
+
+.selectPrompt {
+  text-align: center;
+  padding: 80px 40px;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.selectPrompt h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.selectPrompt h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Tier Badges */
+.tierBadge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-transform: uppercase;
+}
+.tier_bronz {
+  background: rgba(205, 127, 50, 0.15);
+  color: #d18d4f;
+  border: 1px solid rgba(205, 127, 50, 0.3);
+}
+.tier_gumus {
+  background: rgba(192, 192, 192, 0.15);
+  color: #a3a3a3;
+  border: 1px solid rgba(192, 192, 192, 0.3);
+}
+.tier_altin {
+  background: rgba(255, 215, 0, 0.15);
+  color: #e6c300;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.15);
+}
+.tier_platin {
+  background: rgba(229, 228, 226, 0.15);
+  color: #c084fc;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.25);
+}
+
+.multiplierBadge {
+  font-size: 10px;
+  background: rgba(34, 197, 94, 0.12);
+  color: #22c55e;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+/* 3D Wallet Card */
+.cardContainer {
+  perspective: 1000px;
+  width: 100%;
+  max-width: 340px;
+  height: 200px;
+  margin: 16px auto;
+  cursor: pointer;
+}
+
+.cardInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-style: preserve-3d;
+}
+
+.cardContainer:hover .cardInner {
+  transform: rotateY(180deg);
+}
+
+.cardFront, .cardBack {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.cardBack {
+  transform: rotateY(180deg);
+  background: #111;
+  color: #fff;
+}
+
+/* Glassmorphic Tiers */
+.cardFront_bronz {
+  background: linear-gradient(135deg, #422817 0%, #1c0e05 100%);
+  border: 1px solid rgba(205, 127, 50, 0.3);
+  box-shadow: 0 8px 20px rgba(205, 127, 50, 0.1);
+}
+.cardFront_gumus {
+  background: linear-gradient(135deg, #373e46 0%, #15181c 100%);
+  border: 1px solid rgba(192, 192, 192, 0.3);
+  box-shadow: 0 8px 20px rgba(192, 192, 192, 0.1);
+}
+.cardFront_altin {
+  background: linear-gradient(135deg, #4f420c 0%, #1a1602 100%);
+  border: 1px solid rgba(255, 215, 0, 0.4);
+  box-shadow: 0 8px 25px rgba(255, 215, 0, 0.2);
+}
+.cardFront_platin {
+  background: linear-gradient(135deg, #321c4f 0%, #0d0617 100%);
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  box-shadow: 0 8px 30px rgba(168, 85, 247, 0.3);
+}
+
+.cardBrand {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cardBrand h3 {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #fff;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.cardChip {
+  width: 32px;
+  height: 24px;
+  background: linear-gradient(135deg, #ffd700 0%, #cca300 100%);
+  border-radius: 4px;
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.4);
+}
+
+.cardMid {
+  margin: 10px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cardQrCode {
+  width: 60px;
+  height: 60px;
+  background: #fff;
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.cardPointsLabel {
+  font-size: 10px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+}
+
+.cardPointsVal {
+  font-size: 24px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+}
+
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  color: #fff;
+}
+
+.cardHolderName {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cardHolderId {
+  font-family: monospace;
+  font-size: 11px;
+  color: rgba(255,255,255,0.8);
+}
+
+/* Card Back Design */
+.cardBackTitle {
+  font-size: 13px;
+  font-weight: bold;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding-bottom: 6px;
+  color: var(--primary);
+}
+
+.cardBackRules {
+  font-size: 9px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.3;
+  margin: 8px 0;
+}
+
+.cardBackMeta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: rgba(255,255,255,0.8);
+}
+
+/* QR Scanner Simulator UI */
+.qrScannerConsole {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.scannerBezel {
+  position: relative;
+  width: 100%;
+  height: 140px;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--border);
+}
+
+.scannerLaser {
+  position: absolute;
+  width: 100%;
+  height: 3px;
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55e, 0 0 20px #22c55e;
+  top: 0;
+  animation: scan 2s linear infinite;
+}
+
+.scannerTarget {
+  width: 70px;
+  height: 70px;
+  border: 2px dashed rgba(34, 197, 94, 0.6);
+  border-radius: 8px;
+  position: relative;
+}
+
+.scannerTarget::after {
+  content: 'QR / BARKOD';
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px;
+  color: #22c55e;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.scannerStatusText {
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  position: absolute;
+  bottom: 8px;
+  text-align: center;
+}
+
+.scannerSuccessAlert {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #22c55e;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-top: 10px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@keyframes scan {
+  0% { top: 0%; }
+  50% { top: 100%; }
+  100% { top: 0%; }
+}
+
+/* CSV Export Button */
+.exportBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--bg-secondary, rgba(0,0,0,0.03));
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.exportBtn:hover {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modalContent {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  max-width: 400px;
+  position: relative;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.modalCloseBtn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.modalCloseBtn:hover {
+  color: var(--text-primary);
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .statsRow {
+    grid-template-columns: 1fr;
+  }
+  .page { padding: 16px; }
+}

@@ -1,0 +1,775 @@
+.container {
+  padding: 20px;
+  min-height: calc(100vh - 120px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 16px;
+  color: var(--text-secondary);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.titleGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon {
+  font-size: 28px;
+  color: var(--primary);
+}
+
+.titleGroup h1 {
+  font-size: 26px;
+  font-weight: 800;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.cardSection {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+
+.sectionTitle {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+}
+
+/* Couriers Grid */
+.couriersGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.courierCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  transition: all var(--transition);
+}
+
+.courierCard:hover {
+  border-color: var(--border-light);
+}
+
+.courierAvatar {
+  width: 36px;
+  height: 36px;
+  background: var(--bg-card2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+
+.courierInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.courierName {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.courierPlate {
+  font-size: 11px;
+  font-family: monospace;
+  color: var(--text-muted);
+}
+
+.courierStatusLabel {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.courierCard.idle .courierStatusLabel { color: #10b981; }
+.courierCard.delivering .courierStatusLabel { color: #f59e0b; }
+
+.courierBadge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(255, 107, 53, 0.1);
+  color: var(--primary);
+  border: 1px solid rgba(255, 107, 53, 0.2);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 10px;
+}
+
+/* Active Deliveries List */
+.noActive {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 30px 0;
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.ordersList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.orderCard {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.orderHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.orderId {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.statusLabel {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.statusLabel.approved { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+.statusLabel.preparing { background: rgba(124, 58, 237, 0.1); color: #7c3aed; }
+.statusLabel.ready { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+
+.orderBody {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.orderAddress {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.orderPrice {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.orderActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px dashed var(--border);
+  padding-top: 12px;
+}
+
+.assignWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.assignWrapper select {
+  padding: 6px 12px !important;
+  font-size: 12px !important;
+  width: 160px;
+}
+
+/* Map Simulator Card */
+.mapCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+
+.mapHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+
+.mapIcon {
+  color: var(--primary);
+  font-size: 20px;
+}
+
+.mapHeader h2 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.mapWrapper {
+  background: #0d111d;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  height: 300px;
+  position: relative;
+  overflow: hidden;
+}
+
+.mapPrompt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 20px;
+  color: var(--text-muted);
+  text-align: center;
+  font-size: 13px;
+}
+
+.mapNode {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+}
+
+.nodeIcon {
+  font-size: 24px;
+  background: rgba(255, 255, 255, 0.05);
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+}
+
+.nodeLabel {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 4px;
+  background: rgba(0,0,0,0.8);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.roadTrack {
+  position: absolute;
+  left: 80px;
+  right: 80px;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, transparent, transparent 4px, var(--border) 4px, var(--border) 8px);
+  border-top: 1px dashed rgba(255, 255, 255, 0.1);
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.scooterIcon {
+  position: absolute;
+  top: -24px;
+  font-size: 20px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: left 0.2s linear;
+}
+
+.scooterReturning {
+  transform: scaleX(-1);
+}
+
+.scooterLabel {
+  font-size: 9px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--primary);
+  padding: 1px 4px;
+  border-radius: 4px;
+  white-space: nowrap;
+  margin-top: 2px;
+  transform: scaleX(1); /* prevent flipped label */
+}
+
+.scooterReturning .scooterLabel {
+  transform: scaleX(-1);
+}
+
+/* Recent Delivered */
+.recentDeliveredList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.recentDeliveredItem {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.recentMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.recentMeta span {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.recentMeta small {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.recentDeliveredItem strong {
+  font-size: 14px;
+  color: var(--success);
+}
+
+.emptyRecent {
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 16px 0;
+}
+
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Courier CRUD Modal styles */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modalCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  width: 90%;
+  max-width: 650px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modalHeader h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modalClose {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  transition: all var(--transition);
+}
+
+.modalClose:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+}
+
+.modalBody {
+  padding: 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.crudSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.crudSubTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin: 0;
+  border-left: 3px solid var(--primary);
+  padding-left: 8px;
+}
+
+.crudForm {
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 12px;
+}
+
+.formGrid > div:nth-child(1) {
+  grid-column: span 6;
+}
+.formGrid > div:nth-child(2) {
+  grid-column: span 6;
+}
+.formGrid > div:nth-child(3) {
+  grid-column: span 4;
+}
+.formGrid > div:nth-child(4) {
+  grid-column: span 4;
+}
+.formGrid > div:nth-child(5) {
+  grid-column: span 4;
+}
+
+@media (max-width: 600px) {
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+  .formGrid > div {
+    grid-column: auto !important;
+  }
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.courierItem {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.courierItemEdit {
+  background: var(--bg-card2);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.itemInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.itemName {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.itemPlate {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: monospace;
+}
+
+.itemPin {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.itemActions {
+  display: flex;
+  gap: 8px;
+}
+
+.listWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Tabs Switcher */
+.tabsContainer {
+  display: flex;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.tabButton {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 16px;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tabButton:hover {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-primary);
+}
+
+.activeTab {
+  background: rgba(255, 107, 53, 0.1) !important;
+  color: var(--primary) !important;
+  border: 1px solid rgba(255, 107, 53, 0.2) !important;
+}
+
+/* Quick Contacts */
+.courierCardContactActions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.contactBtnCall, .contactBtnWa {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: all var(--transition);
+}
+
+.contactBtnCall {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.contactBtnCall:hover {
+  background: rgba(59, 130, 246, 0.2);
+}
+
+.contactBtnWa {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.contactBtnWa:hover {
+  background: rgba(16, 185, 129, 0.2);
+}
+
+.noPhoneText {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-top: 4px;
+}
+
+/* Real Map Wrapper */
+.mapWrapperReal {
+  height: 450px;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.mapWrapperRealFullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  border-radius: 0;
+  border: none;
+  background: #0f172a;
+}
+
+/* Performance Dashboard */
+.performanceCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+
+.tableResponsive {
+  overflow-x: auto;
+}
+
+.perfTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.perfTable th {
+  padding: 12px;
+  border-bottom: 2px solid var(--border);
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+
+.perfTable td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.perfRow:hover {
+  background: rgba(255, 255, 255, 0.01);
+}
+
+.plateTag {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+.countTag {
+  background: rgba(255, 107, 53, 0.08);
+  color: var(--primary);
+  border: 1px solid rgba(255, 107, 53, 0.15);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.itemPhone {
+  font-size: 11px;
+  color: var(--text-muted);
+}

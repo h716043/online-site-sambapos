@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nihai Restoran Sipariş & SambaPOS Entegrasyon Kılavuzu</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #0b1329;
+            --bg-secondary: #1c2541;
+            --bg-tertiary: #3a506b;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+            --primary: #f59e0b;
+            --primary-hover: #d97706;
+            --primary-light: rgba(245, 158, 11, 0.12);
+            --accent-blue: #38bdf8;
+            --accent-green: #34d399;
+            --accent-red: #f87171;
+            --border-color: #30363d;
+            --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            --glass-bg: rgba(28, 37, 65, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-main: 'Plus Jakarta Sans', sans-serif;
+            --font-headings: 'Outfit', sans-serif;
+            --font-mono: 'Fira Code', monospace;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #e2e8f0;
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #94a3b8;
+            --primary: #d97706;
+            --primary-hover: #b45309;
+            --primary-light: rgba(217, 119, 6, 0.1);
+            --accent-blue: #0284c7;
+            --accent-green: #16a34a;
+            --accent-red: #dc2626;
+            --border-color: #e2e8f0;
+            --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+            --glass-bg: rgba(255, 255, 255, 0.9);
+            --glass-border: rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-primary);
+            color: var(--text-secondary);
+            line-height: 1.75;
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: var(--font-headings);
+            color: var(--text-primary);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        /* Sidebar Navigation */
+        aside {
+            width: 300px;
+            background-color: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            padding: 28px;
+            overflow-y: auto;
+            transition: var(--transition);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .brand-icon {
+            background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+            color: #0b1329;
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 22px;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+
+        .brand-text h1 {
+            font-size: 20px;
+            line-height: 1.2;
+        }
+
+        .brand-text p {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 28px;
+        }
+
+        .search-box input {
+            width: 100%;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 11px 14px 11px 38px;
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            font-size: 13.5px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .search-box svg {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            stroke: var(--text-muted);
+            fill: none;
+            stroke-width: 2.5;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+        }
+
+        .nav-category {
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 800;
+            color: var(--text-muted);
+            letter-spacing: 0.08em;
+            margin: 18px 0 6px 8px;
+        }
+
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+
+        .nav-item a:hover, .nav-item.active a {
+            color: var(--text-primary);
+            background-color: var(--primary-light);
+        }
+
+        .nav-item.active a {
+            border-left: 4px solid var(--primary);
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+            font-weight: 600;
+        }
+
+        .nav-item svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .theme-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle-btn:hover {
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+        }
+
+        .theme-toggle-btn svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        /* Main Container */
+        main {
+            margin-left: 300px;
+            padding: 60px 48px;
+            max-width: 1100px;
+            width: calc(100% - 300px);
+            transition: var(--transition);
+        }
+
+        /* Sections styling */
+        .doc-section {
+            margin-bottom: 72px;
+            scroll-margin-top: 60px;
+        }
+
+        .doc-section:not(:last-child) {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 56px;
+        }
+
+        .section-header {
+            margin-bottom: 28px;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 50px;
+            letter-spacing: 0.06em;
+            margin-bottom: 12px;
+        }
+
+        .section-header h2 {
+            font-size: 34px;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        .doc-section p {
+            margin-bottom: 18px;
+            font-size: 15px;
+        }
+
+        /* UI Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin: 28px 0;
+        }
+
+        .ui-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 28px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ui-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+        }
+
+        .ui-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: transparent;
+            transition: var(--transition);
+        }
+
+        .ui-card:hover::before {
+            background-color: var(--primary);
+        }
+
+        .card-icon {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            width: 52px;
+            height: 52px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .card-icon svg {
+            width: 26px;
+            height: 26px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .ui-card h3 {
+            font-size: 19px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .ui-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 0;
+        }
+
+        .ui-card ul {
+            list-style: none;
+            margin-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .ui-card li {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .ui-card li::before {
+            content: '✓';
+            color: var(--accent-green);
+            font-weight: 800;
+        }
+
+        /* Callout / Information Boxes */
+        .callout {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent-blue);
+            border-radius: var(--radius-sm);
+            padding: 18px 24px;
+            margin: 28px 0;
+            display: flex;
+            gap: 18px;
+        }
+
+        .callout-icon {
+            font-size: 22px;
+            line-height: 1;
+            flex-shrink: 0;
+            padding-top: 2px;
+        }
+
+        .callout-body h4 {
+            font-size: 16px;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .callout-body p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .callout.tip {
+            border-left-color: var(--accent-green);
+            background-color: rgba(52, 211, 153, 0.03);
+        }
+
+        .callout.warning {
+            border-left-color: var(--primary);
+            background-color: rgba(245, 158, 11, 0.03);
+        }
+
+        .callout.danger {
+            border-left-color: var(--accent-red);
+            background-color: rgba(248, 113, 113, 0.03);
+        }
+
+        /* Table */
+        .table-responsive {
+            overflow-x: auto;
+            margin: 28px 0;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            box-shadow: var(--card-shadow);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            text-align: left;
+            background-color: var(--bg-secondary);
+        }
+
+        th, td {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: rgba(0, 0, 0, 0.15);
+            color: var(--text-primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.05em;
+        }
+
+        [data-theme="light"] th {
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+
+        td {
+            color: var(--text-secondary);
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Code Blocks */
+        pre {
+            background-color: #0b0f19;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            overflow-x: auto;
+            margin: 28px 0;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        [data-theme="light"] pre {
+            background-color: #0f172a;
+        }
+
+        pre code {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: #e2e8f0;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius-sm);
+            color: #e2e8f0;
+            padding: 4px 8px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .copy-btn:hover {
+            background-color: var(--primary);
+            color: #0f172a;
+            border-color: var(--primary);
+        }
+
+        code.inline-code {
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Badges */
+        .lbl {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .lbl-green { background-color: rgba(52, 211, 153, 0.15); color: var(--accent-green); }
+        .lbl-blue { background-color: rgba(56, 189, 248, 0.15); color: var(--accent-blue); }
+        .lbl-red { background-color: rgba(248, 113, 113, 0.15); color: var(--accent-red); }
+        .lbl-yellow { background-color: var(--primary-light); color: var(--primary); }
+
+        /* Setup Interactive Checklist */
+        .checklist-container {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 28px;
+            margin: 28px 0;
+        }
+
+        .progress-bar-container {
+            background-color: var(--bg-primary);
+            height: 8px;
+            border-radius: 50px;
+            margin: 16px 0 24px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .progress-bar-fill {
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+            height: 100%;
+            width: 0%;
+            border-radius: 50px;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+        }
+
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+
+        .chkbox {
+            width: 20px;
+            height: 20px;
+            border-radius: 5px;
+            border: 2px solid var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: transparent;
+            transition: var(--transition);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .checklist-item.checked .chkbox {
+            border-color: var(--accent-green);
+            background-color: var(--accent-green);
+            color: var(--bg-primary);
+        }
+
+        .checklist-item.checked .chk-text {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .chk-text strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Interactive Simulator Styles */
+        .simulator-box {
+            background-color: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            margin: 32px 0;
+            box-shadow: var(--card-shadow);
+        }
+
+        .sim-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+
+        @media (max-width: 850px) {
+            .sim-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sim-col {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .sim-preview {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            min-height: 240px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Order Tracker Simulator */
+        .tracker-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .tracker-steps::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: var(--border-color);
+            z-index: 1;
+        }
+
+        .tracker-progress-line {
+            position: absolute;
+            top: 15px;
+            left: 0;
+            height: 3px;
+            background-color: var(--accent-green);
+            z-index: 2;
+            width: 0%;
+            transition: var(--transition);
+        }
+
+        .tracker-step {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 11px;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .tracker-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            transition: var(--transition);
+            margin-bottom: 6px;
+        }
+
+        .tracker-step.active {
+            color: var(--text-primary);
+        }
+
+        .tracker-step.active .tracker-dot {
+            border-color: var(--accent-green);
+            background-color: var(--accent-green);
+            color: var(--bg-primary);
+            box-shadow: 0 0 12px var(--accent-green);
+        }
+
+        .map-animation-area {
+            height: 100px;
+            border: 1px dashed var(--border-color);
+            border-radius: var(--radius-sm);
+            background-color: rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            display: none;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .map-courier {
+            position: absolute;
+            left: 10px;
+            font-size: 32px;
+            transition: left 4s linear;
+        }
+
+        .map-home {
+            position: absolute;
+            right: 15px;
+            font-size: 28px;
+        }
+
+        /* Windows Toast Notification Simulator */
+        .toast-area {
+            position: relative;
+            height: 250px;
+            border: 1px dashed var(--border-color);
+            border-radius: var(--radius-md);
+            background-color: rgba(0,0,0,0.15);
+            overflow: hidden;
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-end;
+            padding: 16px;
+        }
+
+        .win-toasts-container {
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 10px;
+            width: 260px;
+            max-height: 100%;
+        }
+
+        .win-toast {
+            background-color: var(--bg-secondary);
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 12px 14px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            position: relative;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .win-toast-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .win-toast-close {
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .win-toast-close:hover {
+            color: var(--text-primary);
+        }
+
+        .win-toast-body {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Hamburger Customizer simulator */
+        .custom-item-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 20px;
+        }
+
+        .option-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .option-row:last-child {
+            border-bottom: none;
+        }
+
+        .counter-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .counter-btn:hover {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: #0b1329;
+        }
+
+        .counter-val {
+            font-size: 14px;
+            width: 24px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Timeline Changelog */
+        .timeline {
+            position: relative;
+            padding-left: 28px;
+            margin-top: 32px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 9px;
+            width: 2px;
+            background-color: var(--border-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: -24px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--bg-primary);
+            border: 3px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .timeline-date {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .timeline-title {
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .timeline-content li {
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .timeline-content li::before {
+            content: '• ';
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Image Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            margin: 28px 0;
+        }
+
+        .gallery-item {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+            border-color: var(--primary);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .gallery-item span {
+            display: block;
+            padding: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        /* Lightbox modal */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            inset: 0;
+            background-color: rgba(11, 19, 41, 0.95);
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--border-color);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .lightbox.active .lightbox-content {
+            transform: scale(1);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            font-size: 38px;
+            color: #fff;
+            cursor: pointer;
+            background: rgba(255,255,255,0.1);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-close:hover {
+            background-color: var(--primary);
+            color: #0b1329;
+        }
+
+        .sim-btn {
+            background-color: var(--primary);
+            color: #0b1329;
+            border: none;
+            padding: 10px 18px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-main);
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .sim-btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Responsive Layout adjustments */
+        @media (max-width: 1024px) {
+            aside {
+                width: 250px;
+            }
+            main {
+                margin-left: 250px;
+                width: calc(100% - 250px);
+                padding: 40px 24px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            aside {
+                width: 100%;
+                position: relative;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                height: auto;
+                padding: 20px;
+            }
+            .brand {
+                margin-bottom: 16px;
+            }
+            main {
+                margin-left: 0;
+                width: 100%;
+                padding: 24px;
+            }
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside>
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div class="brand-text">
+                <h1>SambaPOS</h1>
+                <p>Uçtan Uca Entegrasyon</p>
+            </div>
+        </div>
+
+        <div class="search-box">
+            <svg viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="sidebarSearch" placeholder="Rehberde ara...">
+        </div>
+
+        <ul class="nav-list" id="navList">
+            <li class="nav-category">Giriş</li>
+            <li class="nav-item active"><a href="#mimari-genel"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Sistem Mimarisi</a></li>
+            
+            <li class="nav-category">Kullanım Kılavuzları</li>
+            <li class="nav-item"><a href="#musteri-deneyimi"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Müşteri Arayüzü</a></li>
+            <li class="nav-item"><a href="#yonetici-paneli"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-3-3.87m-11-12a4 4 0 0 1 8 0M2 21v-2a4 4 0 0 1 3.3-3.87"/></svg>Yönetici Paneli</a></li>
+            <li class="nav-item"><a href="#sambapos-detaylar"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>SambaPOS Sync</a></li>
+            <li class="nav-item"><a href="#windows-bildirici"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Masaüstü Bildirici</a></li>
+            
+            <li class="nav-category">İnteraktif Alan</li>
+            <li class="nav-item"><a href="#interaktif-simulasyonlar"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>Özellik Simülatörleri</a></li>
+            <li class="nav-item"><a href="#kurulum-kontrol"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Kurulum Listesi</a></li>
+
+            <li class="nav-category">Sürüm ve Hatalar</li>
+            <li class="nav-item"><a href="#gorsel-galeri"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Ekran Görüntüleri</a></li>
+            <li class="nav-item"><a href="#surum-gecmisi"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Yenilikler / Değişim</a></li>
+            <li class="nav-item"><a href="#sorun-giderme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>Sorun Giderme</a></li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <span style="font-size: 12px; color: var(--text-muted);">Sürüm v1.2</span>
+            <button class="theme-toggle-btn" id="themeToggleBtn" title="Tema Değiştir">
+                <svg id="themeToggleIcon" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="5"/>
+                    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                </svg>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main>
+
+        <!-- SİSTEM MİMARİSİ -->
+        <section id="mimari-genel" class="doc-section">
+            <div class="section-header">
+                <span class="badge">Mimari</span>
+                <h2>Sistem Mimarisi ve Çalışma Mantığı</h2>
+                <p>Uçtan uca veri akış şeması, bulut entegrasyonu ve güvenlik altyapısı</p>
+            </div>
+            
+            <p>Bu proje, modern bir Next.js PWA restoran uygulaması ile yerel SambaPOS 5 adisyon sistemini birbirine bağlayan hibrit bir yapıya sahiptir. Müşterilerin internet üzerinden veya masadaki QR kodlarla gerçekleştirdiği işlemler bulutta saklanır ve yerel ağdaki bir haberleşme köprüsü aracılığıyla SambaPOS'a işlenir.</p>
+
+            <div class="callout tip">
+                <div class="callout-icon">💡</div>
+                <div class="callout-body">
+                    <h4>Büyük Resim ve Veri Akışı</h4>
+                    <p>Sipariş adımları şu şekilde gerçekleşir: Müşteri web arayüzünde sepeti onaylar ➡️ Sipariş şifreli verilerle <strong>Firebase Firestore</strong> veritabanına yazılır ➡️ Yerel SambaPOS bilgisayarında çalışan <strong>SiparisBildirici.exe</strong> yeni veri girişini dinler ➡️ Bildirici sesli alarm çalar ve Windows bildirimi gösterir ➡️ Sipariş GraphQL mutasyonu ile yerel <strong>SambaPOS GraphQL API</strong>'sine gönderilir.</p>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <div class="ui-card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <h3>Firebase Firestore & Auth</h3>
+                    <p>Siparişlerin, menülerin, yorumların ve kullanıcı profillerinin gerçek zamanlı yönetilmesini sağlar. Auth servisi admin erişimlerini kısıtlar.</p>
+                </div>
+                <div class="ui-card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    </div>
+                    <h3>SambaPOS GraphQL API</h3>
+                    <p>Yerel sunucuda çalışan SambaPOS otomasyonunun harici programlarla haberleşme kapısıdır. Fiyat eşitleme ve adisyon ekleme bu API ile yapılır.</p>
+                </div>
+                <div class="ui-card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    </div>
+                    <h3>AES-256-CBC Şifreleme</h3>
+                    <p>E-posta gönderiminde kullanılan SMTP sunucusu bilgileri ve şifresi Firestore'a yazılmadan önce sunucu tarafında yüksek güvenlikli şifrelenir.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- MÜŞTERİ DENEYİMİ -->
+        <section id="musteri-deneyimi" class="doc-section">
+            <div class="section-header">
+                <span class="badge">Arayüz</span>
+                <h2>Müşteri Arayüzü ve Kullanıcı Deneyimi</h2>
+                <p>Ürün özelleştirme kuralları, sepet akışı ve kurye canlı takip ekranı</p>
+            </div>
+            
+            <p>Müşteri arayüzü responsive yapısıyla masaüstü, tablet ve mobil cihazlara uyumludur. PWA (Progressive Web App) desteği sayesinde masaüstü ve telefona uygulama olarak yüklenebilir.</p>
+
+            <div class="cards-grid">
+                <div class="ui-card">
+                    <h3>🍔 Ürün Det & Limit Kuralları</h3>
+                    <p>Ürünlerin alt seçenekleri yönetici panelinde belirlenen limitlere göre çalışır:</p>
+                    <ul>
+                        <li><strong>Limit Sınırı Yok (Max: 0):</strong> Kullanıcı seçenek kartındaki artı (+) butonuna basarak dilediği kadar adet (Örn: 5 adet Cheddar) ekleyebilir.</li>
+                        <li><strong>Tek Seçim Limitli (Max: 1):</strong> Seçenek grubu radyo butonu biçiminde listelenir. Arttırma ve azaltma sayaçları otomatik olarak gizlenir.</li>
+                        <li><strong>Kalori ve Alerjen:</strong> Her ürünün detay kartında enerji (kcal) bilgisi ve alerjen ikonları (Gluten, Yumurta vb.) yer alır.</li>
+                    </ul>
+                </div>
+                <div class="ui-card">
+                    <h3>🛒 Sepet & Akıllı Adres Sistemi</h3>
+                    <p>Hızlı ve hatasız sipariş için optimize edilmiş adımlar:</p>
+                    <ul>
+                        <li><strong>Kupon Kodu:</strong> Sepet sayfasından geçerli indirim kuponları eklenebilir.</li>
+                        <li><strong>Ödeme Tipleri:</strong> Kapıda nakit, kapıda kredi kartı veya online ödeme (varsa) seçilebilir.</li>
+                        <li><strong>API Destekli Adres:</strong> Türkiye'nin 81 ili ve 970+ ilçesi listeden seçilir. Mahalle seçildiğinde API üzerinden mahalle veri tabanı sorgulanarak posta kodu ve teslimat bölgesi doğrulanır.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="callout tip">
+                <div class="callout-icon">⚡</div>
+                <div class="callout-body">
+                    <h4>Canlı Takip ve Kurye Konumu</h4>
+                    <p>Müşteri siparişi onaylandığında Sipariş Takip sayfasına yönlendirilir. Burada siparişin durumu (Alındı ➡️ Hazırlanıyor ➡️ Yolda ➡️ Teslim Edildi) canlı olarak güncellenir. Kurye atandığı an kuryenin bilgileri, motor simgesiyle canlı ilerleme haritasında belirir.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- YÖNETİCİ PANELİ -->
+        <section id="yonetici-paneli" class="doc-section">
+            <div class="section-header">
+                <span class="badge">Yönetim</span>
+                <h2>Yönetici Paneli (Admin Portal)</h2>
+                <p>Otomasyon, kurye atama, dinamik raporlar ve veri aktarımı</p>
+            </div>
+            
+            <p>Admin Paneli, işletmenin tüm menü, sipariş, finansal rapor ve entegrasyon süreçlerini yönettiği yönetim merkezidir. Firebase Firestore üzerinde <code>admin</code> rolü tanımlanmış yetkili kişiler giriş sağlayabilir.</p>
+
+            <div class="cards-grid">
+                <div class="ui-card">
+                    <h3>🤖 Otomatik Onay & Koruma</h3>
+                    <p>Yoğun saatlerde operasyonu hızlandıran otomasyon aracı:</p>
+                    <ul>
+                        <li><strong>Otomatik Onayla Switch:</strong> Aktif edildiğinde gelen tüm siparişler otomatik olarak "Onaylandı" durumuna geçer ve mutfağa iletilir.</li>
+                        <li><strong>İlk Sipariş Koruması:</strong> Müşterinin veri tabanında kayıtlı ilk siparişi ise, otomatik onay aktif olsa dahi sistem bunu bloke eder ve güvenliği teyit etmeniz için manuel onaya bırakır.</li>
+                    </ul>
+                </div>
+                <div class="ui-card">
+                    <h3>📈 Dinamik Rapor Şablonları</h3>
+                    <p>Yöneticilerin kendi filtre şablonlarını oluşturmasını sağlar:</p>
+                    <ul>
+                        <li>Tarih, sipariş tipi, kurye ve ödeme türüne göre filtre uygulanır.</li>
+                        <li>Sık bakılan filtreler <strong>"Şablonu Kaydet"</strong> denilerek saklanır (Örn: "Öğle Servisi Kurye Raporu").</li>
+                        <li>Şablon tekrar açıldığında, tarih aralığı dinamik olarak o günün tarihine göre kendini günceller.</li>
+                    </ul>
+                </div>
+                <div class="ui-card">
+                    <h3>🌐 Toplu Ürün & Çeviri Ekleme</h3>
+                    <p>Menüyü saniyeler içinde yönetmek için geliştirilen toplu araçlar:</p>
+                    <ul>
+                        <li><strong>Toplu Çeviri (TR/EN/DE/RU/AR):</strong> CSV veya JSON formatındaki noktalı virgüllü çeviri verilerini tek tıkla tüm menüye uygular.</li>
+                        <li><strong>Toplu Ürün Ekle (CSV):</strong> Kategori, isim, açıklama ve fiyatı içeren CSV dosyası yüklenerek yüzlerce ürün tek seferde eklenebilir.</li>
+                        <li><strong>Toplu Fiyat Güncelle (İsimle):</strong> CSV'den gelen fiyatları ürün isimleriyle eşleştirip günceller. Ürünlerin görsel ve seçenek ayarları korunur.</li>
+                    </ul>
+                </div>
+                <div class="ui-card">
+                    <h3>📄 Finansal Çıktılar & Yazıcı</h3>
+                    <p>Çevrimdışı muhasebe ve fiziki adisyon süreçleri için:</p>
+                    <ul>
+                        <li><strong>80mm Termal Çıktı:</strong> Yönetim ekranındaki "Fiş Yazdır" butonu adisyon yazıcılarıyla uyumlu monospaced fiş çıktısı verir.</li>
+                        <li><strong>PDF Finansal Rapor:</strong> Ciro grafiklerini ve satış özetini içeren yazdırılabilir PDF üretir.</li>
+                        <li><strong>CSV/Excel Dışa Aktar:</strong> Tüm sipariş verilerini UTF-8 BOM kodlamalı Excel dosyası olarak indirir.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SAMBAPOS SYNC -->
+        <section id="sambapos-detaylar" class="doc-section">
+            <div class="section-header">
+                <span class="badge">SambaPOS Entegrasyonu</span>
+                <h2>SambaPOS GraphQL Sync Köprüsü</h2>
+                <p>Menü eşitleme modları ve QR masa siparişlerinde durum eşleme</p>
+            </div>
+            
+            <p>Bulut veri tabanı ile yerel SambaPOS arasındaki köprü, verilerin çakışmaması için akıllı kilitleme sistemleri kullanır. Entegrasyon panelinden tetiklenen işlemler 3 ana modda çalıştırılabilir:</p>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Senkronizasyon Modu</th>
+                            <th>Yapılan Teknik İşlem</th>
+                            <th>Kullanım Amacı</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="lbl lbl-blue">Sadece Fiyatları Güncelle</span></td>
+                            <td>Firestore'daki mevcut ürün ve porsiyonların fiyatlarını SambaPOS fiyatlarıyla eşler.</td>
+                            <td>Günlük/Haftalık fiyat değişimlerinde.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="lbl lbl-green">Tam Menü ve Fiyatları Güncelle</span></td>
+                            <td>Kategorileri, ürünleri, porsiyonları kontrol eder ve eksik olanları ekler.</td>
+                            <td>SambaPOS'a yeni menü öğeleri eklendiğinde.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="lbl lbl-yellow">Seçenekleri (Tags) Güncelle</span></td>
+                            <td>Porsiyon bazlı "Sipariş Etiket Gruplarını" (Order Tag Groups) ve ekstra fiyatları senkronize eder.</td>
+                            <td>Ürün içerik/sos seçenekleri ve limitleri değiştiğinde.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="ui-card">
+                <h3>🛠 Masa Siparişlerinde "Masada" Statüsü</h3>
+                <p>Masaya Servis (Table) siparişlerinde SambaPOS entegrasyonu tetiklendiğinde aşağıdaki adımlar otomatik gerçekleşir:</p>
+                <ul>
+                    <li>Müşterinin masa numarası SambaPOS Masalar ekranında otomatik olarak dolu durumuna geçer.</li>
+                    <li>SambaPOS API'sine <code>updateEntityState</code> mutasyonu gönderilerek ilgili masanın durumu <strong>"Masada"</strong> olarak güncellenir.</li>
+                    <li>Gereksiz kurye/teslimat durum butonları masa siparişleri için yönetim panelinde gizlenir.</li>
+                </ul>
+            </div>
+
+            <pre><button class="copy-btn" onclick="copyCode(this)">Kopyala</button><code># GraphQL updateEntityState Örneği
+mutation {
+  updateEntityState(
+    entityTypeName: "Masalar",
+    entityName: "Masa 12",
+    stateName: "Status",
+    state: "Masada"
+  ) {
+    name
+    state
+  }
+}</code></pre>
+        </section>
+
+        <!-- WINDOWS BİLDİRİCİ -->
+        <section id="windows-bildirici" class="doc-section">
+            <div class="section-header">
+                <span class="badge">Masaüstü</span>
+                <h2>Windows Arka Plan Bildirici Uygulaması</h2>
+                <p>SiparisBildirici.exe özellikleri, ses sentezi ve dikey yığılma mantığı</p>
+            </div>
+            
+            <p>Windows işletim sistemlerinde tarayıcı kapalıyken dahi yeni sipariş geldiğinde yetkilileri anında uyaran masaüstü uygulamasıdır. PyInstaller ile derlenmiş olup doğrudan `SiparisBildirici.exe` olarak bağımsız çalışır.</p>
+
+            <div class="cards-grid">
+                <div class="ui-card">
+                    <h3>🔔 Çoklu Bildirim Dikey Yığılması (Stacking)</h3>
+                    <p>Uygulama, gelen birden çok siparişi şu kurallarla ekrana getirir:</p>
+                    <ul>
+                        <li>Gelen her sipariş penceresi, ekranın sağ alt köşesinden yukarıya doğru dikey olarak sıralanır.</li>
+                        <li>Pencereler üst üste binmez. Aralarındaki boşluklar otomatik korunur.</li>
+                        <li>Bir bildirim kapatıldığında, üstteki bildirimler otomatik olarak aşağı kayarak boşalan alanı doldurur.</li>
+                        <li>Dosya sistemi kilitlenmelerini engellemek için arka planda <code>active_toasts.json</code> ve süreç kilidi kullanılır.</li>
+                    </ul>
+                </div>
+                <div class="ui-card">
+                    <h3>🎵 C-Majör Chime & Kalıcı Pencereler</h3>
+                    <p>Siparişlerin gözden kaçmasını engelleyen görsel ve işitsel uyarılar:</p>
+                    <ul>
+                        <li><strong>Zil Sesi:</strong> Yeni sipariş düştüğünde winsound kütüphanesi yardımıyla C-Majör akoru (C5 ➡️ E5 ➡️ G5) zil sesi çalınır.</li>
+                        <li><strong>Kalıcı Popuplar:</strong> Bildirim kutularında otomatik kapanma süresi yoktur. Yönetici manuel olarak "Kapat" butonuna basana kadar ekranda kalır.</li>
+                        <li><strong>Windows Startup:</strong> İlk açılışta Windows başlangıç klasörüne kısayol ekleyerek sistem açılışında otomatik yüklenir.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- İNTERAKTİF SİMÜLATÖRLER -->
+        <section id="interaktif-simulasyonlar" class="doc-section">
+            <div class="section-header">
+                <span class="badge">Simülatör</span>
+                <h2>Özellik Simülasyon Alanı</h2>
+                <p>Uygulamanın çekirdek çalışma mekanizmalarını canlı olarak deneyimleyin</p>
+            </div>
+
+            <div class="simulator-box">
+                <h3>🍔 Ürün Detay & Seçim Sayaç Simülatörü</h3>
+                <p style="font-size:13px; color:var(--text-muted);">Sistemde porsiyon ve sos seçim sayaçlarının limitlere göre nasıl davrandığını test edin.</p>
+                
+                <div class="sim-grid" style="margin-top: 20px;">
+                    <div class="custom-item-card">
+                        <h4 style="margin-bottom: 12px;">Özel Kasap Burger</h4>
+                        <div class="option-row">
+                            <div>
+                                <span style="display:block; font-size:14px; font-weight:600;">Ekstra Köfte</span>
+                                <span style="font-size:11px; color:var(--text-muted);">Adet: +30 TL (Maks: 2 Porsiyon)</span>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:8px;">
+                                <div class="counter-btn" onclick="updateSimCounter('patty', -1)">-</div>
+                                <div class="counter-val" id="val-patty">0</div>
+                                <div class="counter-btn" onclick="updateSimCounter('patty', 1)">+</div>
+                            </div>
+                        </div>
+
+                        <div class="option-row">
+                            <div>
+                                <span style="display:block; font-size:14px; font-weight:600;">Cheddar Peyniri</span>
+                                <span style="font-size:11px; color:var(--text-muted);">Adet: +15 TL (Maks: Limit Yok)</span>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:8px;">
+                                <div class="counter-btn" onclick="updateSimCounter('cheddar', -1)">-</div>
+                                <div class="counter-val" id="val-cheddar">0</div>
+                                <div class="counter-btn" onclick="updateSimCounter('cheddar', 1)">+</div>
+                            </div>
+                        </div>
+
+                        <div class="option-row">
+                            <div>
+                                <span style="display:block; font-size:14px; font-weight:600;">Sos Seçimi</span>
+                                <span style="font-size:11px; color:var(--text-muted);">Sadece Tek Seçim (Maks: 1)</span>
+                            </div>
+                            <div style="display:flex; gap:10px;">
+                                <label style="font-size:12px; display:flex; align-items:center; gap:4px; cursor:pointer;">
+                                    <input type="radio" name="sim-sauce" value="mayo" checked onclick="calculateSimTotal()"> Mayonez
+                                </label>
+                                <label style="font-size:12px; display:flex; align-items:center; gap:4px; cursor:pointer;">
+                                    <input type="radio" name="sim-sauce" value="ketchup" onclick="calculateSimTotal()"> Ketçap
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sim-preview">
+                        <div>
+                            <span class="badge" style="background-color: var(--primary-light)">Canlı Hesaplama</span>
+                            <div style="margin-top: 10px;">
+                                <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;">
+                                    <span>Burger Taban Fiyatı:</span>
+                                    <span>180 TL</span>
+                                </div>
+                                <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;">
+                                    <span>Ekstra Köfte Farkı:</span>
+                                    <span id="txt-patty">0 TL</span>
+                                </div>
+                                <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;">
+                                    <span>Cheddar Farkı:</span>
+                                    <span id="txt-cheddar">0 TL</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="border-top:1px solid var(--border-color); padding-top:14px; display:flex; justify-content:space-between; align-items:center;">
+                            <span style="font-weight:700;">Toplam Tutar:</span>
+                            <span style="font-size:20px; font-weight:900; color:var(--primary);" id="sim-total-price">180 TL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="simulator-box">
+                <h3>🔔 Masaüstü Bildirim Yığılma (Stacking) Simülatörü</h3>
+                <p style="font-size:13px; color:var(--text-muted);">Yeni sipariş ekleme butonuna basarak sağdaki sanal bildirim ekranında dikey stacking ve aşağı kayma mekanizmasını gözlemleyin.</p>
+                
+                <div class="sim-grid" style="margin-top: 20px;">
+                    <div style="display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:12px;">
+                        <button class="sim-btn" onclick="spawnSimToast()">Yeni Sipariş Tetikle</button>
+                        <p style="font-size:12px; color:var(--text-muted); margin:0;">Her tıklandığında C-Majör zil uyarısını simüle eder ve üst kısma yeni bir sipariş kutusu ekler. "Kapat" butonlarına tıklayarak sıraların kaymasını test edebilirsiniz.</p>
+                    </div>
+
+                    <div class="toast-area">
+                        <div class="win-toasts-container" id="winToastsContainer">
+                            <!-- Dynamically Spawned Toasts go here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="simulator-box">
+                <h3>📍 Canlı Kurye Haritası & İlerleme Simülatörü</h3>
+                <p style="font-size:13px; color:var(--text-muted);">Sipariş durumları değiştikçe haritada kuryenin konumunu ve durum çubuğunun güncellenişini izleyin.</p>
+                
+                <div class="tracker-steps">
+                    <div class="tracker-progress-line" id="trackerProgressLine"></div>
+                    <div class="tracker-step active" onclick="setTrackerStep(0)">
+                        <div class="tracker-dot">✓</div>
+                        <span>Alındı</span>
+                    </div>
+                    <div class="tracker-step" onclick="setTrackerStep(1)">
+                        <div class="tracker-dot">👨‍🍳</div>
+                        <span>Hazırlanıyor</span>
+                    </div>
+                    <div class="tracker-step" onclick="setTrackerStep(2)">
+                        <div class="tracker-dot">🛵</div>
+                        <span>Yolda</span>
+                    </div>
+                    <div class="tracker-step" onclick="setTrackerStep(3)">
+                        <div class="tracker-dot">🏠</div>
+                        <span>Teslim Edildi</span>
+                    </div>
+                </div>
+
+                <div class="map-animation-area" id="mapAnimationArea">
+                    <div class="map-courier" id="mapCourier">🛵💨</div>
+                    <div class="map-home">🏠</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KURULUM KONTROL LİSTESİ -->
+        <section id="kurulum-kontrol" class="doc-section">
+            <div class="section-header">
+                <span class="badge">Dağıtım</span>
+                <h2>Dağıtım ve Kurulum Kontrol Listesi</h2>
+                <p>Projeyi internet ortamında canlıya alırken izlenmesi gereken adımlar</p>
+            </div>
+            
+            <p>Projeyi sıfırdan kurup çalıştırırken hiçbir aşamayı kaçırmadığınızdan emin olmak için aşağıdaki interaktif kontrol listesini kullanabilirsiniz. Tamamladığınız maddelere tıkladıkça ilerleme çubuğu güncellenecektir.</p>
+
+            <div class="checklist-container">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h3 style="font-size:16px;">Tamamlama Yüzdesi</h3>
+                    <span id="checklistProgressText" style="font-weight:700; color:var(--accent-blue);">0%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="checklistProgressBar"></div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleChecklistItem(this)">
+                    <div class="chkbox">✓</div>
+                    <div class="chk-text"><strong>GitHub Deposu Oluşturma:</strong> Kodları GitHub üzerinde private/public bir depoya push edin.</div>
+                </div>
+                <div class="checklist-item" onclick="toggleChecklistItem(this)">
+                    <div class="chkbox">✓</div>
+                    <div class="chk-text"><strong>Netlify Bağlantısı:</strong> Netlify hesabınıza giriş yapıp GitHub deponuzu projeye bağlayın.</div>
+                </div>
+                <div class="checklist-item" onclick="toggleChecklistItem(this)">
+                    <div class="chkbox">✓</div>
+                    <div class="chk-text"><strong>Ortam Değişkenleri (Env):</strong> Firebase API keys ve Gemini API anahtarlarını Netlify ayarlarına girin.</div>
+                </div>
+                <div class="checklist-item" onclick="toggleChecklistItem(this)">
+                    <div class="chkbox">✓</div>
+                    <div class="chk-text"><strong>Firestore Kuralları:</strong> `firestore.rules` dosyasını Firebase Console'da yayınlayın.</div>
+                </div>
+                <div class="checklist-item" onclick="toggleChecklistItem(this)">
+                    <div class="chkbox">✓</div>
+                    <div class="chk-text"><strong>İlk Admin Hesabı:</strong> Firebase Auth'da bir hesap açıp, Firestore'da bu hesaba `role: "admin"` yetkisini ekleyin.</div>
+                </div>
+                <div class="checklist-item" onclick="toggleChecklistItem(this)">
+                    <div class="chkbox">✓</div>
+                    <div class="chk-text"><strong>SiparisBildirici.exe Yapılandırması:</strong> Masaüstü uyarı uygulamasında Firestore bağlantı ayarlarını tanımlayın.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EKRAN GÖRÜNTÜLERİ -->
+        <section id="gorsel-galeri" class="doc-section">
+            <div class="section-header">
+                <span class="badge">Görsel Rehber</span>
+                <h2>Ekran Görüntüleri ve Mimari Şemalar</h2>
+                <p>Uygulama arayüzleri ve bildirim stacking yapısının şematik açıklamaları</p>
+            </div>
+            
+            <p>Aşağıdaki resimlerden detaylı şema ve prototiplere tıklayarak tam ekran modunda büyütebilir & ayrıntılı mimari yapıları inceleyebilirsiniz.</p>
+
+            <div class="gallery">
+                <div class="gallery-item" onclick="openLightbox('images/integration_architecture.png', '🔄 SambaPOS & Web Entegrasyonu Genel Sistem Veri Akış Mimarisi')">
+                    <img src="images/integration_architecture.png" alt="SambaPOS & Web Entegrasyon Mimarisi">
+                    <span>Sistem Mimari Akış Şeması</span>
+                </div>
+                <div class="gallery-item" onclick="openLightbox('images/toast_stacking_diagram.png', '🔔 Sipariş Bildirici - Çoklu Siparişlerin Dikey Sıralanışı (Stacking)')">
+                    <img src="images/toast_stacking_diagram.png" alt="Masaüstü Sipariş Bildirici">
+                    <span>Masaüstü Stacking Mantığı</span>
+                </div>
+                <div class="gallery-item" onclick="openLightbox('images/customer_app_mockup.png', '📱 Müşteri Arayüzü - Menü Özelleştirmeleri ve Canlı Kurye İlerleme Şeridi')">
+                    <img src="images/customer_app_mockup.png" alt="Müşteri Arayüzü">
+                    <span>Müşteri Menü Tasarımı</span>
+                </div>
+                <div class="gallery-item" onclick="openLightbox('images/admin_dashboard_mockup.png', '🤖 Yönetici Paneli - Dashboard Analiz Grafikleri ve Otomatik Onaylama Modülü')">
+                    <img src="images/admin_dashboard_mockup.png" alt="Yönetici Paneli">
+                    <span>Admin Dashboard Görünümü</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SÜRÜM YENİLİKLERİ -->
+        <section id="surum-gecmisi" class="doc-section">
+            <div class="section-header">
+                <span class="badge">Güncellemeler</span>
+                <h2>Yeni Yapılan Değişiklikler</h2>
+                <p>Walkthrough sürüm geçmişi ve en son yapılan iyileştirmeler</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">Haziran 2026</div>
+                    <h3 class="timeline-title">Sürüm v1.2 - Bildirim Çakışma & Stacking Güncellemesi</h3>
+                    <div class="timeline-content">
+                        <ul>
+                            <li><strong>Çoklu Bildirim Dikey Hizalama:</strong> Bildirim kutularının dikey olarak üst üste yığılması ve kapanan pencerenin altındakilerin yukarı kayması sağlandı.</li>
+                            <li><strong>Sonsuz Zaman Bildirimi:</strong> Bildirimlerin ekrandan otomatik kaybolma süreleri kaldırıldı; sadece yönetici kapattığında kapanır.</li>
+                            <li><strong>active_toasts.json Kilidi:</strong> Çoklu bildirimlerin aynı dosyaya yazma sırasında çıkardığı dosya erişim hataları kilit mekanizmasıyla giderildi.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Mayıs 2026</div>
+                    <h3 class="timeline-title">Sürüm v1.1 - Otomatik Onay & Canlı Kurye Takibi</h3>
+                    <div class="timeline-content">
+                        <ul>
+                            <li><strong>Otomatik Onayla Seçeneği:</strong> Siparişlerin beklemeden otomatik onay durumuna geçmesini sağlayan toggle düğmesi eklendi.</li>
+                            <li><strong>İlk Sipariş Koruması:</strong> Yeni bir müşterinin verdiği ilk siparişin sisteme sızmasını engellemek amacıyla otomatik onay dışı bırakılıp manuel onaya düşmesi sağlandı.</li>
+                            <li><strong>Canlı Kurye Haritası:</strong> Kuryenin yolda ilerleme durumunu gösteren motor animasyonlu kurye takip kartı entegre edildi.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Nisan 2026</div>
+                    <h3 class="timeline-title">Sürüm v1.0 - Çekirdek Yapı ve SambaPOS Eşitlemesi</h3>
+                    <div class="timeline-content">
+                        <ul>
+                            <li><strong>Açık/Koyu Tema:</strong> Tüm sayfalarda geçerli görsel tema altyapısı geliştirildi.</li>
+                            <li><strong>AES-256 SMTP Şifreleme:</strong> SMTP e-posta şifrelerinin bulutta güvenli şifreli saklanması sağlandı.</li>
+                            <li><strong>3 Modlu SambaPOS Eşitleme:</strong> Fiyat, menü ve order tag gruplarının ayrı ayrı senkronize edilmesi sağlandı.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SORUN GİDERME -->
+        <section id="sorun-giderme" class="doc-section">
+            <div class="section-header">
+                <span class="badge">Destek</span>
+                <h2>Sorun Giderme Rehberi</h2>
+                <p>En sık karşılaşılan hatalar ve çözüm yolları</p>
+            </div>
+
+            <div class="callout danger">
+                <div class="callout-icon">🔴</div>
+                <div class="callout-body">
+                    <h4>Hata: "GraphQL Connection Error"</h4>
+                    <p><strong>Nedeni:</strong> SambaPOS sunucusunun GraphQL portunun (varsayılan 9000) dışarıya kapalı olması veya SambaPOS Message Server servisinin çalışmamasıdır.</p>
+                    <p style="margin-top: 6px; font-size:12.5px; color:var(--text-secondary);"><strong>Çözüm:</strong> Windows Hizmetler'den SambaPOS Message Server'ı başlatın. Windows Güvenlik Duvarı'ndan 9000 numaralı porta gelen bağlantı izni (Inbound Rule) ekleyin.</p>
+                </div>
+            </div>
+
+            <div class="callout warning">
+                <div class="callout-icon">🟡</div>
+                <div class="callout-body">
+                    <h4>Hata: "Giriş yetkiniz bulunmuyor" (SiparisBildirici.exe)</h4>
+                    <p><strong>Nedeni:</strong> Uygulamaya giriş yapan Firebase kullanıcısının Firestore'daki <code>users</code> koleksiyonunda <code>role</code> değerinin <code>admin</code> olarak tanımlanmamış olmasıdır.</p>
+                    <p style="margin-top: 6px; font-size:12.5px; color:var(--text-secondary);"><strong>Çözüm:</strong> Firebase Console Firestore Database ekranına gidin. İlgili kullanıcının dokümanını bulun ve <code>role: "admin"</code> alanını ekleyin.</p>
+                </div>
+            </div>
+
+            <div class="callout info">
+                <div class="callout-icon">🔵</div>
+                <div class="callout-body">
+                    <h4>Hata: "Permission Denied" (Sipariş Gönderilemiyor)</h4>
+                    <p><strong>Nedeni:</strong> Firebase Firestore güvenlik kurallarının güncel olmaması veya süresinin dolmasıdır.</p>
+                    <p style="margin-top: 6px; font-size:12.5px; color:var(--text-secondary);"><strong>Çözüm:</strong> Projedeki <code>firestore.rules</code> dosyasının içeriğini kopyalayıp Firebase Console ➡️ Firestore ➡️ Rules sekmesine yapıştırıp yayınlayın.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <img class="lightbox-content" id="lightboxImg" src="" alt="Resim Açıklaması">
+    </div>
+
+    <!-- JS Logic -->
+    <script>
+        // Theme Toggle Logic
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const themeToggleIcon = document.getElementById('themeToggleIcon');
+        
+        const initTheme = localStorage.getItem('theme-preference') || 'dark';
+        document.documentElement.setAttribute('data-theme', initTheme);
+        updateThemeIcon(initTheme);
+
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme-preference', newTheme);
+            updateThemeIcon(newTheme);
+        });
+
+        function updateThemeIcon(theme) {
+            if (theme === 'light') {
+                themeToggleIcon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
+            } else {
+                themeToggleIcon.innerHTML = `
+                    <circle cx="12" cy="12" r="5"/>
+                    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                `;
+            }
+        }
+
+        // Active Navigation Link on Scroll
+        const sections = document.querySelectorAll('.doc-section');
+        const navItems = document.querySelectorAll('.nav-item');
+
+        window.addEventListener('scroll', () => {
+            let currentSec = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 100)) {
+                    currentSec = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.querySelector('a').getAttribute('href') === `#${currentSec}`) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Search Filter Logic
+        const searchInput = document.getElementById('sidebarSearch');
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.ui-card');
+            
+            cards.forEach(card => {
+                const title = card.querySelector('h3') ? card.querySelector('h3').textContent.toLowerCase() : '';
+                const text = card.textContent.toLowerCase();
+                if (title.includes(term) || text.includes(term)) {
+                    card.style.display = 'block';
+                } else if (term !== '') {
+                    card.style.display = 'none';
+                } else {
+                    card.style.display = 'block';
+                }
+            });
+        });
+
+        // Copy Code to Clipboard
+        function copyCode(btn) {
+            const pre = btn.nextElementSibling;
+            const text = pre.textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                btn.textContent = 'Kopyalandı!';
+                setTimeout(() => {
+                    btn.textContent = 'Kopyala';
+                }, 2000);
+            });
+        }
+
+        // Checklist Logic
+        function toggleChecklistItem(item) {
+            item.classList.toggle('checked');
+            calculateChecklistProgress();
+        }
+
+        function calculateChecklistProgress() {
+            const items = document.querySelectorAll('.checklist-item');
+            const checkedItems = document.querySelectorAll('.checklist-item.checked');
+            const percent = items.length > 0 ? Math.round((checkedItems.length / items.length) * 100) : 0;
+            
+            document.getElementById('checklistProgressBar').style.width = percent + '%';
+            document.getElementById('checklistProgressText').textContent = percent + '%';
+        }
+
+        // Lightbox Logic
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+
+        function openLightbox(src, caption) {
+            lightboxImg.src = src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        // Simulator Logic: Hamburger Customizer
+        const prices = {
+            patty: 30,
+            cheddar: 15
+        };
+        const counts = {
+            patty: 0,
+            cheddar: 0
+        };
+
+        function updateSimCounter(option, change) {
+            if (option === 'patty') {
+                const newval = counts.patty + change;
+                if (newval >= 0 && newval <= 2) {
+                    counts.patty = newval;
+                }
+            } else if (option === 'cheddar') {
+                const newval = counts.cheddar + change;
+                if (newval >= 0) {
+                    counts.cheddar = newval;
+                }
+            }
+            
+            document.getElementById(`val-${option}`).textContent = counts[option];
+            calculateSimTotal();
+        }
+
+        function calculateSimTotal() {
+            const pattyCost = counts.patty * prices.patty;
+            const cheddarCost = counts.cheddar * prices.cheddar;
+            const total = 180 + pattyCost + cheddarCost;
+
+            document.getElementById('txt-patty').textContent = `${pattyCost} TL`;
+            document.getElementById('txt-cheddar').textContent = `${cheddarCost} TL`;
+            document.getElementById('sim-total-price').textContent = `${total} TL`;
+        }
+
+        // Simulator Logic: Toast Notification
+        let toastCounter = 0;
+        function spawnSimToast() {
+            toastCounter++;
+            const container = document.getElementById('winToastsContainer');
+            
+            // Limit to max 4 simulated toasts in view
+            if (container.children.length >= 4) {
+                container.removeChild(container.firstChild);
+            }
+
+            const toast = document.createElement('div');
+            toast.className = 'win-toast';
+            toast.id = `sim-toast-${toastCounter}`;
+            toast.innerHTML = `
+                <div class="win-toast-header">
+                    <span>Sipariş #${1000 + toastCounter}</span>
+                    <span class="win-toast-close" onclick="closeSimToast('${toast.id}')">&times;</span>
+                </div>
+                <div class="win-toast-body">
+                    <strong>Masa ${Math.floor(Math.random()*15)+1}</strong> Yeni sipariş eklendi. Onay bekleniyor.
+                </div>
+            `;
+            
+            container.appendChild(toast);
+
+            // Play simulated synth sound if audio API is available
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // Play Chime chord notes sequentially: C5 (523.25Hz) -> E5 (659.25Hz) -> G5 (783.99Hz)
+                const playNote = (freq, delay, duration) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.frequency.value = freq;
+                    osc.type = 'sine';
+                    
+                    gain.gain.setValueAtTime(0, audioCtx.currentTime);
+                    gain.gain.linearRampToValueAtTime(0.12, audioCtx.currentTime + delay);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+                    
+                    osc.start(audioCtx.currentTime + delay);
+                    osc.stop(audioCtx.currentTime + delay + duration);
+                };
+                
+                playNote(523.25, 0, 0.4);
+                playNote(659.25, 0.12, 0.4);
+                playNote(783.99, 0.24, 0.6);
+            } catch (e) {
+                // Audio Context not allowed/supported
+            }
+        }
+
+        function closeSimToast(id) {
+            const toast = document.getElementById(id);
+            if (toast) {
+                toast.style.animation = 'slideIn 0.2s cubic-bezier(0.4, 0, 0.2, 1) reverse';
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        toast.parentNode.removeChild(toast);
+                    }
+                }, 180);
+            }
+        }
+
+        // Simulator Logic: Order tracking
+        function setTrackerStep(stepIndex) {
+            const steps = document.querySelectorAll('.tracker-step');
+            const progressLine = document.getElementById('trackerProgressLine');
+            const mapArea = document.getElementById('mapAnimationArea');
+            const courier = document.getElementById('mapCourier');
+
+            steps.forEach((step, idx) => {
+                if (idx <= stepIndex) {
+                    step.classList.add('active');
+                } else {
+                    step.classList.remove('active');
+                }
+            });
+
+            // Update line percentage
+            const percentage = (stepIndex / (steps.length - 1)) * 100;
+            progressLine.style.width = percentage + '%';
+
+            // Show map and animate courier if on status "Yolda" (index 2)
+            if (stepIndex === 2) {
+                mapArea.style.display = 'flex';
+                courier.style.left = '10px';
+                setTimeout(() => {
+                    courier.style.left = 'calc(100% - 60px)';
+                }, 100);
+            } else if (stepIndex === 3) {
+                mapArea.style.display = 'flex';
+                courier.style.left = 'calc(100% - 60px)';
+            } else {
+                mapArea.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Kullanıcılar — kendi profillerini okuyabilir/yazabilir, admin hepsini görebilir
+    match /users/{userId} {
+      allow read: if request.auth != null && (request.auth.uid == userId || isAdmin());
+      allow create: if request.auth != null && request.auth.uid == userId;
+      allow update: if request.auth != null && (request.auth.uid == userId || isAdmin());
+      allow delete: if isAdmin();
+    }
+
+    // Masa QR Garson/Hesap İstekleri — herkes istek gönderebilir ve okuyabilir (guest desteği)
+    match /tableRequests/{requestId} {
+      allow read, write: if true;
+    }
+
+    // Menü kategorileri — herkes okuyabilir, admin yazabilir
+    match /categories/{catId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Menü ürünleri — herkes okuyabilir, admin yazabilir
+    match /menuItems/{itemId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Siparişler — kullanıcı kendi siparişini oluşturabilir/okuyabilir, admin yönetebilir.
+    // Kuryeler PIN girişiyle çalıştığından (auth olmadan) teslimat siparişlerini okuyabilir ve güncelleyebilir.
+    match /orders/{orderId} {
+      allow create: if request.auth != null && request.auth.token.email_verified == true;
+      allow read: if (request.auth != null && (resource.data.userId == request.auth.uid || isAdmin())) 
+                  || (resource.data.orderType == 'delivery');
+      allow update: if isAdmin() || (resource.data.orderType == 'delivery' && request.resource.data.orderType == 'delivery');
+      allow delete: if isAdmin();
+    }
+
+    // Ayarlar — herkes okuyabilir, admin yazabilir
+    match /settings/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Geri bildirimler — herkes gönderebilir (create), sadece admin okuyabilir/yönetebilir
+    match /feedbacks/{feedbackId} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Yorumlar & Değerlendirmeler — herkes okuyabilir, giriş yapmış kullanıcılar yazabilir
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if request.auth != null;
+      allow update, delete: if isAdmin();
+    }
+
+    // Promosyonlar — herkes okuyabilir, admin yazabilir
+    match /promotions/{promoId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Sadakat işlemleri — kullanıcı kendi işlemlerini okuyabilir, admin hepsini yönetebilir
+    match /loyaltyTransactions/{txId} {
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      allow read: if request.auth != null && (resource.data.userId == request.auth.uid || isAdmin());
+      allow update, delete, create: if isAdmin();
+    }
+
+    // Push abonelikleri — kuryeler PIN girişiyle çalıştığından herkes okuyabilir/yazabilir
+    match /pushSubscriptions/{userId} {
+      allow read, write: if true;
+    }
+
+    // Özel Raporlar — Sadece admin okuyabilir ve yazabilir
+    match /customReports/{reportId} {
+      allow read, write: if isAdmin();
+    }
+
+    // Rezervasyonlar — herkes oluşturabilir (create), sadece admin, kendi e-postasına göre sorgulayanlar veya email/telefon alanları dolu olanlar okuyabilir
+    match /reservations/{resId} {
+      allow create: if true;
+      allow read: if isAdmin() || (request.auth != null && resource.data.email == request.auth.token.email) || (resource.data.email != null && resource.data.phone != null);
+      allow update, delete: if isAdmin();
+    }
+
+    // Kurye Konum Takibi — herkes kuryeyi izleyebilir, kurye kendi konumunu güncelleyebilir
+    match /courierLocations/{courierId} {
+      allow read, write: if true;
+    }
+
+    // Envanter (Stok Hammaddeleri) — Sadece admin yönetebilir
+    match /inventory/{itemId} {
+      allow read, write: if isAdmin();
+    }
+
+    // Zayiat Günlükleri — Sadece admin yönetebilir
+    match /wasteLogs/{logId} {
+      allow read, write: if isAdmin();
+    }
+
+    // Admin kontrolü
+    function isAdmin() {
+      return request.auth != null &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+  }
+}

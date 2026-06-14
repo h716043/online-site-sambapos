@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<script>
+  (function() {
+    const t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nihai Dağıtım Rehberi · Lezzet Kapısı PWA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#030c18;--bg2:#061325;--bg3:#091a33;
+  --card:rgba(8,18,36,0.97);--card2:rgba(12,24,46,0.9);
+  --border:rgba(255,255,255,0.065);--border2:rgba(255,255,255,0.035);
+  --primary:#ff6b35;--pr-d:#cc4f1a;--pr-glow:rgba(255,107,53,0.14);--pr-glow2:rgba(255,107,53,0.06);
+  --gh:#a78bfa;--gh-bg:rgba(124,92,191,0.09);--gh-br:rgba(124,92,191,0.22);
+  --ntl:#2dd4bf;--ntl-bg:rgba(0,199,183,0.09);--ntl-br:rgba(0,199,183,0.22);
+  --fb:#fbbf24;--fb-bg:rgba(251,191,36,0.09);--fb-br:rgba(251,191,36,0.22);
+  --ai:#7dd3fc;--ai-bg:rgba(56,189,248,0.08);--ai-br:rgba(56,189,248,0.2);
+  --ok:#22c55e;--ok-bg:rgba(34,197,94,0.07);--ok-br:rgba(34,197,94,0.18);
+  --wn:#f59e0b;--wn-bg:rgba(245,158,11,0.07);--wn-br:rgba(245,158,11,0.2);
+  --er:#ef4444;--er-bg:rgba(239,68,68,0.07);--er-br:rgba(239,68,68,0.2);
+  --info:#38bdf8;--info-bg:rgba(56,189,248,0.06);--info-br:rgba(56,189,248,0.18);
+  --tip:#c084fc;--tip-bg:rgba(192,132,252,0.06);--tip-br:rgba(192,132,252,0.18);
+  --tx:#eef2ff;--tx2:#8b9dc0;--tx3:#3e5070;--tx4:#253447;
+  --r:18px;--rs:12px;--rx:8px;
+  --fn:'Plus Jakarta Sans',sans-serif;--fh:'Outfit',sans-serif;--fc:'Fira Code',monospace;
+}
+html[data-theme="light"] {
+  --bg:#f8fafc;--bg2:#ffffff;--bg3:#e2e8f0;
+  --card:rgba(255,255,255,0.96);--card2:rgba(248,250,252,0.9);
+  --border:rgba(15,23,42,0.08);--border2:rgba(15,23,42,0.04);
+  --primary:#ff6b35;--pr-d:#cc4f1a;--pr-glow:rgba(255,107,53,0.12);--pr-glow2:rgba(255,107,53,0.05);
+  --gh:#6d28d9;--gh-bg:rgba(109,40,217,0.06);--gh-br:rgba(109,40,217,0.18);
+  --ntl:#0d9488;--ntl-bg:rgba(13,148,136,0.06);--ntl-br:rgba(13,148,136,0.18);
+  --fb:#d97706;--fb-bg:rgba(217,119,6,0.06);--fb-br:rgba(217,119,6,0.18);
+  --ai:#0284c7;--ai-bg:rgba(2, 132, 199, 0.06);--ai-br:rgba(2, 132, 199, 0.18);
+  --ok:#16a34a;--ok-bg:rgba(22, 163, 74, 0.06);--ok-br:rgba(22, 163, 74, 0.16);
+  --wn:#ca8a04;--wn-bg:rgba(202, 138, 4, 0.06);--wn-br:rgba(202, 138, 4, 0.16);
+  --er:#dc2626;--er-bg:rgba(220, 38, 38, 0.06);--er-br:rgba(220, 38, 38, 0.16);
+  --info:#0284c7;--info-bg:rgba(2, 132, 199, 0.05);--info-br:rgba(2, 132, 199, 0.16);
+  --tip:#7c3aed;--tip-bg:rgba(124, 58, 237, 0.05);--tip-br:rgba(124, 58, 237, 0.16);
+  --tx:#0f172a;--tx2:#475569;--tx3:#94a3b8;--tx4:#cbd5e1;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body, .phase, .stat, .sbd, .pbann, .dah, td, th, h1, h2, h3, h4, p, span, li, code, a {
+  transition: background 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+body{background:var(--bg);color:var(--tx);font-family:var(--fn);line-height:1.75;overflow-x:hidden}
+
+/* THEME TOGGLE */
+.theme-toggle {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 1000;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--tx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.24);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+html[data-theme="light"] .theme-toggle {
+  box-shadow: 0 8px 32px rgba(15,23,42,0.08);
+}
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.theme-toggle:hover {
+  transform: scale(1.08);
+  border-color: var(--primary);
+  color: var(--primary);
+  box-shadow: 0 8px 32px var(--pr-glow);
+}
+.theme-toggle:hover svg {
+  transform: rotate(45deg);
+}
+.theme-toggle:active {
+  transform: scale(0.95);
+}
+.theme-toggle .sun-icon { display: block; }
+.theme-toggle .moon-icon { display: none; }
+
+html[data-theme="light"] .theme-toggle .sun-icon { display: none; }
+html[data-theme="light"] .theme-toggle .moon-icon { display: block; }
+
+/* LIGHT THEME OVERRIDES */
+html[data-theme="light"] h1 {
+  background: linear-gradient(140deg, #0f172a 0%, #334155 60%, var(--primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html[data-theme="light"] .bgfx {
+  background: radial-gradient(ellipse 70% 55% at 0% 0%,rgba(255,107,53,0.04) 0%,transparent 60%),
+             radial-gradient(ellipse 55% 40% at 100% 100%,rgba(0,199,183,0.03) 0%,transparent 55%),
+             radial-gradient(ellipse 40% 30% at 50% 50%,rgba(167,139,250,0.02) 0%,transparent 70%);
+}
+html[data-theme="light"] .bggrid {
+  background-image: linear-gradient(rgba(15, 23, 42, 0.025) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(15, 23, 42, 0.025) 1px,transparent 1px);
+}
+html[data-theme="light"] .ann {
+  background: rgba(0, 0, 0, 0.015);
+  border-color: rgba(15, 23, 42, 0.12);
+}
+html[data-theme="light"] .tlb:hover {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+html[data-theme="light"] .phase {
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+}
+html[data-theme="light"] th {
+  background: rgba(0, 0, 0, 0.02);
+}
+html[data-theme="light"] tr:hover td {
+  background: rgba(0, 0, 0, 0.008);
+}
+html[data-theme="light"] td.tc {
+  color: #b91c1c;
+}
+html[data-theme="light"] code {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(15, 23, 42, 0.08);
+  color: #b91c1c;
+}
+html[data-theme="light"] .cb {
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+html[data-theme="light"] .dah {
+  background: rgba(0, 0, 0, 0.018);
+}
+html[data-theme="light"] .phh {
+  background: rgba(0, 0, 0, 0.012);
+}
+html[data-theme="light"] .br.r {
+  background: rgba(239, 68, 68, 0.08);
+  color: #dc2626;
+  border-color: rgba(239, 68, 68, 0.18);
+}
+html[data-theme="light"] .br.o {
+  background: rgba(22, 163, 74, 0.08);
+  color: #16a34a;
+  border-color: rgba(22, 163, 74, 0.18);
+}
+html[data-theme="light"] .br.y {
+  background: rgba(217, 119, 6, 0.08);
+  color: #d97706;
+  border-color: rgba(217, 119, 6, 0.18);
+}
+html[data-theme="light"] .cl.suc strong { color: #15803d; }
+html[data-theme="light"] .cl.wrn strong { color: #b45309; }
+html[data-theme="light"] .cl.dng strong { color: #b91c1c; }
+html[data-theme="light"] .cl.inf strong { color: #0369a1; }
+html[data-theme="light"] .cl.tip strong { color: #6d28d9; }
+
+/* BG */
+.bgfx{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 70% 55% at 0% 0%,rgba(255,107,53,0.055) 0%,transparent 60%),
+             radial-gradient(ellipse 55% 40% at 100% 100%,rgba(0,199,183,0.04) 0%,transparent 55%),
+             radial-gradient(ellipse 40% 30% at 50% 50%,rgba(167,139,250,0.02) 0%,transparent 70%)}
+.bggrid{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(255,255,255,0.013) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,0.013) 1px,transparent 1px);
+  background-size:60px 60px}
+
+/* PROGRESS */
+#pb{position:fixed;top:0;left:0;height:2.5px;width:0%;
+  background:linear-gradient(90deg,#ff6b35,#ff9f6b,#ffd166);z-index:9999;
+  transition:width .06s linear;box-shadow:0 0 8px rgba(255,107,53,0.5)}
+
+/* SIDEBAR */
+.sb{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:500;
+  display:flex;flex-direction:column;gap:3px}
+.sbi{display:flex;align-items:center;gap:9px;cursor:pointer;padding:3px 0;transition:all .2s}
+.sbd{width:6px;height:6px;border-radius:50%;background:var(--tx4);border:1.5px solid var(--tx4);
+  flex-shrink:0;transition:all .3s}
+.sbi.act .sbd{background:var(--primary);border-color:var(--primary);
+  box-shadow:0 0 8px rgba(255,107,53,0.55);width:8px;height:8px}
+.sbl{font-size:10px;font-weight:700;color:var(--tx3);white-space:nowrap;
+  opacity:0;transform:translateX(-5px);transition:all .2s;pointer-events:none;letter-spacing:.2px}
+.sbi:hover .sbl,.sbi.act .sbl{opacity:1;transform:translateX(0);color:var(--tx2)}
+
+/* WRAP */
+.wr{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:0 32px 140px}
+
+/* HERO */
+.hero{padding:90px 0 55px;text-align:center}
+.hbadge{display:inline-flex;align-items:center;gap:8px;
+  background:var(--pr-glow);border:1px solid rgba(255,107,53,0.22);
+  color:var(--primary);padding:7px 20px;border-radius:50px;
+  font-size:10.5px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase;margin-bottom:24px}
+h1{font-family:var(--fh);font-size:clamp(38px,5.8vw,70px);font-weight:900;
+  letter-spacing:-3px;line-height:1.06;margin-bottom:20px;
+  background:linear-gradient(140deg,#fff 0%,#b0c8f0 50%,var(--primary) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hdesc{font-size:17px;color:var(--tx2);max-width:600px;margin:0 auto 40px;line-height:1.75}
+.htags{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.ht{display:flex;align-items:center;gap:8px;padding:10px 20px;border-radius:50px;
+  font-size:13px;font-weight:700;border:1px solid;transition:transform .2s}
+.ht:hover{transform:translateY(-3px)}
+.ht.gh{background:var(--gh-bg);border-color:var(--gh-br);color:var(--gh)}
+.ht.ntl{background:var(--ntl-bg);border-color:var(--ntl-br);color:var(--ntl)}
+.ht.fb{background:var(--fb-bg);border-color:var(--fb-br);color:var(--fb)}
+.ht.ai{background:var(--ai-bg);border-color:var(--ai-br);color:var(--ai)}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px;margin:40px 0 55px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--rs);
+  padding:18px 16px;text-align:center;transition:border-color .25s,transform .2s}
+.stat:hover{border-color:rgba(255,107,53,0.16);transform:translateY(-2px)}
+.stat .n{font-family:var(--fh);font-size:30px;font-weight:900;color:var(--primary);margin-bottom:4px}
+.stat .l{font-size:11.5px;color:var(--tx2);font-weight:600;letter-spacing:.3px}
+
+/* TIMELINE */
+.tl{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;
+  gap:0;margin:0 0 55px;row-gap:18px}
+.tln{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:76px;text-align:center}
+.tlb{width:52px;height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center;
+  font-size:22px;border:1px solid;cursor:default;transition:transform .2s,box-shadow .2s}
+.tlb:hover{transform:scale(1.1);box-shadow:0 4px 20px rgba(0,0,0,0.4)}
+.tlb.c0{background:rgba(139,92,246,.1);border-color:rgba(139,92,246,.25)}
+.tlb.c1{background:var(--gh-bg);border-color:var(--gh-br)}
+.tlb.c2{background:var(--ntl-bg);border-color:var(--ntl-br)}
+.tlb.c3{background:var(--fb-bg);border-color:var(--fb-br)}
+.tlb.c4{background:var(--ai-bg);border-color:var(--ai-br)}
+.tlb.c5{background:rgba(34,197,94,.09);border-color:rgba(34,197,94,.22)}
+.tlb.c6{background:var(--er-bg);border-color:var(--er-br)}
+.tlb.c7{background:rgba(251,191,36,.09);border-color:rgba(251,191,36,.22)}
+.tlb.c8{background:var(--ok-bg);border-color:var(--ok-br)}
+.tll{font-size:9.5px;font-weight:800;color:var(--tx3);text-transform:uppercase;letter-spacing:.3px}
+.tlar{font-size:18px;color:var(--tx4);padding:0 3px;margin-bottom:22px}
+
+/* PHASE */
+.phase{background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  margin-bottom:38px;backdrop-filter:blur(24px);
+  box-shadow:0 8px 40px rgba(0,0,0,0.38);overflow:hidden;transition:border-color .3s}
+.phase:hover{border-color:rgba(255,107,53,0.1)}
+.phh{display:flex;align-items:flex-start;gap:18px;padding:28px 36px;
+  border-bottom:1px solid var(--border);background:rgba(255,255,255,0.012)}
+.phnum{width:46px;height:46px;border-radius:14px;flex-shrink:0;
+  background:var(--pr-glow);border:1.5px solid rgba(255,107,53,0.28);
+  color:var(--primary);font-family:var(--fh);font-weight:900;font-size:22px;
+  display:flex;align-items:center;justify-content:center;margin-top:2px}
+.phh h2{font-family:var(--fh);font-size:22px;font-weight:800;color:var(--tx);
+  letter-spacing:-.5px;margin-bottom:4px}
+.phh .sub{font-size:13px;color:var(--tx2);line-height:1.5}
+.phh .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mchip{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;
+  border-radius:50px;font-size:11px;font-weight:700;background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);color:var(--tx2)}
+.phb{padding:36px}
+
+/* PLATFORM BANNER */
+.pbann{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;
+  border-radius:var(--rs);border:1px solid;margin-bottom:28px}
+.pbann.gh{background:var(--gh-bg);border-color:var(--gh-br)}
+.pbann.ntl{background:var(--ntl-bg);border-color:var(--ntl-br)}
+.pbann.fb{background:var(--fb-bg);border-color:var(--fb-br)}
+.pbann.ai{background:var(--ai-bg);border-color:var(--ai-br)}
+.pbann.info{background:var(--info-bg);border-color:var(--info-br)}
+.pbann.ok{background:var(--ok-bg);border-color:var(--ok-br)}
+.pbann .bi{font-size:28px;flex-shrink:0;padding-top:1px}
+.pbann h3{font-family:var(--fh);font-size:15.5px;font-weight:700;color:var(--tx);margin-bottom:4px}
+.pbann p{font-size:13px;color:var(--tx2);margin:0;line-height:1.65}
+
+/* STEP LIST */
+.sl{list-style:none}
+.s{display:flex;gap:20px;padding:24px 0;border-bottom:1px solid var(--border2)}
+.s:last-child{border-bottom:none;padding-bottom:0}
+.s:first-child{padding-top:0}
+.snum{width:32px;height:32px;border-radius:50%;background:var(--bg2);border:1.5px solid var(--border);
+  color:var(--primary);font-family:var(--fh);font-weight:800;font-size:12.5px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:3px}
+.sb2{}
+.sb2 h4{font-family:var(--fh);font-size:16px;font-weight:800;color:var(--tx);margin-bottom:9px}
+.sb2 p{font-size:13.5px;color:var(--tx2);margin-bottom:11px;line-height:1.72}
+.sb2 p:last-child{margin-bottom:0}
+.sb2 a{color:var(--primary);text-decoration:none;font-weight:600}
+.sb2 a:hover{text-decoration:underline}
+.sb2 ul{margin:8px 0 11px 18px}
+.sb2 ol{margin:8px 0 11px 18px}
+.sb2 li{font-size:13.5px;color:var(--tx2);margin-bottom:6px;line-height:1.65}
+.sb2 strong{color:var(--tx);font-weight:700}
+
+/* WHY BOX */
+.why{background:rgba(192,132,252,0.05);border:1px solid rgba(192,132,252,0.15);
+  border-left:3px solid var(--tip);border-radius:var(--rx);padding:14px 16px;margin:13px 0}
+.why-t{font-size:10.5px;font-weight:800;color:var(--tip);letter-spacing:1.8px;
+  text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.why p{font-size:13px;color:var(--tx2);margin:0;line-height:1.68}
+
+/* SEE BOX */
+.see{background:rgba(34,197,94,0.05);border:1px solid rgba(34,197,94,0.16);
+  border-left:3px solid var(--ok);border-radius:var(--rx);padding:14px 16px;margin:13px 0}
+.see-t{font-size:10.5px;font-weight:800;color:var(--ok);letter-spacing:1.8px;
+  text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.see p,.see li{font-size:13px;color:var(--tx2);line-height:1.68}
+.see ul{margin:6px 0 0 14px}
+.see li{margin-bottom:4px}
+
+/* SCREEN ANN */
+.ann{background:rgba(255,255,255,0.014);border:1px dashed rgba(255,255,255,0.09);
+  border-radius:var(--rx);padding:16px 18px;margin:13px 0}
+.ann-t{font-size:10.5px;font-weight:800;color:var(--tx3);letter-spacing:1.8px;
+  text-transform:uppercase;margin-bottom:9px;display:flex;align-items:center;gap:6px}
+.ann p{font-size:13px;color:var(--tx2);margin:0;line-height:1.68}
+.ann ol,.ann ul{margin:7px 0 0 16px}
+.ann li{font-size:13px;color:var(--tx2);margin-bottom:5px;line-height:1.65}
+
+/* ERR BOX */
+.err{background:rgba(239,68,68,0.05);border:1px solid rgba(239,68,68,0.18);
+  border-left:3px solid var(--er);border-radius:var(--rx);padding:14px 16px;margin:13px 0}
+.err-t{font-size:10.5px;font-weight:800;color:var(--er);letter-spacing:1.8px;
+  text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.err p,.err li{font-size:13px;color:var(--tx2);line-height:1.68}
+.err ul{margin:6px 0 0 14px}
+.err li{margin-bottom:4px}
+.err code{color:#fca5a5}
+
+/* CODE BLOCK */
+.cb{background:#010c1b;border:1px solid rgba(255,255,255,0.04);border-radius:var(--rs);
+  margin:14px 0;overflow:hidden;box-shadow:0 6px 26px rgba(0,0,0,0.55)}
+.cbt{display:flex;align-items:center;justify-content:space-between;
+  padding:9px 16px;border-bottom:1px solid rgba(255,255,255,0.035);background:rgba(255,255,255,0.018)}
+.dots{display:flex;gap:5px}
+.dots span{width:10px;height:10px;border-radius:50%}
+.dr{background:#ef4444}.dy{background:#fbbf24}.dg{background:#22c55e}
+.cfn{font-size:10.5px;font-family:var(--fc);color:var(--tx3);letter-spacing:.3px}
+.ccp{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);
+  color:var(--tx2);padding:4px 12px;border-radius:6px;font-size:10.5px;font-weight:700;
+  cursor:pointer;font-family:var(--fn);transition:all .18s}
+.ccp:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.cbody{padding:20px 22px;overflow-x:auto}
+.cbody pre{font-family:var(--fc);font-size:13px;line-height:1.95;color:#93c5fd;white-space:pre}
+.cm{color:#2a4060}.kw{color:#c084fc}.st{color:#6ee7b7}.fl{color:#fde68a}
+.ky{color:#f9a8d4}.vl{color:#a5f3fc}.ok2{color:#22c55e}.er2{color:#f87171}
+.nu{color:#fca5a5}.wn2{color:#f59e0b}
+
+/* INLINE CODE */
+code{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.09);
+  padding:1.5px 6px;border-radius:5px;font-family:var(--fc);font-size:12.5px;color:#fca5a5}
+
+/* CALLOUT */
+.cl{display:flex;gap:12px;padding:14px 16px;border-radius:var(--rx);
+  margin:13px 0;align-items:flex-start}
+.cl .ci2{font-size:17px;flex-shrink:0;padding-top:2px}
+.cl .ct{font-size:13.5px;color:var(--tx2);line-height:1.67}
+.cl .ct strong{display:block;font-size:13px;margin-bottom:4px}
+.cl .ct ul{margin:5px 0 0 14px}
+.cl .ct li{margin-bottom:3px;font-size:13px}
+.cl .ct a{color:var(--primary);text-decoration:none;font-weight:600}
+.cl.suc{background:var(--ok-bg);border:1px solid var(--ok-br)}.cl.suc strong{color:#86efac}
+.cl.wrn{background:var(--wn-bg);border:1px solid var(--wn-br)}.cl.wrn strong{color:#fcd34d}
+.cl.dng{background:var(--er-bg);border:1px solid var(--er-br)}.cl.dng strong{color:#fca5a5}
+.cl.inf{background:var(--info-bg);border:1px solid var(--info-br)}.cl.inf strong{color:#7dd3fc}
+.cl.tip{background:var(--tip-bg);border:1px solid var(--tip-br)}.cl.tip strong{color:#c4b5fd}
+
+/* DETAIL ACCORDION */
+.da{border:1px solid var(--border);border-radius:var(--rx);margin:12px 0;overflow:hidden}
+.dah{display:flex;align-items:center;gap:10px;padding:13px 16px;
+  background:rgba(255,255,255,0.016);cursor:pointer;font-size:13.5px;
+  font-weight:600;color:var(--tx2);transition:color .2s}
+.dah:hover{color:var(--tx)}
+.dah .dar{margin-left:auto;transition:transform .3s;font-size:13px;color:var(--tx3)}
+.da.open .dar{transform:rotate(180deg)}
+.dab{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.da.open .dab{max-height:3000px}
+.dai{padding:18px 18px 22px;border-top:1px solid var(--border2)}
+
+/* ENV TABLE */
+.etw{overflow-x:auto;margin:14px 0;border-radius:var(--rx);border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--border2);vertical-align:top}
+th{color:var(--tx);font-weight:700;background:rgba(255,255,255,0.022);
+  font-size:11.5px;letter-spacing:.5px}
+td{color:var(--tx2)}
+tr:hover td{background:rgba(255,255,255,0.01)}
+td.tc{font-family:var(--fc);font-size:11.5px;color:#fca5a5}
+.br{display:inline-block;padding:2px 8px;border-radius:50px;font-size:10.5px;
+  font-weight:700;white-space:nowrap}
+.br.r{background:rgba(239,68,68,0.12);color:#fca5a5;border:1px solid rgba(239,68,68,0.2)}
+.br.o{background:rgba(34,197,94,0.1);color:#86efac;border:1px solid rgba(34,197,94,0.2)}
+.br.y{background:rgba(245,158,11,0.1);color:#fcd34d;border:1px solid rgba(245,158,11,0.2)}
+
+/* SEC LABEL */
+.sl2{display:flex;align-items:center;gap:10px;font-size:10.5px;font-weight:800;
+  letter-spacing:2px;text-transform:uppercase;color:var(--tx3);margin:26px 0 14px}
+.sl2::before,.sl2::after{content:'';flex:1;height:1px;background:var(--border2)}
+
+/* CHECKLIST */
+.chl{list-style:none}
+.chi{display:flex;align-items:flex-start;gap:12px;padding:12px 0;
+  border-bottom:1px solid var(--border2);font-size:13.5px;color:var(--tx2);
+  cursor:pointer;user-select:none;transition:color .2s}
+.chi:last-child{border:none}
+.chi:hover{color:var(--tx)}
+.chbox{width:20px;height:20px;border-radius:7px;border:1.5px solid var(--border);
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-size:10px;transition:all .18s;margin-top:2px}
+.chi.done .chbox{background:var(--ok);border-color:var(--ok);color:#fff}
+.chi.done .chtx{text-decoration:line-through;color:var(--tx3)}
+.prog-wrap{margin-bottom:20px}
+.prog-bar-bg{height:7px;background:rgba(255,255,255,0.06);border-radius:50px;overflow:hidden}
+.prog-bar{height:100%;background:linear-gradient(90deg,var(--ok),#4ade80);
+  border-radius:50px;transition:width .4s ease;width:0%}
+.prog-txt{font-size:12px;color:var(--tx3);margin-top:7px;font-weight:600}
+
+/* FAQ */
+.fqi{border-bottom:1px solid var(--border2)}
+.fqq{display:flex;justify-content:space-between;align-items:center;padding:17px 0;
+  cursor:pointer;font-weight:600;font-size:14.5px;color:var(--tx);gap:14px;transition:color .2s}
+.fqq:hover{color:var(--primary)}
+.fqar{color:var(--tx3);font-size:16px;transition:transform .3s;flex-shrink:0}
+.fqi.open .fqar{transform:rotate(180deg);color:var(--primary)}
+.fqa{max-height:0;overflow:hidden;transition:max-height .42s ease,padding .3s;
+  font-size:13.5px;color:var(--tx2);line-height:1.75}
+.fqi.open .fqa{max-height:800px;padding-bottom:18px}
+.fqa a{color:var(--primary);text-decoration:none;font-weight:600}
+.fqa ol,.fqa ul{margin:8px 0 0 16px}
+.fqa li{margin-bottom:5px}
+
+/* DIVIDER */
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:30px 0}
+
+/* FOOTER */
+.footer{text-align:center;margin-top:60px;padding-top:40px;border-top:1px solid var(--border)}
+.footer p{font-size:12.5px;color:var(--tx3);margin-bottom:5px}
+.footer strong{color:var(--primary)}
+
+@media(max-width:720px){
+  .wr{padding:0 14px 80px}
+  .phb{padding:22px 16px}
+  .phh{padding:20px 16px}
+  .sb{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="bgfx"></div>
+<div class="bggrid"></div>
+<div id="pb"></div>
+
+<button class="theme-toggle" id="theme-toggle" aria-label="Temayı Değiştir" title="Temayı Değiştir">
+  <!-- Sun SVG -->
+  <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="5"></circle>
+    <line x1="12" y1="1" x2="12" y2="3"></line>
+    <line x1="12" y1="21" x2="12" y2="23"></line>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+    <line x1="1" y1="12" x2="3" y2="12"></line>
+    <line x1="21" y1="12" x2="23" y2="12"></line>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+    <line x1="18.36" y1="4.22" x2="19.78" y2="5.64"></line>
+  </svg>
+  <!-- Moon SVG -->
+  <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+</button>
+
+<!-- SIDEBAR -->
+<nav class="sb" id="sb">
+  <div class="sbi act" data-t="hero"><div class="sbd"></div><span class="sbl">Giriş</span></div>
+  <div class="sbi" data-t="p0"><div class="sbd"></div><span class="sbl">0 · Sistemin Mantığı</span></div>
+  <div class="sbi" data-t="p1"><div class="sbd"></div><span class="sbl">1 · Hesap Açma</span></div>
+  <div class="sbi" data-t="p2"><div class="sbd"></div><span class="sbl">2 · Node.js & Git</span></div>
+  <div class="sbi" data-t="p3"><div class="sbd"></div><span class="sbl">3 · GitHub Deposu</span></div>
+  <div class="sbi" data-t="p4"><div class="sbd"></div><span class="sbl">4 · Netlify Deploy</span></div>
+  <div class="sbi" data-t="p5"><div class="sbd"></div><span class="sbl">5 · Env Variables</span></div>
+  <div class="sbi" data-t="p6"><div class="sbd"></div><span class="sbl">6 · Firebase Kurallar</span></div>
+  <div class="sbi" data-t="p7"><div class="sbd"></div><span class="sbl">7 · Firebase Auth</span></div>
+  <div class="sbi" data-t="p8"><div class="sbd"></div><span class="sbl">8 · İlk Admin Hesabı</span></div>
+  <div class="sbi" data-t="p9"><div class="sbd"></div><span class="sbl">9 · Garson AI</span></div>
+  <div class="sbi" data-t="p10"><div class="sbd"></div><span class="sbl">10 · Özel Domain</span></div>
+  <div class="sbi" data-t="p11"><div class="sbd"></div><span class="sbl">11 · Test & Doğrulama</span></div>
+  <div class="sbi" data-t="p12"><div class="sbd"></div><span class="sbl">12 · Güncelleme</span></div>
+  <div class="sbi" data-t="p13"><div class="sbd"></div><span class="sbl">13 · Sorun Giderme</span></div>
+  <div class="sbi" data-t="p14"><div class="sbd"></div><span class="sbl">14 · İzleme & Bakım</span></div>
+  <div class="sbi" data-t="cl"><div class="sbd"></div><span class="sbl">Kontrol Listesi</span></div>
+  <div class="sbi" data-t="faq"><div class="sbd"></div><span class="sbl">SSS</span></div>
+</nav>
+
+<div class="wr">
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero" id="hero">
+  <div class="hbadge">🚀 14 Aşama · Sıfır Adım Atlanmaz · Her Komutun Çıktısı Gösterilir</div>
+  <h1>Lezzet Kapısı'nı<br>İnternete Yayınlayın</h1>
+  <p class="hdesc">Her komutun <em>neden</em> çalıştığını, her butonun tam konumunu, her adım sonrasında ekranda <em>ne görmeniz gerektiğini</em> — hiçbir teknik bilgi varsaymadan, sözcük sözcük anlatan nihai rehber.</p>
+  <div class="htags">
+    <div class="ht gh">🐙 GitHub · Sürüm Kontrolü</div>
+    <div class="ht ntl">⚡ Netlify · Canlı Yayın</div>
+    <div class="ht fb">🔥 Firebase · Veri Tabanı</div>
+    <div class="ht ai">🤖 Gemini AI · Garson Asistan</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="n">14</div><div class="l">Aşama</div></div>
+  <div class="stat"><div class="n">~2 saat</div><div class="l">İlk kurulum</div></div>
+  <div class="stat"><div class="n">3 komut</div><div class="l">Sonraki güncellemeler</div></div>
+  <div class="stat"><div class="n">%100</div><div class="l">Ücretsiz altyapı</div></div>
+  <div class="stat"><div class="n">SSL</div><div class="l">Otomatik HTTPS</div></div>
+  <div class="stat"><div class="n">CDN</div><div class="l">Küresel dağıtım</div></div>
+</div>
+
+<!-- TIMELINE -->
+<div class="tl">
+  <div class="tln"><div class="tlb c0">⚙️</div><div class="tll">Kurulum</div></div><div class="tlar">›</div>
+  <div class="tln"><div class="tlb c1">🐙</div><div class="tll">GitHub</div></div><div class="tlar">›</div>
+  <div class="tln"><div class="tlb c2">⚡</div><div class="tll">Netlify</div></div><div class="tlar">›</div>
+  <div class="tln"><div class="tlb c3">🔥</div><div class="tll">Firebase</div></div><div class="tlar">›</div>
+  <div class="tln"><div class="tlb c7">👤</div><div class="tll">Admin</div></div><div class="tlar">›</div>
+  <div class="tln"><div class="tlb c4">🤖</div><div class="tll">Garson AI</div></div><div class="tlar">›</div>
+  <div class="tln"><div class="tlb c5">🧪</div><div class="tll">Test</div></div><div class="tlar">›</div>
+  <div class="tln"><div class="tlb c8">✅</div><div class="tll">Yayında!</div></div>
+</div>
+
+<!-- ═══════════ PHASE 0: Sistem Mantığı ═══════════ -->
+<section class="phase" id="p0">
+  <div class="phh">
+    <div class="phnum">0</div>
+    <div>
+      <h2>Sistemin Tam Mantığı — Okumayı Atlamamayın</h2>
+      <div class="sub">Hangi parça neden gerekli? Aralarındaki bağlantı nasıl çalışır?</div>
+      <div class="meta"><span class="mchip">📖 Okuma · 5 dk</span></div>
+    </div>
+  </div>
+  <div class="phb">
+
+    <div class="sl2">Büyük Resim</div>
+    <div class="cl inf">
+      <div class="ci2">🔗</div>
+      <div class="ct">
+        <strong>Koddan Canlı Siteye: Adım Adım Akış</strong>
+        <ol style="margin:8px 0 0 16px">
+          <li>Siz kodu bilgisayarınızda yazarsınız veya değiştirirsiniz.</li>
+          <li><code>git push</code> komutuyla kodu <strong>GitHub</strong>'a gönderirsiniz.</li>
+          <li>GitHub bir "webhook" (tetikleyici) sinyali Netlify'a gönderir: "yeni kod geldi!"</li>
+          <li><strong>Netlify</strong> kodu GitHub'dan indirir. <code>npm install</code> ile paketleri yükler, <code>npm run build</code> ile Next.js'i derler.</li>
+          <li>Netlify derlenen dosyaları kendi CDN (küresel dağıtım ağı) sunucularına yükler.</li>
+          <li>Kullanıcı sitenizi açtığında dosyalar Netlify'dan tarayıcısına gelir.</li>
+          <li>Tarayıcıdaki JavaScript kodu, kullanıcı işlemlerinde <strong>Firebase Firestore</strong>'a bağlanır: menü okuma, sipariş yazma, kullanıcı girişi vb.</li>
+          <li>Garson AI butonu tıklandığında istek Netlify'daki <strong>API Route</strong>'a gider, oradan <strong>Gemini API</strong>'ye iletilir, yanıt kullanıcıya döner.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="sl2">Platform Rolleri</div>
+    <div class="etw">
+      <table>
+        <thead><tr><th>Platform</th><th>Rolü</th><th>Olmadan ne olur?</th><th>Maliyet</th></tr></thead>
+        <tbody>
+          <tr><td><strong>GitHub</strong></td><td>Kaynak kodu depolar. Netlify buradan okur. Sürüm geçmişi tutar — hatalı güncellemeyi geri alabilirsiniz.</td><td>Netlify'a kod gönderilemez. Güncelleme yapılamaz.</td><td>Ücretsiz</td></tr>
+          <tr><td><strong>Netlify</strong></td><td>Kodu derler, web sitesine çevirir, dünyaya açar. Otomatik HTTPS sertifikası verir. CDN ile hızlandırır.</td><td>Site hiç olmaz. Domain çalışmaz.</td><td>Ücretsiz (100GB/ay)</td></tr>
+          <tr><td><strong>Firebase Firestore</strong></td><td>Siparişler, menüler, masalar, rezervasyonlar burada saklanır. Gerçek zamanlı — garson paneli siparişi anında görür.</td><td>Hiçbir veri kaydedilmez. Uygulama boş görünür.</td><td>Ücretsiz (50K okuma/gün)</td></tr>
+          <tr><td><strong>Firebase Auth</strong></td><td>Kullanıcı giriş/kayıt sistemi. "Kimin girdiğini" bilmek için şarttır.</td><td>Kimse giriş yapamaz. Admin paneli erişilemez.</td><td>Ücretsiz (10K/ay)</td></tr>
+          <tr><td><strong>Gemini API</strong></td><td>Garson AI'nın "beyin"i. Menü hakkında doğal dilde soru-cevap.</td><td>Sistem yerel motora döner, yine çalışır ama yanıtlar daha basit olur.</td><td>Ücretsiz (1500 istek/gün)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sl2">Güvenlik Modeli</div>
+    <div class="cl dng">
+      <div class="ci2">🔐</div>
+      <div class="ct">
+        <strong>Gizli Anahtarlar Asla GitHub'a Gitmez!</strong>
+        Firebase API anahtarları, VAPID anahtarları ve Gemini API Key gibi hassas bilgiler <code>.env.local</code> dosyasında saklanır. Bu dosya projedeki <code>.gitignore</code> tarafından GitHub'dan dışlanmıştır. Bu anahtarlar yalnızca iki yerde bulunur: (1) sizin bilgisayarınızdaki .env.local dosyası, (2) Netlify'ın şifreli Environment Variables deposu. Kodun kendisi anahtarsızdır.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ PHASE 1: Hesap Açma ═══════════ -->
+<section class="phase" id="p1">
+  <div class="phh">
+    <div class="phnum">1</div>
+    <div>
+      <h2>Platform Hesapları Oluşturma</h2>
+      <div class="sub">GitHub · Netlify · Firebase Console girişleri</div>
+      <div class="meta"><span class="mchip">⏱ ~10 dk</span><span class="mchip">🌐 Tarayıcı</span><span class="mchip">🔁 Bir kerelik</span></div>
+    </div>
+  </div>
+  <div class="phb">
+
+    <ul class="sl">
+      <!-- 1.1 GitHub -->
+      <li class="s">
+        <div class="snum">1</div>
+        <div class="sb2">
+          <h4>🐙 GitHub Hesabı Açın</h4>
+          <p>Tarayıcınızı açın. Adres çubuğuna tam olarak şunu yazın ve Enter'a basın: <a href="https://github.com/signup" target="_blank">github.com/signup</a></p>
+          <p>Karşınıza siyah arka planlı bir kayıt formu gelecek. Şu sırayla doldurun:</p>
+          <div class="ann">
+            <div class="ann-t">📋 Form Doldurma Rehberi — Alan Alan Açıklama</div>
+            <ol>
+              <li><strong>"Enter your email"</strong> alanı: Aktif kullandığınız, erişebildiğiniz bir e-posta. GitHub doğrulama kodu gönderecek.</li>
+              <li><strong>"Continue"</strong> butonuna basın (mavi, formun altında).</li>
+              <li><strong>"Create a password"</strong> alanı: En az 15 karakter VEYA büyük harf + rakam + sembol içeren 8+ karakter. Örnek: <code>Lezzet2024!</code></li>
+              <li><strong>"Continue"</strong> butonuna basın.</li>
+              <li><strong>"Enter a username"</strong> alanı: Kısa, küçük harf, tire veya rakam içerebilir. Örnek: <code>lezzetkapisi</code>, <code>mutfak2024</code>. Bu isim depo adresinde görünür: <code>github.com/KULLANICI_ADI/...</code></li>
+              <li><strong>"Continue"</strong> butonuna basın.</li>
+              <li><strong>"Would you like to receive product updates..."</strong>: <code>n</code> yazıp Enter basın.</li>
+              <li><strong>Bulmaca (puzzle/captcha)</strong>: Ekranda bir şekil çevirme veya nesne seçme testi çıkar. Tamamlayın.</li>
+              <li><strong>"Create account"</strong> butonuna basın.</li>
+              <li><strong>E-posta doğrulama</strong>: GitHub'dan "Verify your email address" konulu bir e-posta gelir. İçindeki 8 haneli kodu formdaki kutulara girin.</li>
+            </ol>
+          </div>
+          <div class="see">
+            <div class="see-t">👁 Başarılıysa Ne Görmeliyim?</div>
+            <ul>
+              <li>GitHub'un ana paneli açılır. URL çubuğunda <code>github.com</code> yazar.</li>
+              <li>Sağ üstte profil resmi yerine bir daire içinde kullanıcı adınızın baş harfi görünür.</li>
+              <li>Sayfanın solunda "Create your first project" veya "Start a new repository" kartı belirir.</li>
+            </ul>
+          </div>
+        </div>
+      </li>
+
+      <!-- 1.2 Netlify -->
+      <li class="s">
+        <div class="snum">2</div>
+        <div class="sb2">
+          <h4>⚡ Netlify Hesabı Açın</h4>
+          <p>Yeni bir sekme açın ve adres çubuğuna <a href="https://app.netlify.com/signup" target="_blank">app.netlify.com/signup</a> yazın.</p>
+          <div class="ann">
+            <div class="ann-t">📋 Kayıt Ekranı Açıklaması</div>
+            <ol>
+              <li>Beyaz arka planlı bir sayfa açılır. Üstte Netlify logosu, altında kayıt seçenekleri sıralanır.</li>
+              <li>4 büyük buton göreceksiniz: GitHub, GitLab, Bitbucket, e-posta.</li>
+              <li><strong>"Sign up with GitHub"</strong> butonuna (mor/siyah renkli, GitHub logosu var) tıklayın.</li>
+              <li>GitHub'ın izin sayfasına yönlendirilirsiniz. Başlık: <em>"Authorize Netlify"</em>. Sayfada "This application will be able to: Read all user profile data..." yazar.</li>
+              <li>Sayfanın en altındaki yeşil <strong>"Authorize netlify"</strong> butonuna tıklayın.</li>
+              <li>GitHub şifrenizi veya 2FA kodunuzu girmeniz istenebilir — girin.</li>
+              <li>Netlify paneline yönlendirilirsiniz. "Tell us about yourself" anketi çıkabilir — "Skip" veya kısaca doldurun.</li>
+            </ol>
+          </div>
+          <div class="see">
+            <div class="see-t">👁 Başarılıysa Ne Görmeliyim?</div>
+            <ul>
+              <li>Netlify dashboard'u açılır. URL: <code>app.netlify.com/teams/SİZİN_ADINIZ/sites</code></li>
+              <li>Üst menüde: Sites, Domains, Builds, Analytics sekmeleri görünür.</li>
+              <li>Orta kısımda "Import from Git" veya "Start from a template" kartları var.</li>
+              <li>Henüz hiç site olmadığı için liste boştur.</li>
+            </ul>
+          </div>
+          <div class="why">
+            <div class="why-t">💡 Neden GitHub ile kayıt önerilir?</div>
+            <p>Netlify'ın GitHub deposunuza erişmesi için ileride ayrıca yetkilendirme yapmak zorunda kalmazsınız. Hesaplar OAuth (yetki paylaşımı) ile bağlı olduğundan depo seçimi ekranı tek tıkla çalışır. Ayrıca ileride ekleme yapılacak "Deploy hooks" ve "Build status" bilgileri doğrudan GitHub'da görünür.</p>
+          </div>
+        </div>
+      </li>
+
+      <!-- 1.3 Firebase -->
+      <li class="s">
+        <div class="snum">3</div>
+        <div class="sb2">
+          <h4>🔥 Firebase Console'a Giriş Yapın</h4>
+          <p><a href="https://console.firebase.google.com/" target="_blank">console.firebase.google.com</a> adresini açın.</p>
+          <p>Google hesabı giriş ekranı açılır. <strong>Proje sahibinin</strong> Google hesabıyla giriş yapın.</p>
+          <div class="see">
+            <div class="see-t">👁 Başarılıysa Ne Görmeliyim?</div>
+            <ul>
+              <li>Firebase proje listeniz açılır. Her proje kart görünümünde listelenir.</li>
+              <li><strong>onlinesites-8e097</strong> kartı görünmeli. Üstüne tıklayın.</li>
+              <li>Proje anasayfa açılır: sol menüde Authentication, Firestore, Storage, Functions sekmeleri var.</li>
+            </ul>
+          </div>
+          <div class="cl wrn">
+            <div class="ci2">⚠️</div>
+            <div class="ct">
+              <strong>Proje görünmüyor mu?</strong>
+              Sağ üstteki Google hesap resmine tıklayın. "Switch account" seçeneğiyle farklı bir Google hesabı deneyin. Firebase projesi hangi Google hesabıyla oluşturulduysa o hesapla giriş yapılmalıdır. Emin değilseniz, proje oluşturan kişiye sorun.
+            </div>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ PHASE 2: Node.js & Git ═══════════ -->
+<section class="phase" id="p2">
+  <div class="phh">
+    <div class="phnum">2</div>
+    <div>
+      <h2>Node.js ve Git Kurulumu</h2>
+      <div class="sub">Bilgisayara kurulacak tek seferlik araçlar</div>
+      <div class="meta"><span class="mchip">⏱ ~15 dk</span><span class="mchip">💻 Windows</span><span class="mchip">🔁 Bir kerelik</span></div>
+    </div>
+  </div>
+  <div class="phb">
+    <div class="cl inf">
+      <div class="ci2">ℹ️</div>
+      <div class="ct"><strong>Neden bu araçlar gerekli?</strong><ul><li><strong>Node.js:</strong> Next.js projesini derlemek için gerekli JavaScript çalıştırıcısı. npm (paket yöneticisi) de Node.js ile birlikte gelir.</li><li><strong>Git:</strong> Kodları GitHub'a göndermenizi sağlayan sürüm kontrol aracı. "git push" komutunu kullanan araç budur.</li></ul></div>
+    </div>
+    <ul class="sl">
+
+      <!-- 2.1 Node.js -->
+      <li class="s">
+        <div class="snum">1</div>
+        <div class="sb2">
+          <h4>Node.js LTS Sürümünü İndirin</h4>
+          <p><a href="https://nodejs.org/en/download" target="_blank">nodejs.org/en/download</a> adresine gidin.</p>
+          <div class="ann">
+            <div class="ann-t">📋 İndirme Sayfası — Tam Açıklama</div>
+            <ol>
+              <li>Sayfa açıldığında üstte iki sekme görürsünüz: <strong>"LTS"</strong> ve <strong>"Current"</strong>. LTS sekmesini seçin (zaten seçili olabilir).</li>
+              <li>Ortada büyük yeşil download butonu: <em>"v20.x.x LTS Recommended For Most Users"</em> yazar.</li>
+              <li>Hemen altında işletim sistemi seçenekleri: Windows, macOS, Linux. <strong>Windows</strong>'u seçili bırakın.</li>
+              <li>Dosya formatı: <strong>.msi (installer)</strong> seçili olmalı — bu en kolay kurulum yöntemi.</li>
+              <li><strong>"Download Node.js v20.x.x"</strong> butonuna tıklayın. Tarayıcı indirme başlatır.</li>
+              <li>Tarayıcının alt kısmında veya indirmeler klasöründe <code>node-v20.x.x-x64.msi</code> dosyası görünür.</li>
+            </ol>
+          </div>
+          <p>İndirme tamamlandığında dosyaya <strong>çift tıklayın</strong>. Kurulum sihirbazı açılır:</p>
+          <div class="ann">
+            <div class="ann-t">📋 Kurulum Sihirbazı — Ekran Ekran</div>
+            <ol>
+              <li><strong>Ekran 1 — Welcome:</strong> "Welcome to the Node.js Setup Wizard" başlığı. <strong>"Next"</strong> tıklayın.</li>
+              <li><strong>Ekran 2 — End-User License Agreement:</strong> "I accept the terms in the License Agreement" kutucuğunu işaretleyin. <strong>"Next"</strong> tıklayın.</li>
+              <li><strong>Ekran 3 — Destination Folder:</strong> Varsayılan yol: <code>C:\Program Files\nodejs\</code> — <strong>değiştirmeyin</strong>. <strong>"Next"</strong> tıklayın.</li>
+              <li><strong>Ekran 4 — Custom Setup:</strong> Tüm bileşenler seçili — <strong>değiştirmeyin</strong>. <strong>"Next"</strong> tıklayın.</li>
+              <li><strong>Ekran 5 — Tools for Native Modules:</strong> "Automatically install the necessary tools..." kutucuğunu <strong>işaretlemeyin</strong> (boş bırakın). Bu seçenek Python/Visual Studio kurar, gerekli değil. <strong>"Next"</strong> tıklayın.</li>
+              <li><strong>Ekran 6 — Ready to Install:</strong> <strong>"Install"</strong> tıklayın.</li>
+              <li><strong>UAC (Kullanıcı Hesap Denetimi) penceresi:</strong> "Bu uygulama cihazınızda değişiklik yapmasına izin vermek istiyor musunuz?" — <strong>"Evet"</strong> tıklayın.</li>
+              <li>Kurulum çubuğu ilerler (1–2 dakika).</li>
+              <li><strong>Son ekran — Completing Setup:</strong> "Node.js has been successfully installed." yazar. <strong>"Finish"</strong> tıklayın.</li>
+            </ol>
+          </div>
+          <p>Şimdi <strong>PowerShell'i kapatıp yeniden açın</strong> (bu önemli — PATH güncellemesi için). Başlat menüsüne sağ tıklayıp "Windows PowerShell" veya "Terminal" seçin. Şu komutu yazıp Enter'a basın:</p>
+          <div class="cb">
+            <div class="cbt"><div class="dots"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div><span class="cfn">PowerShell — Node.js Doğrulama</span><button class="ccp" onclick="cp(this)">Kopyala</button></div>
+            <div class="cbody"><pre>node --version
+npm --version</pre></div>
+          </div>
+          <div class="see">
+            <div class="see-t">👁 Görmeniz Gereken Çıktı</div>
+            <div class="cb" style="margin:6px 0 0">
+              <div class="cbody"><pre><span class="ok2">v20.15.0</span>      <span class="cm"># node --version çıktısı (v18+ herhangi biri geçerli)</span>
+<span class="ok2">10.7.0</span>        <span class="cm"># npm --version çıktısı (sayılar farklı olabilir)</span></pre></div>
+            </div>
+          </div>
+          <div class="err">
+            <div class="err-t">🚨 Hata: "node is not recognized as an internal or external command"</div>
+            <ul>
+              <li>PowerShell'i tamamen kapatıp (tüm pencereler) yeniden açın.</li>
+              <li>Hala sorunsa bilgisayarı yeniden başlatın.</li>
+              <li>Hala sorunsa Node.js kurucusunu tekrar çalıştırın ve "Repair" seçeneğini seçin.</li>
+            </ul>
+          </div>
+        </div>
+      </li>
+
+      <!-- 2.2 Git -->
+      <li class="s">
+        <div class="snum">2</div>
+        <div class="sb2">
+          <h4>Git Kurulumu</h4>
+          <p><a href="https://git-scm.com/download/win" target="_blank">git-scm.com/download/win</a> adresine gidin. Sayfa açıldığında indirme otomatik başlayabilir veya <strong>"Click here to download manually"</strong> linkine tıklamanız gerekebilir. <code>Git-2.x.x-64-bit.exe</code> dosyasını indirin.</p>
+          <p>Dosyaya çift tıklayın. UAC penceresinde "Evet" deyin. Kurulum sihirbazında:</p>
+          <div class="ann">
+            <div class="ann-t">📋 Git Kurulum Sihirbazı — Kritik Ekranlar</div>
+            <ol>
+              <li><strong>License:</strong> "Next" tıklayın.</li>
+              <li><strong>Select Destination Location:</strong> Varsayılan <code>C:\Program Files\Git</code> — değiştirmeyin. "Next".</li>
+              <li><strong>Select Components:</strong> Hepsi seçili bırakın. "Next".</li>
+              <li><strong>Select Start Menu Folder:</strong> "Next".</li>
+              <li><strong>Choosing the default editor used by Git:</strong> "Use Vim as Git's default editor" seçili — olduğu gibi bırakın. "Next".</li>
+              <li><strong>Adjusting the name of the initial branch:</strong> <strong>"Override the default branch name for new repositories"</strong> seçeneğini seçin. Kutucuğa <code>main</code> yazın. "Next". <span style="color:var(--wn)">(Bu önemli — GitHub'la uyum için)</span></li>
+              <li><strong>Adjusting your PATH environment:</strong> <strong>"Git from the command line and also from 3rd-party software"</strong> (ortadaki seçenek) — seçin. "Next".</li>
+              <li><strong>Choosing the SSH executable:</strong> "Use bundled OpenSSH" — değiştirmeyin. "Next".</li>
+              <li><strong>Choosing HTTPS transport backend:</strong> "Use the OpenSSL library" — değiştirmeyin. "Next".</li>
+              <li><strong>Configuring the line ending conversions:</strong> "Checkout Windows-style, commit Unix-style line endings" — değiştirmeyin. "Next".</li>
+              <li><strong>Configuring the terminal emulator:</strong> "Use MinTTY" — değiştirmeyin. "Next".</li>
+              <li><strong>Choose the default behavior of git pull:</strong> "Fast-forward or merge" — değiştirmeyin. "Next".</li>
+              <li><strong>Choose a credential helper:</strong> "Git Credential Manager" seçili — değiştirmeyin. "Next".</li>
+              <li><strong>Configuring extra options:</strong> "Enable file system caching" işaretli olsun. "Next".</li>
+              <li><strong>Configuring experimental options:</strong> Hiçbirini işaretlemeyin. <strong>"Install"</strong> tıklayın.</li>
+              <li>Kurulum bittikten sonra: "View Release Notes" kutucuğunu kaldırın. <strong>"Finish"</strong> tıklayın.</li>
+            </ol>
+          </div>
+          <p>PowerShell'i <strong>tamamen kapatıp</strong> yeniden açın. Doğrulama:</p>
+          <div class="cb">
+            <div class="cbt"><div class="dots"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div><span class="cfn">PowerShell — Git Doğrulama</span><button class="ccp" onclick="cp(this)">Kopyala</button></div>
+            <div class="cbody"><pre>git --version</pre></div>
+          </div>
+          <div class="see">
+            <div class="see-t">👁 Görmeniz Gereken Çıktı</div>
+            <div class="cb" style="margin:6px 0 0"><div class="cbody"><pre><span class="ok2">git version 2.45.2.windows.1</span>   <span class="cm"># Sürüm numarası farklı olabilir</span></pre></div></div>
+          </div>
+        </div>
+      </li>
+
+      <!-- 2.3 Git Kimlik -->
+      <li class="s">
+        <div class="snum">3</div>
+        <div class="sb2">
+          <h4>Git'e Kendinizi Tanıtın</h4>
+          <p>Git, her kayıt (commit) oluşturduğunuzda "bunu kim yaptı?" bilgisini saklar. Bu bilgiyi bir kez tanımlamanız yeterlidir — tüm projelerinize uygulanır.</p>
+          <div class="why">
+            <div class="why-t">💡 Neden gerekli?</div>
+            <p>Git bu bilgi olmadan commit oluşturmayı reddeder ve "Author identity unknown" hatası verir. E-posta adresi GitHub hesabınızla aynıysa GitHub, commit'lerinizi profilinize bağlar ve contribution grafiğinizde görünür.</p>
+          </div>
+          <div class="cb">
+            <div class="cbt"><div class="dots"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div><span class="cfn">PowerShell — Git Kimlik Tanımlama</span><button class="ccp" onclick="cp(this)">Kopyala</button></div>
+            <div class="cbody"><pre><span class="cm"># Adınızı ve soyadınızı tanımlayın (tırnak içine alın):</span>
+<span class="kw">git</span> config <span class="fl">--global</span> user.name <span class="st">"Ad Soyad"</span>
+
+<span class="cm"># E-posta adresinizi tanımlayın (GitHub ile aynı olsun):</span>
+<span class="kw">git</span> config <span class="fl">--global</span> user.email <span class="st">"email@example.com"</span>
+
+<span class="cm"># Doğrulama — girdiğiniz bilgiler listelenecek:</span>
+<span class="kw">git</span> config <span class="fl">--global</span> --list</pre></div>
+          </div>
+          <div class="see">
+            <div class="see-t">👁 --list Komutundan Beklenen Çıktı</div>
+            <div class="cb" style="margin:6px 0 0"><div class="cbody"><pre><span class="ok2">user.name=Ad Soyad</span>
+<span class="ok2">user.email=email@example.com</span>
+<span class="ok2">init.defaultbranch=main</span>
+<span class="cm">... (diğer ayarlar da listelenebilir)</span></pre></div></div>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ PHASE 3: GitHub Deposu ═══════════ -->
+<section class="phase" id="p3">
+  <div class="phh">
+    <div class="phnum">3</div>
+    <div>
+      <h2>GitHub Deposu Oluşturma ve Kodları Yükleme</h2>
+      <div class="sub">Proje dosyalarını GitHub'a gönderin</div>
+      <div class="meta"><span class="mchip">⏱ ~10 dk</span><span class="mchip">🌐 Tarayıcı + Terminal</span></div>
+    </div>
+  </div>
+  <div class="phb">
+    <div class="pbann gh">
+      <div class="bi">🐙</div>
+      <div><h3>GitHub Repository (Depo) Nedir?</h3>
+      <p>Bir "depo" projenizin tüm dosyalarının online versiyonu gibi düşünün. Bilgisayarınızdaki <code>restaurant-app-github</code> klasörünün GitHub'daki kopyası. <code>git push</code> ile bilgisayardan GitHub'a, <code>git pull</code> ile GitHub'dan bilgisayara senkronize edersiniz.</p></div>
+    </div>
+    <ul class="sl">
+
+      <li class="s">
+        <div class="snum">1</div>
+        <div class="sb2">
+          <h4>GitHub'da Yeni Depo Oluşturun</h4>
+          <p>GitHub'a giriş yapın. Sayfanın sağ üst köşesinde <strong>"+"</strong> ikonuna (artı işareti) tıklayın. Açılan küçük menüde <strong>"New repository"</strong> seçeneğini tıklayın. Ya da doğrudan <a href="https://github.com/new" target="_blank">github.com/new</a> adresine gidin.</p>
+          <div class="ann">
+            <div class="ann-t">📋 "Create a new repository" Sayfası — Alan Alan Rehber</div>
+            <ol>
+              <li><strong>Owner (Sahip):</strong> Açılır menüde kullanıcı adınız seçili. Değiştirmeyin.</li>
+              <li><strong>Repository name (Depo Adı):</strong> Metin kutusuna yazın: <code>lezzet-kapisi</code>. Kurallar: sadece harf, rakam, tire ve alt çizgi kullanın. Türkçe karakter ve boşluk kullanmayın. Kutunun sağ tarafında "lezzet-kapisi is available" gibi yeşil yazı çıkmalı.</li>
+              <li><strong>Description (Açıklama):</strong> İsteğe bağlı. Yazabilirsiniz: <code>Restoran yönetim PWA uygulaması — Next.js + Firebase</code></li>
+              <li><strong>Public / Private seçimi:</strong> <strong>Public</strong> (Herkese açık) seçeneğini seçin. Radyo butonu solunda daire var — dolu olanı seçin. (Açıklama: Netlify ücretsiz planı public depolara erişmekte daha kolaydır. Kodunuzda gizli bilgi olmadığı için güvenlidir.)</li>
+              <li><strong>"Add a README file" kutucuğu:</strong> İşaretli olmamalı — zaten projemizde README.md var, çakışmasın.</li>
+              <li><strong>"Add .gitignore" açılır menüsü:</strong> "None" bırakın — projemizde .gitignore hazır.</li>
+              <li><strong>"Choose a license":</strong> "None" bırakın.</li>
+              <li>Sayfanın en altındaki <strong>yeşil "Create repository"</strong> butonuna tıklayın.</li>
+            </ol>
+          </div>
+          <div class="see">
+            <div class="see-t">👁 Başarılıysa Ne Görmeliyim?</div>
+            <ul>
+              <li>Yeni deponun boş sayfası açılır. URL'de: <code>github.com/KULLANICI_ADINIZ/lezzet-kapisi</code></li>
+              <li>"Quick setup" bölümünde HTTPS linki görünür: <code>https://github.com/KULLANICI_ADINIZ/lezzet-kapisi.git</code></li>
+              <li>Bu linki kopyalayın ve bir not defterine yapıştırın — ileride kullanacaksınız.</li>
+            </ul>
+          </div>
+        </div>
+      </li>
+
+      <li class="s">
+        <div class="snum">2</div>
+        <div class="sb2">
+          <h4>PowerShell'i Açın ve Proje Klasörüne Gidin</h4>
+          <p>Başlat menüsüne tıklayın. Arama kutusuna <strong>PowerShell</strong> yazın. "Windows PowerShell" uygulamasına tıklayın (yönetici olması gerekmiyor). Mavi veya siyah terminal penceresi açılır.</p>
+          <div class="cb">
+            <div class="cbt"><div class="dots"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div><span class="cfn">PowerShell — Proje Klasörüne Git</span><button class="ccp" onclick="cp(this)">Kopyala</button></div>
+            <div class="cbody"><pre><span class="cm"># cd = "change directory" — klasör değiştir demek:</span>
+<span class="kw">cd</span> C:\Users\h7160\.gemini\antigravity\scratch\restaurant-app-github
+
+<span class="cm"># Klasördeki dosyaları listele ve doğrula:</span>
+<span class="kw">dir</span></pre></div>
+          </div>
+          <div class="see">
+            <div class="see-t">👁 dir Komutundan Beklenen Çıktı</div>
+            <p>Aşağıdaki dosya ve klasörlerin listelendiğini görmelisiniz:</p>
+            <div class="cb" style="margin:6px 0 0"><div class="cbody"><pre>    Directory: C:\Users\h7160\.gemini\antigravity\scratch\restaurant-app-github
+
+Mode       LastWriteTime  Length  Name
+----       -------------  ------  ----
+<span class="ok2">d-----</span>                          public
+<span class="ok2">d-----</span>                          src
+<span class="ok2">-a----</span>                          .env.example
+<span class="ok2">-a----</span>                          .gitignore
+<span class="ok2">-a----</span>                          DEPLOYMENT_GUIDE.html
+<span class="ok2">-a----</span>                          firestore.indexes.json
+<span class="ok2">-a----</span>                          firestore.rules
+<span class="ok2">-a----</span>                          netlify.toml
+<span class="ok2">-a----</span>                          next.config.ts
+<span class="ok2">-a----</span>                          package.json
+<span class="ok2">-a----</span>                          README.md
+<span class="cm">... (diğer dosyalar da listelenebilir)</span></pre></div></div>
+          </div>
+          <div class="err">
+            <div class="err-t">🚨 Hata: "Cannot find path" veya "Does not exist"</div>
+            <p>Klasör yolunu doğrulayın. Dosya Gezgini'ni açın ve <code>restaurant-app-github</code> klasörünü bulun. Adres çubuğuna tıklayıp yolu kopyalayın. <code>cd KOPYALADIGINIZ_YOL</code> yazın.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="s">
+        <div class="snum">3</div>
+        <div class="sb2">
+          <h4>Kodları GitHub'a Gönderin — 6 Komut, Sırasıyla</h4>
+          <div class="why">
+            <div class="why-t">💡 Bu 6 Komut Ne Yapar? Kısaca</div>
+            <p><strong>git init:</strong> Klasörü Git deposu olarak işaretler (gizli .git klasörü oluşturur). <strong>git add .:</strong> Tüm dosyaları "sahneye" (staging area) alır — "bunları kaydedeceğim" deriz. <strong>git commit:</strong> Sahnedekileri kalıcı olarak kaydeder, mesaj ekleriz. <strong>git branch -M main:</strong> Dalın adını "main" yapar (GitHub standardı). <strong>git remote add:</strong> GitHub deposunu bilgisayarımızdaki projeye tanıtır. <strong>git push:</strong> Commit'leri GitHub'a yükler.</p>
+          </div>
+          <div class="cb">
+            <div class="cbt"><div class="dots"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div><span class="cfn">PowerShell — 6 Komut (Her Birini Ayrı Ayrı Çalıştırın)</span><button class="ccp" onclick="cp(this)">Kopyala</button></div>
+            <div class="cbody"><pre><span class="cm"># ❶ Git deposu başlat (sadece ilk seferde):</span>
+<span class="kw">git</span> init
+
+<span class="cm"># ❷ Tüm dosyaları sahneye al:</span>
+<span class="kw">git</span> add .
+
+<span class="cm"># ❸ İlk kayıt oluştur:</span>
+<span class="kw">git</span> commit <span class="fl">-m</span> <span class="st">"feat: Lezzet Kapisi restoran PWA - ilk yükleme"</span>
+
+<span class="cm"># ❹ Dal adını 'main' yap (GitHub standardı):</span>
+<span class="kw">git</span> branch <span class="fl">-M</span> main
+
+<span class="cm"># ❺ GitHub deposunu tanıt (KENDİ LİNKİNİZİ YAZIN!):</span>
+<span class="kw">git</span> remote add origin https://github.com/KULLANICI_ADINIZ/lezzet-kapisi.git
+
+<span class="cm"># ❻ GitHub'a gönder (-u ilk seferde gerekli, sonraki seferlerde sadece 'git push'):</span>
+<span class="kw">git</span> push <span class="fl">-u</span> origin main</pre></div>
+          </div>
+
+          <div class="ann">
+            <div class="ann-t">📋 Her Komuttan Sonra Beklenen Çıktı</div>
+            <ol>
+              <li><code>git init</code> → <span style="color:var(--ok)">Initialized empty Git repository in C:/Users/.../restaurant-app-github/.git/</span></li>
+              <li><code>git add .</code> → Hiç çıktı yok (normal — hata değil)</li>
+              <li><code>git commit -m ...</code> → <span style="color:var(--ok)">master (root-commit) a1b2c3d] feat: Lezzet... / 47 files changed, 2400 insertions(+)</span></li>
+              <li><code>git branch -M main</code> → Hiç çıktı yok (normal)</li>
+              <li><code>git remote add origin ...</code> → Hiç çıktı yok (normal)</li>
+              <li><code>git push -u origin main</code> → Aşağıdaki çıktı beklenir</li>
+            </ol>
+          </div>
+          <div class="see">
+            <div class="see-t">👁 git push Başarılı Çıktısı</div>
+            <div class="cb" style="margin:6px 0 0"><div class="cbody"><pre><span class="ok2">Enumerating objects: 52, done.</span>
+<span class="ok2">Counting objects: 100% (52/52), done.</span>
+<span class="ok2">Delta compression using up to 8 threads</span>
+<span class="ok2">Compressing objects: 100% (48/48), done.</span>
+<span class="ok2">Writing objects: 100% (52/52), 312.47 KiB | 1.82 MiB/s, done.</span>
+<span class="ok2">Total 52 (delta 2), reused 0 (delta 0), pack-reused 0</span>
+<span class="ok2">To https://github.com/KULLANICI_ADINIZ/lezzet-kapisi.git</span>
+<span class="ok2"> * [new branch]      main -> main</span>
+<span class="ok2">Branch 'main' set up to track remote branch 'main' from 'origin'.</span></pre></div></div>
+          </div>
+
+          <div class="da">
+            <div class="dah" onclick="toggleAcc(this)"><span>🔐 "git push" sırasında kimlik doğrulama/şifre sorulursa ne yapmalıyım?</span><span class="dar">▼</span></div>
+            <div class="dab"><div class="dai">
+              <p style="font-size:13.5px;color:var(--tx2);margin-bottom:12px;">GitHub 2021'den beri komut satırı şifresini devre dışı bıraktı. Bunun yerine şu yollardan biri devreye girer:</p>
+              <p style="font-size:13.5px;color:var(--tx);font-weight:700;margin-bottom:6px;">Seçenek A — Tarayıcı ile giriş (En kolay):</p>
+              <ul style="font-size:13.5px;color:var(--tx2);margin-left:16px;margin-bottom:12px;">
+                <li>Terminal: <em>"Please sign in with your web browser."</em> yazar.</li>
+                <li>Tarayıcı otomatik açılır. GitHub giriş sayfası gelir.</li>
+                <li>Giriş yapın ve "Authorize git-ecosystem" butonuna tıklayın.</li>
+                <li>Terminal devam eder ve push tamamlanır.</li>
+              </ul>
+              <p style="font-size:13.5px;color:var(--tx);font-weight:700;margin-bottom:6px;">Seçenek B — Personal Access Token (PAT) ile:</p>
+              <ol style="font-size:13.5px;color:var(--tx2);margin-left:16px;">
+                <li>GitHub → Sağ üst profil → Settings → Sol alt "Developer settings" → Personal access tokens → "Tokens (classic)" → "Generate new token (classic)"</li>
+                <li>"Note" alanına: <code>netlify-push</code> yazın.</li>
+                <li>"Expiration": 90 days veya "No expiration" seçin.</li>
+                <li>"Select scopes" kısmında: <strong>repo</strong> kutucuğunun yanındaki tüm alt kutucukları işaretleyin.</li>
+                <li>"Generate token" butonuna tıklayın. Oluşturulan token'ı kopyalayın.</li>
+                <li>Terminal "Password" sorarsa GitHub şifreniz yerine bu token'ı yapıştırın.</li>
+              </ol>
+            </div></div>
+          </div>
+
+          <div class="err">
+            <div class="err-t">🚨 Hata: "remote origin already exists"</div>
+            <p>Daha önce remote eklediniz. Şu komutla düzeltin:</p>
+            <div class="cb"><div class="cbody"><pre>git remote set-url origin https://github.com/KULLANICI_ADINIZ/lezzet-kapisi.git</pre></div></div>
+          </div>
+        </div>
+      </li>
+
+      <li class="s">
+        <div class="snum">4</div>
+        <div class="sb2">
+          <h4>GitHub'da Yüklemeyi Doğrulayın</h4>
+          <p>Tarayıcıda <code>https://github.com/KULLANICI_ADINIZ/lezzet-kapisi</code> adresine gidin.</p>
+          <div class="see">
+            <div class="see-t">👁 Görmeniz Gerekenler</div>
+            <ul>
+              <li>Depo sayfasında dosya listesi görünür: <code>public/</code>, <code>src/</code>, <code>package.json</code>, <code>firestore.rules</code>, <code>netlify.toml</code> vb.</li>
+              <li>Sağ üstte: "1 commit", "1 branch" sayaçları görünür.</li>
+              <li>Commit mesajı olarak "feat: Lezzet Kapisi restoran PWA - ilk yükleme" yazısı görünür.</li>
+              <li>Alt kısımda README.md içeriği otomatik render edilir.</li>
+            </ul>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ PHASE 4: Netlify Deploy ═══════════ -->
+<section class="phase" id="p4">
+  <div class="phh">
+    <div class="phnum">4</div>
+    <div>
+      <h2>Netlify ile Canlı Site Kurulumu</h2>
+      <div class="sub">GitHub deposundan otomatik deploy zinciri oluşturun</div>
+      <div class="meta"><span class="mchip">⏱ ~10 dk</span><span class="mchip">🌐 Tarayıcı</span></div>
+    </div>
+  </div>
+  <div class="phb">
+    <ul class="sl">
+      <li class="s"><div class="snum">1</div><div class="sb2">
+        <h4>Netlify Panelini Açın ve Yeni Site Oluşturun</h4>
+        <p><a href="https://app.netlify.com" target="_blank">app.netlify.com</a> adresine gidin. Panelin sağ üstünde <strong>"Add new site"</strong> butonuna (yeşil veya siyah) tıklayın. Açılan menüde <strong>"Import an existing project"</strong> seçeneğini tıklayın.</p>
+        <div class="ann">
+          <div class="ann-t">📋 "Connect to Git provider" Sayfası</div>
+          <ol>
+            <li>3 büyük kart görürsünüz: GitHub (siyah kedi logosu), GitLab (turuncu logo), Bitbucket (mavi logo).</li>
+            <li><strong>GitHub</strong> kartına tıklayın.</li>
+            <li>GitHub yetkilendirme sayfasına yönlendirilirsiniz. Başlık: <em>"Authorize Netlify"</em></li>
+            <li>Sayfanın altındaki <strong>yeşil "Authorize netlify"</strong> butonuna tıklayın.</li>
+            <li>Netlify'a geri dönülür. Artık depo arama kutusu görünür.</li>
+          </ol>
+        </div>
+        <div class="da">
+          <div class="dah" onclick="toggleAcc(this)"><span>🔍 Depo listede görünmüyorsa ne yapmalıyım?</span><span class="dar">▼</span></div>
+          <div class="dab"><div class="dai">
+            <p style="font-size:13.5px;color:var(--tx2);margin-bottom:8px;">Sayfanın altında <strong>"Can't see your Git repository?"</strong> veya <strong>"Configure the Netlify app on GitHub"</strong> linki vardır. Bu linke tıklayın.</p>
+            <ol style="font-size:13.5px;color:var(--tx2);margin-left:16px;">
+              <li>GitHub'da "Netlify" uygulaması ayarları açılır.</li>
+              <li>"Repository access" bölümünde "All repositories" veya "Only select repositories" seçeneği var.</li>
+              <li>"Only select repositories" seçin.</li>
+              <li>"Select repositories" açılır menüsünden <code>lezzet-kapisi</code>'ni seçin.</li>
+              <li>"Save" butonuna tıklayın.</li>
+              <li>Netlify'a geri dönün. Arama kutusuna <code>lezzet</code> yazın — depo listelenmeli.</li>
+            </ol>
+          </div></div>
+        </div>
+      </div></li>
+
+      <li class="s"><div class="snum">2</div><div class="sb2">
+        <h4>Depoyu Seçin ve Yapılandırın</h4>
+        <p>Arama kutusuna <code>lezzet-kapisi</code> yazın. Listede görünecek — üzerine tıklayın.</p>
+        <p>"Let's deploy your project" sayfası açılır. Bu sayfada aşağıdaki alanları kontrol edin:</p>
+        <div class="ann">
+          <div class="ann-t">📋 Deploy Yapılandırma Sayfası — Alan Alan</div>
+          <ol>
+            <li><strong>Owner (Site Sahibi):</strong> Kullanıcı adınız veya takım adınız — değiştirmeyin.</li>
+            <li><strong>Branch to deploy (Yayınlanacak dal):</strong> Açılır menüde <strong>main</strong> seçili olmalı. Farklıysa main'i seçin.</li>
+            <li><strong>Base directory (Temel klasör):</strong> Boş bırakın — projenin kök dizini kullanılacak.</li>
+            <li><strong>Build command (Derleme komutu):</strong> Netlify <code>netlify.toml</code>'ı okuyarak otomatik doldurur: <code>npm run build</code>. Boşsa manuel yazın.</li>
+            <li><strong>Publish directory (Yayın klasörü):</strong> Otomatik: <code>.next</code>. Boşsa yazın.</li>
+            <li><strong>Functions directory:</strong> Boş bırakın.</li>
+          </ol>
+        </div>
+        <div class="cl inf"><div class="ci2">ℹ️</div><div class="ct"><strong>netlify.toml Neden Var?</strong> Bu dosya, Netlify'ın build komutunu ve publish dizinini otomatik okumasını sağlar. Manuel yapılandırmaya gerek bırakmaz. Next.js App Router için gereken özel redirect ve header kurallarını da içerir.</div></div>
+      </div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ PHASE 5: ENV VARIABLES ═══════════ -->
+<section class="phase" id="p5">
+  <div class="phh">
+    <div class="phnum">5</div>
+    <div>
+      <h2>Çevre Değişkenleri — En Kritik Adım</h2>
+      <div class="sub">Firebase ve diğer gizli anahtarları Netlify'a güvenli şekilde girin</div>
+      <div class="meta"><span class="mchip">⏱ ~10 dk</span><span class="mchip">⚠️ Atlanırsa site çalışmaz</span></div>
+    </div>
+  </div>
+  <div class="phb">
+    <div class="cl dng">
+      <div class="ci2">🚨</div>
+      <div class="ct">
+        <strong>Bu Adım Neden Bu Kadar Kritik?</strong>
+        Projeniz Next.js ile yazıldı. Sunucu taraflı kodlar (<code>process.env.VARIABLENAME</code>) çalışabilmek için bu değişkenlere ihtiyaç duyar. Netlify build sırasında bu değişkenleri okur ve koda enjekte eder. Eksik olursa: derleme başarılı olsa bile site açıldığında "500 Internal Server Error" veya boş sayfa görünür.
+      </div>
+    </div>
+
+    <div class="sl2">Firebase Anahtarlarını Nereden Bulacaksınız?</div>
+    <div class="ann">
+      <div class="ann-t">📋 .env.local Dosyasını Açma</div>
+      <ol>
+        <li>Dosya Gezgini'ni açın.</li>
+        <li>Şu adrese gidin: <code>C:\Users\h7160\.gemini\antigravity\scratch\restaurant-app\</code></li>
+        <li><strong>.env.local</strong> dosyasını bulun. (Görünmüyorsa: Görünüm → Gizli öğeleri göster kutucuğunu işaretleyin)</li>
+        <li>Dosyaya sağ tıklayın → "Birlikte Aç" → "Not Defteri" seçin.</li>
+        <li>Dosya içeriği şu formatta görünür: <code>DEGISKEN_ADI=deger</code></li>
+        <li>Her satırda <code>=</code> işaretinin sol tarafı "Key", sağ tarafı "Value"dir.</li>
+      </ol>
+    </div>
+
+    <div class="sl2">Netlify'a Değişken Ekleme</div>
+    <div class="ann">
+      <div class="ann-t">📋 Netlify Panelinde Değişken Ekleme Yolu</div>
+      <ol>
+        <li>Netlify panelinde "Deploy site" butonunun hemen <strong>üstündeki</strong> bölüme bakın: <strong>"Environment variables"</strong> başlığı.</li>
+        <li><strong>"Add a variable"</strong> butonuna tıklayın.</li>
+        <li>"Key" alanına değişken adını, "Value" alanına değerini yazın.</li>
+        <li><strong>"Add variable"</strong> veya onay butonuna tıklayın.</li>
+        <li>Her değişken için bu adımı tekrarlayın.</li>
+      </ol>
+    </div>
+
+    <div class="etw">
+      <table>
+        <thead><tr><th>Key (Değişken Adı)</th><th>Value Nereden?</th><th>Açıklama</th><th>Durum</th></tr></thead>
+        <tbody>
+          <tr><td class="tc">NEXT_PUBLIC_FIREBASE_API_KEY</td><td>.env.local dosyası</td><td>Firebase JS SDK kimlik anahtarı. NEXT_PUBLIC_ ön eki tarayıcıda da okunabilmesini sağlar.</td><td><span class="br r">Zorunlu</span></td></tr>
+          <tr><td class="tc">NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN</td><td>.env.local dosyası</td><td>Giriş işlemlerinin yönlendirileceği alan adı. Genellikle <code>PROJE_ID.firebaseapp.com</code></td><td><span class="br r">Zorunlu</span></td></tr>
+          <tr><td class="tc">NEXT_PUBLIC_FIREBASE_PROJECT_ID</td><td>.env.local dosyası</td><td>Firebase proje kimliği. Örn: <code>onlinesites-8e097</code></td><td><span class="br r">Zorunlu</span></td></tr>
+          <tr><td class="tc">NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET</td><td>.env.local dosyası</td><td>Firebase Storage bucket adresi. Menü fotoğrafları burada saklanır.</td><td><span class="br r">Zorunlu</span></td></tr>
+          <tr><td class="tc">NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID</td><td>.env.local dosyası</td><td>Push bildirim gönderici numarası. FCM (Firebase Cloud Messaging) için gerekli.</td><td><span class="br r">Zorunlu</span></td></tr>
+          <tr><td class="tc">NEXT_PUBLIC_FIREBASE_APP_ID</td><td>.env.local dosyası</td><td>Firebase web uygulaması tanımlayıcısı. <code>1:XXXX:web:XXXX</code> formatında.</td><td><span class="br r">Zorunlu</span></td></tr>
+          <tr><td class="tc">NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID</td><td>.env.local dosyası</td><td>Google Analytics ölçüm kimliği. Varsa ekleyin.</td><td><span class="br y">Önerilen</span></td></tr>
+          <tr><td class="tc">NEXT_PUBLIC_VAPID_PUBLIC_KEY</td><td>.env.local dosyası</td><td>Web push şifreleme açık anahtarı. Tarayıcıya gönderilir. <code>BX...</code> ile başlar.</td><td><span class="br r">Zorunlu</span></td></tr>
+          <tr><td class="tc">VAPID_PRIVATE_KEY</td><td>.env.local dosyası</td><td>Web push şifreleme özel anahtarı. NEXT_PUBLIC_ YOK — yalnızca sunucuda okunur. Gizli tutulmalı!</td><td><span class="br r">Zorunlu</span></td></tr>
+          <tr><td class="tc">VAPID_SUBJECT</td><td>El ile girilir</td><td>Push bildirimi için iletişim adresi. Format: <code>mailto:admin@siteniz.com</code></td><td><span class="br r">Zorunlu</span></td></tr>
+          <tr><td class="tc">GEMINI_API_KEY</td><td>Google AI Studio</td><td>Garson AI (Gemini 1.5 Flash) için API anahtarı. Yoksa sistem yerel motora geçer.</td><td><span class="br o">İsteğe Bağlı</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cl tip">
+      <div class="ci2">💡</div>
+      <div class="ct">
+        <strong>NEXT_PUBLIC_ Öneki Neden Önemli?</strong>
+        Next.js'de değişken adı <code>NEXT_PUBLIC_</code> ile başlarsa hem sunucu kodunda (<code>route.ts</code>) hem de tarayıcı JavaScript'inde (<code>page.tsx</code>) okunabilir. Başlamazsa yalnızca sunucu tarafında okunur. <code>VAPID_PRIVATE_KEY</code> özellikle güvenlik nedeniyle tarayıcıya gönderilmemeli — bu yüzden NEXT_PUBLIC_ yok.
+      </div>
+    </div>
+
+    <div class="sl2">Deploy'u Başlatın</div>
+    <p style="font-size:13.5px;color:var(--tx2);margin-bottom:12px;">Tüm değişkenleri girdikten sonra sayfanın en altındaki <strong>koyu renk "Deploy [sitenizin adı]"</strong> butonuna tıklayın.</p>
+    <div class="see">
+      <div class="see-t">👁 Derleme Süreci — Canlı Takip</div>
+      <ul>
+        <li>Netlify sizi site dashboarduna atar. Üst kısımda sarı/turuncu <strong>"Building"</strong> rozeti görünür.</li>
+        <li>"Deploys" sekmesine tıklarsanız <em>canlı log</em> açılır. Log'da sırasıyla şunlar görünür:<br>
+          <code>Installing NPM packages</code> → <code>Building project</code> → <code>Next.js compilation</code> → <code>Uploading build artifacts</code></li>
+        <li>İlk derleme 3–6 dakika sürebilir.</li>
+        <li>Başarılı bitişte: Yeşil <strong>"Published"</strong> rozeti ve <code>https://XXXX.netlify.app</code> adresi görünür.</li>
+      </ul>
+    </div>
+    <div class="err">
+      <div class="err-t">🚨 Build Başarısız — Kırmızı "Deploy failed" Görünüyorsa</div>
+      <ul>
+        <li>"Deploys" sekmesinden başarısız deploy'a tıklayın → "Deploy log"a bakın.</li>
+        <li>Kırmızı satırları bulun. Genellikle <code>Error: Cannot find module</code> veya <code>Type error:</code> ile başlar.</li>
+        <li>En yaygın neden: eksik environment variable veya TypeScript hatası.</li>
+        <li>TypeScript hatası varsa: önce <strong>yerel bilgisayarda</strong> <code>npm run build</code> çalıştırarak hatayı düzeltin, push yapın.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PHASE 6: Firebase Kurallar ═══════════ -->
+<section class="phase" id="p6">
+  <div class="phh">
+    <div class="phnum">6</div>
+    <div>
+      <h2>Firebase CLI ve Güvenlik Kuralları</h2>
+      <div class="sub">Firestore veritabanı erişim kurallarını ve indekslerini yükleyin</div>
+      <div class="meta"><span class="mchip">⏱ ~8 dk</span><span class="mchip">💻 Terminal</span><span class="mchip">⚠️ Zorunlu</span></div>
+    </div>
+  </div>
+  <div class="phb">
+    <div class="cl inf">
+      <div class="ci2">📖</div>
+      <div class="ct">
+        <strong>firestore.rules Dosyası Nedir? Neden Yüklemek Gerekiyor?</strong>
+        Bu dosya, Firestore veri tabanına kimin, hangi koleksiyona, ne zaman erişebileceğini tanımlayan güvenlik kurallarıdır. Örneğin: <em>"Sipariş koleksiyonuna yalnızca giriş yapmış kullanıcılar yazabilir"</em>, <em>"Menü koleksiyonu herkese açık okunabilir ama sadece admin yazabilir"</em>. Bu kurallar Firebase'in sunucusunda çalışır — kodunuzda değil. Yüklenmezse: canlı siteden gelen TÜM istekler "<strong>PERMISSION_DENIED</strong>" hatası alır.
+      </div>
+    </div>
+
+    <ul class="sl">
+      <li class="s"><div class="snum">1</div><div class="sb2">
+        <h4>Firebase CLI Kurulumu</h4>
+        <p>PowerShell'i <strong>yönetici olarak</strong> açın: Başlat menüsünde "PowerShell" aratın, sağ tıklayın → "Yönetici olarak çalıştır" seçin.</p>
+        <div class="cb">
+          <div class="cbt"><div class="dots"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div><span class="cfn">PowerShell (Yönetici) — Firebase CLI Kurulumu</span><button class="ccp" onclick="cp(this)">Kopyala</button></div>
+          <div class="cbody"><pre><span class="cm"># Firebase araçlarını global olarak kur:</span>
+npm install <span class="fl">-g</span> firebase-tools
+
+<span class="cm"># Kurulum bitince sürümü doğrula:</span>
+firebase --version</pre></div>
+        </div>
+        <div class="see">
+          <div class="see-t">👁 npm install Çıktısı</div>
+          <div class="cb" style="margin:6px 0 0"><div class="cbody"><pre><span class="ok2">added 604 packages in 45s</span>
+<span class="ok2">134 packages are looking for funding</span>
+<span class="cm">  run `npm fund` for details</span></pre></div></div>
+        </div>
+        <div class="see">
+          <div class="see-t">👁 firebase --version Çıktısı</div>
+          <div class="cb" style="margin:6px 0 0"><div class="cbody"><pre><span class="ok2">13.12.0</span>   <span class="cm"># 13.x.x veya üstü görünmeli</span></pre></div></div>
+        </div>
+      </div></li>
+
+      <li class="s"><div class="snum">2</div><div class="sb2">
+        <h4>Firebase Hesabınıza Terminal Üzerinden Giriş Yapın</h4>
+        <div class="cb">
+          <div class="cbt"><div class="dots"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div><span class="cfn">PowerShell — Firebase Login</span><button class="ccp" onclick="cp(this)">Kopyala</button></div>
+          <div class="cbody"><pre>firebase login</pre></div>
+        </div>
+        <div class="ann">
+          <div class="ann-t">📋 Login Sürecinin Tam Adımları</div>
+          <ol>
+            <li>Terminal sorar: <em>"Allow Firebase to collect CLI and Emulator Suite usage and error reporting information? (Y/n)"</em> → <code>Y</code> yazın, Enter basın.</li>
+            <li>Terminal: <em>"Waiting for authentication..."</em> yazar. Tarayıcı otomatik açılır.</li>
+            <li>Tarayıcıda Google hesabı seçme ekranı çıkar. Firebase projenizin bağlı olduğu hesabı seçin.</li>
+            <li>"Firebase CLI wants to access your Google Account" ekranı gelir. Sayfanın altında mavi <strong>"Allow"</strong> butonuna tıklayın.</li>
+            <li>Tarayıcıda: <em>"Firebase CLI Login Successful"</em> ve <em>"You may close this window."</em> yazar.</li>
+            <li>Terminale dönün. Şu çıktı görünmeli:</li>
+          </ol>
+        </div>
+        <div class="see">
+          <div class="see-t">👁 Başarılı Login Çıktısı</div>
+          <div class="cb" style="margin:6px 0 0"><div class="cbody"><pre><span class="ok2">✔  Success! Logged in as email@gmail.com</span></pre></div></div>
+        </div>
+      </div></li>
+
+      <li class="s"><div class="snum">3</div><div class="sb2">
+        <h4>Proje Klasörüne Gidin ve Firebase Projesini Seçin</h4>
+        <div class="cb">
+          <div class="cbt"><div class="dots"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div><span class="cfn">PowerShell</span><button class="ccp" onclick="cp(this)">Kopyala</button></div>
+          <div class="cbody"><pre><span class="kw">cd</span> C:\Users\h7160\.gemini\antigravity\scratch\restaurant-app-github
+
+<span class="cm"># Hesabınızdaki Firebase projelerini listeleyin:</span>
+firebase projects:list
+
+<span class="cm"># Bu projeyi aktif olarak seçin:</span>
+firebase use onlinesites-8e097
+
+<span class="cm"># Seçimin doğruluğunu kontrol edin:</span>
+firebase use</pre></div>
+        </div>
+        <div class="see">
+          <div class="see-t">👁 Beklenen Çıktılar</div>
+          <div class="cb" style="margin:6px 0 0"><div class="cbody"><pre><span class="cm"># firebase projects:list çıktısı:</span>
+<span class="ok2">┌──────────────────┬──────────────────────┬────────────┐</span>
+<span class="ok2">│ Project Display  │ Project ID           │ Resource   │</span>
+<span class="ok2">├──────────────────┼──────────────────────┼────────────┤</span>
+<span class="ok2">│ onlinesites      │ onlinesites-8e097    │            │</span>
+<span class="ok2">└──────────────────┴──────────────────────┴────────────┘</span>
+
+<span class="cm"># firebase use onlinesites-8e097 çıktısı:</span>
+<span class="ok2">Now using project onlinesites-8e097</span>
+
+<span class="cm"># firebase use çıktısı:</span>
+<span class="ok2">Active Project: onlinesites-8e097</span></pre></div></div>
+        </div>
+      </div></li>
+
+      <li class="s"><div class="snum">4</div><div class="sb2">
+        <h4>Firestore Kurallarını ve İndeksleri Yükleyin</h4>
+        <div class="cb">
+          <div class="cbt"><div class="dots"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div><span class="cfn">PowerShell — Firestore Deploy</span><button class="ccp" onclick="cp(this)">Kopyala</button></div>
+          <div class="cbody"><pre>firebase deploy <span class="fl">--only</span> firestore</pre></div>
+        </div>
+        <div class="see">
+          <div class="see-t">👁 Tam Başarılı Çıktı</div>
+          <div class="cb" style="margin:6px 0 0"><div class="cbody"><pre><span class="ok2">===  Deploying to 'onlinesites-8e097'...</span>
+
+<span class="ok2">i  deploying firestore</span>
+<span class="ok2">i  firestore: checking firestore.rules for compilation errors...</span>
+<span class="ok2">✔  firestore: rules file firestore.rules compiled successfully</span>
+<span class="ok2">i  firestore: uploading rules firestore.rules...</span>
+<span class="ok2">✔  firestore: released rules firestore.rules to cloud.firestore</span>
+<span class="ok2">i  firestore: reading indexes from firestore.indexes.json...</span>
+<span class="ok2">i  firestore: deploying indexes...</span>
+<span class="ok2">✔  firestore: deployed indexes in firestore.indexes.json successfully</span>
+
+<span class="ok2">✔  Deploy complete!</span>
+
+<span class="ok2">Project Console: https://console.firebase.google.com/project/onlinesites-8e097/overview</span></pre></div></div>
+        </div>
+        <div class="err">
+          <div class="err-t">🚨 "Error: Cannot parse firestore rules" hatası</div>
+          <p>firestore.rules dosyasında sözdizimi hatası var. Dosyayı açıp hatalı satırı düzeltin. Ya da orijinal dosyayı kaynak projeden kopyalayın:</p>
+          <div class="cb"><div class="cbody"><pre><span class="kw">copy</span> C:\Users\h7160\.gemini\antigravity\scratch\restaurant-app\firestore.rules .\ </pre></div></div>
+        </div>
+      </div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ PHASE 7: Auth Domain ═══════════ -->
+<section class="phase" id="p7">
+  <div class="phh">
+    <div class="phnum">7</div>
+    <div>
+      <h2>Firebase Authentication Domain Yetkisi</h2>
+      <div class="sub">Netlify adresini Firebase'e tanıtmadan kimse giriş yapamaz</div>
+      <div class="meta"><span class="mchip">⏱ ~3 dk</span><span class="mchip">🌐 Tarayıcı</span><span class="mchip">⚠️ Zorunlu</span></div>
+    </div>
+  </div>
+  <div class="phb">
+    <div class="cl dng">
+      <div class="ci2">🛑</div>
+      <div class="ct"><strong>Bu Adım Atlanırsa:</strong> Tüm kullanıcılar giriş/kayıt yapmaya çalışınca "<code>auth/unauthorized-domain</code>" hatası alır. Admin paneline erişilemez. Garson paneli çalışmaz. Müşteri siparişi veremez.</div>
+    </div>
+    <ul class="sl">
+      <li class="s"><div class="snum">1</div><div class="sb2">
+        <h4>Firebase Console → Authentication → Settings</h4>
+        <p><a href="https://console.firebase.google.com/" target="_blank">console.firebase.google.com</a> adresini açın → <strong>onlinesites-8e097</strong> projesine tıklayın.</p>
+        <p>Sol menüde <strong>"Authentication"</strong> seçeneğine tıklayın (kilit simgesiyle). Açılan sayfada üst kısımdaki sekmeler: "Users", "Sign-in method", "Templates", <strong>"Settings"</strong>. <strong>Settings</strong> sekmesine tıklayın.</p>
+      </div></li>
+      <li class="s"><div class="snum">2</div><div class="sb2">
+        <h4>Authorized Domains Bölümünü Bulun</h4>
+        <p>Settings sayfasını biraz aşağı kaydırın. <strong>"Authorized domains"</strong> (Yetkili domainler) başlığını bulun. Varsayılan olarak şunlar listede vardır: <code>localhost</code>, <code>onlinesites-8e097.firebaseapp.com</code>, <code>onlinesites-8e097.web.app</code>.</p>
+        <p><strong>"Add domain"</strong> butonuna (mavi veya sağ taraftaki) tıklayın. Açılan alana Netlify adresinizi yazın:</p>
+        <div class="cb">
+          <div class="cbt"><div class="dots"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div><span class="cfn">Yetkili Domain Olarak Eklenecekler</span></div>
+          <div class="cbody"><pre><span class="cm"># Netlify'ın size verdiği adres (kendi adresinizi yazın):</span>
+<span class="vl">lezzet-kapisi.netlify.app</span>
+
+<span class="cm"># Özel domain aldıysanız bunları da ekleyin:</span>
+<span class="vl">lezzetkapisi.com</span>
+<span class="vl">www.lezzetkapisi.com</span></pre></div>
+        </div>
+        <p>Her adresi yazıp <strong>"Add"</strong> butonuna tıklayın. Liste güncellenir.</p>
+        <div class="see">
+          <div class="see-t">👁 Başarılıysa</div>
+          <p>Listenin sonuna Netlify adresiniz eklendi. Firebase'den ayrıca onay gerekmez — değişiklik anında aktif olur.</p>
+        </div>
+      </div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ PHASE 8: Admin Hesabı ═══════════ -->
+<section class="phase" id="p8">
+  <div class="phh">
+    <div class="phnum">8</div>
+    <div>
+      <h2>İlk Yönetici (Admin) Hesabını Oluşturun</h2>
+      <div class="sub">Firebase Console üzerinden admin kullanıcısı oluşturma ve rol atama</div>
+      <div class="meta"><span class="mchip">⏱ ~5 dk</span><span class="mchip">🌐 Tarayıcı</span></div>
+    </div>
+  </div>
+  <div class="phb">
+    <div class="cl inf">
+      <div class="ci2">👤</div>
+      <div class="ct"><strong>Admin Hesabı Nasıl Çalışır?</strong> Kullanıcılar Firebase Authentication'da oluşturulur. <code>users</code> Firestore koleksiyonunda da bir belge bulunur ve <code>role: "admin"</code> alanı içerir. Uygulama giriş yapan kişinin UID'sini alır, Firestore'daki <code>users/{uid}</code> belgesini okur, <code>role</code> alanı "admin"se yönetici paneline erişim verir.</div>
+    </div>
+    <ul class="sl">
+      <li class="s"><div class="snum">1</div><div class="sb2">
+        <h4>Firebase Authentication'da Kullanıcı Oluşturun</h4>
+        <p>Firebase Console → Authentication → <strong>"Users"</strong> sekmesi → <strong>"Add user"</strong> butonu (sağ üstte).</p>
+        <div class="ann">
+          <div class="ann-t">📋 "Add user" Dialog Penceresi</div>
+          <ol>
+            <li><strong>Email:</strong> Admin için kullanacağınız e-posta adresi. Örn: <code>admin@lezzetkapisi.com</code></li>
+            <li><strong>Password:</strong> Güçlü bir şifre. En az 8 karakter, büyük harf + rakam içermeli.</li>
+            <li><strong>"Add user"</strong> butonuna tıklayın.</li>
+          </ol>
+        </div>
+        <div class="see">
+          <div class="see-t">👁 Başarılıysa</div>
+          <p>Kullanıcı listesinde yeni satır oluşur. <strong>UID sütunundaki değeri kopyalayın</strong> (uzun, rastgele karakter dizisi — örn: <code>abc123def456ghi789</code>). Bir sonraki adımda gerekecek.</p>
+        </div>
+      </div></li>
+      <li class="s"><div class="snum">2</div><div class="sb2">
+        <h4>Firestore'da Admin Rolü Atayın</h4>
+        <p>Firebase Console → Sol menü → <strong>"Firestore Database"</strong> → <strong>"Data"</strong> sekmesi.</p>
+        <div class="ann">
+          <div class="ann-t">📋 Firestore'da users Koleksiyonu Oluşturma</div>
+          <ol>
+            <li>"+ Start collection" veya "collections" listesinde <code>users</code> yoksa <strong>"+ Start collection"</strong> tıklayın.</li>
+            <li>Collection ID: <code>users</code> yazın. "Next" tıklayın.</li>
+            <li>Document ID: Önceki adımda kopyaladığınız <strong>UID'yi</strong> yapıştırın. (Otomatik oluşturulan ID'yi kullanmayın!)</li>
+            <li>"+ Add field" tıklayın:</li>
+            <li>Field: <code>role</code> | Type: string | Value: <code>admin</code> → "Save" tıklayın.</li>
+            <li>Bir alan daha ekleyin: Field: <code>email</code> | Type: string | Value: admin e-posta adresiniz → "Save".</li>
+            <li>Son olarak: Field: <code>createdAt</code> | Type: timestamp | Value: şimdiki zaman (sağdaki "now" linkine tıklayın) → "Save".</li>
+          </ol>
+        </div>
+        <div class="see">
+          <div class="see-t">👁 Doğru Yapı Şöyle Görünmeli</div>
+          <div class="cb" style="margin:6px 0 0"><div class="cbody"><pre>users/                          <span class="cm"># koleksiyon</span>
+  abc123def456ghi789/           <span class="cm"># belge (UID)</span>
+    role: "admin"               <span class="cm"># string alanı</span>
+    email: "admin@..."          <span class="cm"># string alanı</span>
+    createdAt: Jun 14, 2026...  <span class="cm"># timestamp alanı</span></pre></div></div>
+        </div>
+        <div class="cl suc">
+          <div class="ci2">🎉</div>
+          <div class="ct"><strong>Tamamlandı!</strong> Artık canlı sitenizde <code>/admin/login</code> adresine gidip bu e-posta ve şifreyle giriş yapabilirsiniz. Uygulama sizi admin paneline yönlendirecektir.</div>
+        </div>
+      </div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ PHASE 9: Garson AI ═══════════ -->
+<section class="phase" id="p9">
+  <div class="phh">
+    <div class="phnum">9</div>
+    <div>
+      <h2>Garson AI — Gemini Entegrasyonu</h2>
+      <div class="sub">Yapay zeka destekli menü asistanını aktif edin</div>
+      <div class="meta"><span class="mchip">⏱ ~5 dk</span><span class="mchip">🌐 Tarayıcı</span><span class="mchip">✅ İsteğe Bağlı</span></div>
+    </div>
+  </div>
+  <div class="phb">
+    <div class="cl tip">
+      <div class="ci2">🤖</div>
+      <div class="ct"><strong>API anahtarı olmadan da çalışır:</strong> Anahtarsız sistemde Garson AI, heuristic (anahtar kelime tabanlı) motorla çalışır. "Vejetaryen yemek öner", "acısız seçenekler", "en çok satan" gibi sorulara anlamlı yanıtlar verir. Gemini AI ile yanıtlar çok daha doğal, bağlamlı ve detaylı olur. Ücretsiz kota: günlük 1500 istek — orta ölçekli restoran için yeterli.</div>
+    </div>
+    <ul class="sl">
+      <li class="s"><div class="snum">1</div><div class="sb2">
+        <h4>Google AI Studio'ya Gidin</h4>
+        <p>Yeni sekmede <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a> adresini açın. Herhangi bir Google hesabıyla giriş yapabilirsiniz.</p>
+      </div></li>
+      <li class="s"><div class="snum">2</div><div class="sb2">
+        <h4>API Key Oluşturun</h4>
+        <p>Sayfanın sol menüsünde <strong>"Get API key"</strong> seçeneğine tıklayın. Açılan sayfada mavi <strong>"Create API key"</strong> butonuna tıklayın.</p>
+        <div class="ann">
+          <div class="ann-t">📋 API Key Oluşturma Dialogu</div>
+          <ol>
+            <li>"Select a Google Cloud project" dropdown açılır. "Create API key in new project" seçin.</li>
+            <li>Birkaç saniye sonra key oluşturulur ve ekranda gösterilir: <code>AIzaSyXXXXXXXXXXXXXXXXXXXXXX</code></li>
+            <li>Sağ taraftaki <strong>kopyala ikonuna</strong> tıklayın.</li>
+            <li>Not Defteri'ne yapıştırın — bu pencereyi kapattığınızda tam key'i bir daha göremezsiniz.</li>
+          </ol>
+        </div>
+      </div></li>
+      <li class="s"><div class="snum">3</div><div class="sb2">
+        <h4>Netlify'a Anahtarı Ekleyin ve Yeniden Derleyin</h4>
+        <p>Netlify panelinde: Siteniz → <strong>Site configuration</strong> → <strong>Environment variables</strong> → <strong>"Add a variable"</strong></p>
+        <div class="cb">
+          <div class="cbt"><div class="dots"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div><span class="cfn">Netlify — Yeni ENV Değişkeni</span></div>
+          <div class="cbody"><pre><span class="ky">Key:</span>   <span class="vl">GEMINI_API_KEY</span>
+<span class="ky">Value:</span> <span class="vl">AIzaSyXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</span></pre></div>
+        </div>
+        <p>Kaydettikten sonra: Netlify → <strong>Deploys</strong> sekmesi → <strong>"Trigger deploy"</strong> → <strong>"Deploy site"</strong> tıklayın. Yeni derleme başlar, 2–3 dakika sonra Garson AI Gemini'le çalışmaya başlar.</p>
+      </div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ PHASE 10: Özel Domain ═══════════ -->
+<section class="phase" id="p10">
+  <div class="phh">
+    <div class="phnum">10</div>
+    <div>
+      <h2>Özel Domain Bağlama</h2>
+      <div class="sub">lezzetkapisi.com gibi kurumsal bir adres almak isterseniz</div>
+      <div class="meta"><span class="mchip">⏱ ~15 dk kurulum + 24–48 saat DNS yayılımı</span><span class="mchip">✅ İsteğe Bağlı</span></div>
+    </div>
+  </div>
+  <div class="phb">
+    <ul class="sl">
+      <li class="s"><div class="snum">1</div><div class="sb2">
+        <h4>Domain Satın Alın</h4>
+        <p><strong>Türkiye'deki kayıtçılar:</strong> <a href="https://www.isimtescil.net" target="_blank">isimtescil.net</a>, <a href="https://www.natro.com" target="_blank">natro.com</a>, <a href="https://www.turhost.com" target="_blank">turhost.com</a></p>
+        <p><strong>Uluslararası:</strong> <a href="https://www.namecheap.com" target="_blank">namecheap.com</a>, <a href="https://www.cloudflare.com/products/registrar/" target="_blank">cloudflare.com (Registrar)</a></p>
+        <p>Seçtiğiniz siteye gidin, arama kutusuna <code>lezzetkapisi.com</code> yazın. Müsaitse sepete ekleyin. Satın alırken adres bilgisi/fatura bilgisi istenir. Yıllık maliyet: .com için 5–20 USD arası, .com.tr için 150–300 TL arası.</p>
+      </div></li>
+      <li class="s"><div class="snum">2</div><div class="sb2">
+        <h4>Netlify'a Domain Ekleyin</h4>
+        <p>Netlify panelinde: Siteniz → <strong>Site configuration</strong> → <strong>Domain management</strong> → <strong>"Add a domain"</strong> butonu.</p>
+        <ol>
+          <li><code>lezzetkapisi.com</code> yazıp "Verify" tıklayın.</li>
+          <li>"Domain is registered and available to add" mesajı çıkınca "Add domain" tıklayın.</li>
+          <li>Netlify'ın Name Server (NS) adreslerini not alın. Genellikle şu formattadır:<br><code>dns1.p04.nsone.net</code>, <code>dns2.p04.nsone.net</code>, <code>dns3.p04.nsone.net</code>, <code>dns4.p04.nsone.net</code></li>
+        </ol>
+      </div></li>
+      <li class="s"><div class="snum">3</div><div class="sb2">
+        <h4>DNS Name Server Değişikliği Yapın</h4>
+        <p>Domain satın aldığınız platformun yönetim paneline giriş yapın. "DNS Yönetimi" veya "Name Server Ayarları" bölümünü bulun. Mevcut name server'ları silin ve Netlify'ın verdiği name server'ları girin (4 adet).</p>
+        <div class="cl inf"><div class="ci2">⏰</div><div class="ct"><strong>DNS Yayılım Süresi:</strong> Name server değişikliği 15 dakika ile 48 saat arasında dünyaya yayılır. Bu sürede eski adres çalışmaya devam eder. Netlify otomatik olarak ücretsiz SSL/TLS sertifikası oluşturur (Let's Encrypt). "Awaiting External DNS" yazısı görürseniz, DNS henüz yayılmamış demektir — bekleyin.</div></div>
+      </div></li>
+      <li class="s"><div class="snum">4</div><div class="sb2">
+        <h4>Firebase'e Domain'leri Ekleyin</h4>
+        <p>Domain aktif olduktan sonra Firebase → Authentication → Settings → Authorized domains → Her iki adresi ekleyin:</p>
+        <div class="cb">
+          <div class="cbt"><div class="dots"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div><span class="cfn">Firebase'e Eklenecek Domain'ler</span></div>
+          <div class="cbody"><pre><span class="vl">lezzetkapisi.com</span>
+<span class="vl">www.lezzetkapisi.com</span></pre></div>
+        </div>
+      </div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ PHASE 11: Test ═══════════ -->
+<section class="phase" id="p11">
+  <div class="phh">
+    <div class="phnum">11</div>
+    <div>
+      <h2>Canlı Site Tam Test Protokolü</h2>
+      <div class="sub">Her özelliği adım adım, tarayıcıdan ve mobil cihazdan test edin</div>
+      <div class="meta"><span class="mchip">⏱ ~20 dk</span><span class="mchip">🌐 Tarayıcı + Telefon</span></div>
+    </div>
+  </div>
+  <div class="phb">
+    <ul class="sl">
+      <li class="s"><div class="snum">1</div><div class="sb2">
+        <h4>Temel Yükleme Testi</h4>
+        <p>Chrome veya Firefox'ta <strong>gizli/incognito sekmede</strong> (Ctrl+Shift+N) canlı sitenizi açın. Gizli sekme kullanmak önemlidir — önbellek sorunundan arındırılmış temiz test sağlar.</p>
+        <div class="see">
+          <div class="see-t">👁 Beklenenler</div>
+          <ul>
+            <li>Ana sayfa 2–4 saniye içinde tamamen yüklenmeli.</li>
+            <li>Görseller ve fontlar doğru görünmeli.</li>
+            <li>Tarayıcı konsolunda (F12 → Console) kırmızı hata YOK.</li>
+          </ul>
+        </div>
+        <div class="err">
+          <div class="err-t">🚨 Beyaz/Boş Sayfa veya 500 Hatası Görünüyorsa</div>
+          <ul>
+            <li>F12 → Console sekmesini açın.</li>
+            <li>Kırmızı mesajları okuyun.</li>
+            <li><code>FirebaseError: Invalid API key</code> → FIREBASE_API_KEY yanlış girilmiş.</li>
+            <li><code>Cannot read properties of undefined</code> → ENV variable eksik veya yanlış isim.</li>
+            <li>Netlify → Deploys → Build log'a bakın.</li>
+          </ul>
+        </div>
+      </div></li>
+
+      <li class="s"><div class="snum">2</div><div class="sb2">
+        <h4>Müşteri Sipariş Akışı Testi</h4>
+        <ol>
+          <li>Ana sayfadan "Menü" bölümüne gidin → Ürünler listeniyor mu?</li>
+          <li>Herhangi bir ürünün "Sepete Ekle" butonuna tıklayın → Sepet sayacı artıyor mu?</li>
+          <li>Sepet ikonuna tıklayın → Ürünler listelenmiş mi?</li>
+          <li>"Siparişi Tamamla" veya ödeme adımına gidin → Masa numarası seçimi çalışıyor mu?</li>
+          <li>Test siparişi verin.</li>
+          <li>Firebase Console → Firestore → <code>orders</code> koleksiyonuna bakın → Yeni belge oluştu mu?</li>
+        </ol>
+      </div></li>
+
+      <li class="s"><div class="snum">3</div><div class="sb2">
+        <h4>Admin Panel Testi</h4>
+        <ol>
+          <li>URL'ye <code>/admin/login</code> ekleyin ve gidin.</li>
+          <li>Oluşturduğunuz admin e-posta ve şifresiyle giriş yapın.</li>
+          <li>Dashboard açılıyor mu? Sipariş sayaçları görünüyor mu?</li>
+          <li>Menü yönetimi: Yeni ürün ekleyip kaydedin → Menü sayfasında görünüyor mu?</li>
+          <li>Sipariş durumu: Test siparişinin durumunu "Hazırlanıyor"a çevirin → Kaydediliyor mu?</li>
+          <li>Garson çağırma sistemi: Test edin.</li>
+        </ol>
+      </div></li>
+
+      <li class="s"><div class="snum">4</div><div class="sb2">
+        <h4>Garson AI Testi</h4>
+        <ol>
+          <li>Menü sayfasına gidin. Sağ alt köşedeki chat balonuna tıklayın.</li>
+          <li>Şu soruları tek tek yazın ve yanıtları değerlendirin:</li>
+        </ol>
+        <div class="cb">
+          <div class="cbt"><div class="dots"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div><span class="cfn">Test Soruları</span></div>
+          <div class="cbody"><pre>"Vejetaryen seçenekleriniz var mı?"
+"En çok satan yemek hangisi?"
+"Glütensiz pizza var mı?"
+"Bugünkü kampanya nedir?"
+"100 TL bütçem var ne önerirsin?"</pre></div>
+        </div>
+        <div class="see">
+          <div class="see-t">👁 Başarılı Yanıt Kriterleri</div>
+          <ul>
+            <li>Her soruya birkaç saniye içinde yanıt gelmeli.</li>
+            <li>Yanıtlar menüdeki gerçek ürünlere atıfta bulunmalı.</li>
+            <li>GEMINI_API_KEY varsa yanıtlar akıcı ve doğal Türkçe olmalı.</li>
+            <li>API key yoksa daha basit ama yine de anlamlı yanıt gelmeli.</li>
+          </ul>
+        </div>
+      </div></li>
+
+      <li class="s"><div class="snum">5</div><div class="sb2">
+        <h4>Mobil PWA Kurulum Testi</h4>
+        <p>Android telefonda Chrome'u açın. Canlı sitenizin adresini yazın.</p>
+        <div class="ann">
+          <div class="ann-t">📋 PWA Kurulum Adımları (Android Chrome)</div>
+          <ol>
+            <li>Siteyi açın ve birkaç saniye bekleyin.</li>
+            <li>Altta veya üstte "Ana ekrana ekle" (Add to Home Screen) banner'ı çıkabilir — çıkınca tıklayın.</li>
+            <li>Çıkmazsa: Chrome menüsü (sağ üstteki 3 nokta) → "Ana ekrana ekle" seçin.</li>
+            <li>Telefon ana ekranında uygulama simgesi oluşur.</li>
+            <li>Simgeye tıklayın — tam ekran, tarayıcı çubuğu olmayan uygulama gibi açılır.</li>
+          </ol>
+        </div>
+        <div class="see">
+          <div class="see-t">👁 Başarılı PWA İşaretleri</div>
+          <ul>
+            <li>Uygulama tam ekran açılır, URL çubuğu yok.</li>
+            <li>İnternet yokken bile temel sayfalar cacheden yüklenir.</li>
+            <li>Bildirim izni istenirse "İzin ver" → Push bildirimler çalışır.</li>
+          </ul>
+        </div>
+      </div></li>
+
+      <li class="s"><div class="snum">6</div><div class="sb2">
+        <h4>Browser DevTools ile Derin Test</h4>
+        <p>Chrome'da F12'ye basın. Şu sekmeleri inceleyin:</p>
+        <div class="ann">
+          <div class="ann-t">📋 DevTools Sekmeleri ve Ne Aranacak</div>
+          <ol>
+            <li><strong>Console:</strong> Kırmızı hata yok mu? Sarı uyarılar önemli mi? Firebase bağlantı mesajları var mı?</li>
+            <li><strong>Network:</strong> Sayfa yüklenince gelen istekler listesi. Firebase Firestore'a başarılı istek gidiyor mu? (Status 200 olmalı)</li>
+            <li><strong>Application → Service Workers:</strong> Service worker aktif mi? (PWA için zorunlu) "Status: activated and running" görünmeli.</li>
+            <li><strong>Application → Manifest:</strong> <code>manifest.json</code> doğru yüklenmiş mi? PWA başlığı, rengi, ikonları görünüyor mu?</li>
+            <li><strong>Lighthouse (veya Performance sekme üzerinden):</strong> PWA skoru, performans skoru kontrol edilebilir.</li>
+          </ol>
+        </div>
+      </div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ PHASE 12: Güncelleme ═══════════ -->
+<section class="phase" id="p12">
+  <div class="phh">
+    <div class="phnum">12</div>
+    <div>
+      <h2>Sonraki Güncellemeleri Canlıya Alma</h2>
+      <div class="sub">Kod değişikliği sonrası siteyi güncellemenin rutin yolu</div>
+      <div class="meta"><span class="mchip">⏱ 2–3 dk</span><span class="mchip">💻 3 Komut</span></div>
+    </div>
+  </div>
+  <div class="phb">
+    <div class="cl suc">
+      <div class="ci2">🔄</div>
+      <div class="ct"><strong>Süper kolay güncelleme akışı:</strong> İlk kurulumu bir kez yaptıktan sonra, her güncelleme için tek yapmanız gereken 3 komut çalıştırmaktır. Netlify geri kalanını otomatik halleder.</div>
+    </div>
+    <ul class="sl">
+      <li class="s"><div class="snum">1</div><div class="sb2">
+        <h4>Değişikliklerinizi Kaydedin ve Yayınlayın</h4>
+        <div class="cb">
+          <div class="cbt"><div class="dots"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div><span class="cfn">PowerShell — Her Güncellemede Bu 3 Komutu Çalıştırın</span><button class="ccp" onclick="cp(this)">Kopyala</button></div>
+          <div class="cbody"><pre><span class="kw">cd</span> C:\Users\h7160\.gemini\antigravity\scratch\restaurant-app-github
+
+<span class="cm"># 1. Değişen her dosyayı sahneye al:</span>
+<span class="kw">git</span> add .
+
+<span class="cm"># 2. Değişikliği açıklayan bir mesajla kaydet:</span>
+<span class="cm">#    İyi commit mesajı örnekleri:</span>
+<span class="kw">git</span> commit <span class="fl">-m</span> <span class="st">"feat: yeni tatlı kategorisi eklendi"</span>
+<span class="cm"># veya:</span>
+<span class="kw">git</span> commit <span class="fl">-m</span> <span class="st">"fix: mobil sepet butonu sorunu düzeltildi"</span>
+<span class="cm"># veya:</span>
+<span class="kw">git</span> commit <span class="fl">-m</span> <span class="st">"style: ana sayfa renk paleti güncellendi"</span>
+
+<span class="cm"># 3. GitHub'a gönder (ilk pushtan farklı olarak sadece 'git push'):</span>
+<span class="kw">git</span> push</pre></div>
+        </div>
+        <div class="see">
+          <div class="see-t">👁 Push Sonrasında Otomatik Olarak Ne Olur?</div>
+          <ul>
+            <li>GitHub yeni commit'i kaydeder.</li>
+            <li>Netlify, GitHub webhook'u aracılığıyla anında haberdar olur.</li>
+            <li>Netlify yeni bir derleme başlatır (Deploy log'da görürsünüz).</li>
+            <li>1–3 dakika içinde canlı site güncellenir.</li>
+            <li>Netlify size e-posta bildirimi gönderebilir (ayarlardan aktif edilebilir).</li>
+          </ul>
+        </div>
+      </div></li>
+      <li class="s"><div class="snum">2</div><div class="sb2">
+        <h4>Firestore Kuralları Değiştiyse</h4>
+        <div class="cb">
+          <div class="cbt"><div class="dots"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div><span class="cfn">PowerShell — Sadece Kurallar Değişirse</span><button class="ccp" onclick="cp(this)">Kopyala</button></div>
+          <div class="cbody"><pre><span class="cm"># firestore.rules veya firestore.indexes.json değiştiyse:</span>
+firebase deploy <span class="fl">--only</span> firestore
+
+<span class="cm"># Sadece kurallar değiştiyse (indexler değil):</span>
+firebase deploy <span class="fl">--only</span> firestore:rules
+
+<span class="cm"># Sadece indexler değiştiyse:</span>
+firebase deploy <span class="fl">--only</span> firestore:indexes</pre></div>
+        </div>
+      </div></li>
+      <li class="s"><div class="snum">3</div><div class="sb2">
+        <h4>Hatalı Güncellemeyi Geri Alma</h4>
+        <p>Eğer bir güncelleme siteyi bozarsa Netlify'da hızla geri alabilirsiniz:</p>
+        <ol>
+          <li>Netlify → Siteniz → <strong>Deploys</strong> sekmesi</li>
+          <li>Çalışan eski deploy'u listede bulun (yeşil "Published" işaretli olan).</li>
+          <li>O deploy'a tıklayın → <strong>"Publish deploy"</strong> butonuna tıklayın.</li>
+          <li>Site anında önceki sürüme döner — yeni derleme gerekmez!</li>
+        </ol>
+        <div class="why">
+          <div class="why-t">💡 Bu Özellik Neden Değerli?</div>
+          <p>Netlify her deploy'un tam anlık görüntüsünü (snapshot) saklar. "Rollback" (geri alma) işlemi saniyeler içinde gerçekleşir. Bu yüzden canlı ortamda cesurca güncelleme yapabilirsiniz — hata olursa anında geri dönebilirsiniz.</p>
+        </div>
+      </div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ PHASE 13: Sorun Giderme ═══════════ -->
+<section class="phase" id="p13">
+  <div class="phh">
+    <div class="phnum">13</div>
+    <div>
+      <h2>Sorun Giderme — Tüm Senaryolar</h2>
+      <div class="sub">Build hatalarından Firebase izin sorunlarına kadar her şeyin çözümü</div>
+      <div class="meta"><span class="mchip">📚 Referans</span></div>
+    </div>
+  </div>
+  <div class="phb">
+    <ul class="sl">
+
+      <li class="s"><div class="snum">⚠</div><div class="sb2">
+        <h4>Netlify Build Hatası — "Cannot find module 'X'"</h4>
+        <p><strong>Belirti:</strong> Build log'da kırmızı <code>Error: Cannot find module '@/lib/firebase'</code> veya benzeri.</p>
+        <p><strong>Nedeni:</strong> Dosya yolu yanlış yazılmış veya ilgili dosya GitHub'a yüklenmemiş.</p>
+        <p><strong>Çözüm:</strong></p>
+        <div class="cb"><div class="cbody"><pre><span class="cm"># 1. Yerel bilgisayarda test edin:</span>
+npm run build
+
+<span class="cm"># 2. Tüm dosyaların Git'e eklendiğini doğrulayın:</span>
+git status
+
+<span class="cm"># 3. Eksik dosya varsa ekleyip tekrar push yapın:</span>
+git add .
+git commit <span class="fl">-m</span> <span class="st">"fix: eksik dosya eklendi"</span>
+git push</pre></div></div>
+      </div></li>
+
+      <li class="s"><div class="snum">⚠</div><div class="sb2">
+        <h4>Firebase "auth/unauthorized-domain" Hatası</h4>
+        <p><strong>Belirti:</strong> Kullanıcı giriş yapmaya çalışınca hata modal'ı çıkıyor.</p>
+        <p><strong>Nedeni:</strong> Netlify veya özel domain Firebase'in yetkili domainler listesinde yok.</p>
+        <p><strong>Çözüm:</strong> Firebase Console → Authentication → Settings → Authorized domains → "Add domain" → Netlify adresinizi ekleyin. Hemen aktif olur.</p>
+      </div></li>
+
+      <li class="s"><div class="snum">⚠</div><div class="sb2">
+        <h4>Firebase "PERMISSION_DENIED" / "Missing or insufficient permissions"</h4>
+        <p><strong>Belirti:</strong> Siparişler yüklenmiyor. Menü boş görünüyor. Konsoldaki hata: <code>FirebaseError: 7 PERMISSION_DENIED</code></p>
+        <p><strong>Nedeni:</strong> Firestore güvenlik kuralları yüklenmemiş.</p>
+        <div class="cb"><div class="cbody"><pre>firebase deploy <span class="fl">--only</span> firestore:rules</pre></div></div>
+        <p>Hala devam ederse: Firebase Console → Firestore → Rules sekmesinde kuralların güncel olduğunu doğrulayın.</p>
+      </div></li>
+
+      <li class="s"><div class="snum">⚠</div><div class="sb2">
+        <h4>Sayfa Yenilenince 404 Hatası (Client-Side Routing)</h4>
+        <p><strong>Belirti:</strong> Ana sayfa çalışıyor ama <code>/menu</code> veya <code>/admin</code> sayfası yenilenince 404.</p>
+        <p><strong>Nedeni:</strong> Next.js App Router Netlify'da özel ayar gerektirebilir.</p>
+        <p><strong>Çözüm A:</strong> <code>netlify.toml</code> dosyasında şu redirect kuralı olduğunu doğrulayın:</p>
+        <div class="cb"><div class="cbody"><pre><span class="cm"># netlify.toml içinde bu bölüm olmalı:</span>
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200</pre></div></div>
+        <p><strong>Çözüm B:</strong> Netlify panelinde: Site configuration → Build settings → Framework'ün <strong>Next.js</strong> olarak algılandığını doğrulayın.</p>
+      </div></li>
+
+      <li class="s"><div class="snum">⚠</div><div class="sb2">
+        <h4>git push Hatası — "rejected / non-fast-forward"</h4>
+        <p><strong>Belirti:</strong> <code>! [rejected] main -> main (non-fast-forward)</code></p>
+        <p><strong>Nedeni:</strong> GitHub'da sizin bilmediğiniz değişiklikler var (veya başka bir cihazdan push yapıldı).</p>
+        <div class="cb"><div class="cbody"><pre><span class="cm"># GitHub'daki değişiklikleri önce indirin:</span>
+git pull origin main
+
+<span class="cm"># Çakışma (conflict) yoksa tekrar push yapın:</span>
+git push
+
+<span class="cm"># Eğer "merge conflict" çıkarsa çakışan dosyaları</span>
+<span class="cm"># düzeltip tekrar add + commit + push yapın.</span></pre></div></div>
+      </div></li>
+
+      <li class="s"><div class="snum">⚠</div><div class="sb2">
+        <h4>Netlify Build Uzun Sürüyor veya Zaman Aşımına Uğruyor</h4>
+        <p><strong>Belirti:</strong> Build 15+ dakika sürüyor veya "Build exceeded maximum allowed runtime" hatası.</p>
+        <p><strong>Çözüm:</strong></p>
+        <ol>
+          <li>Netlify → Siteniz → Site configuration → Build settings → <strong>"Clear cache and deploy site"</strong> butonuna tıklayın. Önbellek birikmesi sorunu çözülür.</li>
+          <li>Hala devam ederse: Paket boyutu büyük olabilir. <code>package.json</code>'da kullanılmayan bağımlılıkları kaldırın.</li>
+          <li>Ücretsiz planda ayda 300 dakika build hakkı var. Bitmişse bir sonraki ayı bekleyin veya plan yükseltin.</li>
+        </ol>
+      </div></li>
+
+      <li class="s"><div class="snum">⚠</div><div class="sb2">
+        <h4>Garson AI Yanıt Vermiyor</h4>
+        <p><strong>Belirti:</strong> Chat butonuna tıklayınca mesaj gidiyor ama yanıt gelmiyor veya hata mesajı çıkıyor.</p>
+        <p><strong>Kontrol listesi:</strong></p>
+        <ul>
+          <li>GEMINI_API_KEY doğru girilmiş mi? Başında/sonunda boşluk var mı?</li>
+          <li>Günlük 1500 istek kotası dolmuş olabilir mi? (Sabah sıfırlanır)</li>
+          <li>Netlify → Functions sekmesinde API route hata loglarına bakın.</li>
+          <li>Yerel testte: <code>.env.local</code>'da GEMINI_API_KEY var mı? <code>npm run dev</code> ile test edin.</li>
+        </ul>
+      </div></li>
+
+      <li class="s"><div class="snum">⚠</div><div class="sb2">
+        <h4>firebase login Açılan Tarayıcıda "Error 400: redirect_uri_mismatch"</h4>
+        <p><strong>Nedeni:</strong> Firebase CLI sürümü eski.</p>
+        <div class="cb"><div class="cbody"><pre>npm install <span class="fl">-g</span> firebase-tools@latest
+firebase login</pre></div></div>
+      </div></li>
+
+      <li class="s"><div class="snum">⚠</div><div class="sb2">
+        <h4>Tüm Testler Geçti Ama Siparişler Admin Panelinde Görünmüyor</h4>
+        <p><strong>Nedeni:</strong> Büyük ihtimalle Firestore indeksleri yüklenmemiş.</p>
+        <p><strong>Çözüm:</strong></p>
+        <div class="cb"><div class="cbody"><pre>firebase deploy <span class="fl">--only</span> firestore:indexes</pre></div></div>
+        <p>İndeksler oluşturulurken Firebase Console → Firestore → Indexes sekmesinde "Building" durumu görünür. Birkaç dakika bekleyin. "Enabled" durumuna geçince yenileyin.</p>
+      </div></li>
+
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ PHASE 14: İzleme & Bakım ═══════════ -->
+<section class="phase" id="p14">
+  <div class="phh">
+    <div class="phnum">14</div>
+    <div>
+      <h2>İzleme, Güvenlik ve Bakım</h2>
+      <div class="sub">Sitenizi sağlıklı tutmak için düzenli yapılacaklar</div>
+      <div class="meta"><span class="mchip">📚 Referans</span></div>
+    </div>
+  </div>
+  <div class="phb">
+    <ul class="sl">
+      <li class="s"><div class="snum">📊</div><div class="sb2">
+        <h4>Netlify Analytics — Ziyaretçi Takibi</h4>
+        <p>Netlify panelinde <strong>Analytics</strong> sekmesini açın. Sayfa görüntüleme, benzersiz ziyaretçi, bant genişliği kullanımı, en çok ziyaret edilen sayfalar görünür. Ücretsiz planda 30 günlük veri saklanır. Aylık bant genişliğinizin %80'ini geçtiyse dikkatli olun.</p>
+      </div></li>
+      <li class="s"><div class="snum">📊</div><div class="sb2">
+        <h4>Firebase Console İzleme</h4>
+        <p>Firebase Console → <strong>Usage and billing</strong> (sol alt köşe) → Aylık okuma/yazma/silme sayılarını görün. Ücretsiz limitin yakınındaysanız:</p>
+        <ul>
+          <li>Admin panelinde gereksiz "realtime listener" sayısını azaltın.</li>
+          <li>Sık değişmeyen verileri (menüler) React state'de önbelleğe alın.</li>
+          <li>Gerekirse Blaze (kullandığın kadar öde) planına geçin.</li>
+        </ul>
+      </div></li>
+      <li class="s"><div class="snum">🔐</div><div class="sb2">
+        <h4>Güvenlik Kontrol Listesi</h4>
+        <ul>
+          <li>Firebase API anahtarları GitHub'da mı? → <a href="https://github.com/search?q=NEXT_PUBLIC_FIREBASE_API_KEY&type=code" target="_blank">github.com search</a>'ten kendi depunuzu kontrol edin. Varsa <strong>derhal</strong> revoke edin.</li>
+          <li>Firestore kuralları "allow read, write: if true;" şeklinde mi? → <strong>Çok tehlikeli!</strong> Herkese açık anlamına gelir. Orijinal kuralları yeniden yükleyin.</li>
+          <li>Admin şifresi güçlü mü? Firebase → Authentication → Users → Admin kullanıcısına tıklayın → "Reset password" gönderin ve güçlü bir şifre belirleyin.</li>
+          <li>Firebase Authentication'da "Email enumeration protection" aktif mi? → Authentication → Settings → User actions → işaretli olmalı.</li>
+        </ul>
+      </div></li>
+      <li class="s"><div class="snum">💾</div><div class="sb2">
+        <h4>Veri Yedekleme</h4>
+        <p>Firebase otomatik yedek almaz (ücretsiz planda). Manuel yedek için:</p>
+        <div class="cb">
+          <div class="cbt"><div class="dots"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div><span class="cfn">PowerShell — Firestore Verisi Dışa Aktar</span><button class="ccp" onclick="cp(this)">Kopyala</button></div>
+          <div class="cbody"><pre><span class="cm"># Tüm Firestore verisini yerel dosyaya aktar:</span>
+firebase firestore:export ./backup-$(Get-Date -Format "yyyyMMdd")
+
+<span class="cm"># Belirli koleksiyonu yedekle:</span>
+firebase firestore:export ./backup --collection-ids orders,menus,users</pre></div>
+        </div>
+        <p>Haftalık veya aylık olarak bunu yapmayı alışkanlık edinin. Yedekler <code>backup-TARIH</code> klasörüne kaydedilir.</p>
+      </div></li>
+      <li class="s"><div class="snum">🔄</div><div class="sb2">
+        <h4>Paket Güncellemeleri</h4>
+        <p>Ayda bir kez çalıştırın:</p>
+        <div class="cb">
+          <div class="cbt"><div class="dots"><span class="dr"></span><span class="dy"></span><span class="dg"></span></div><span class="cfn">PowerShell — Güncel Olmayan Paketleri Bul</span><button class="ccp" onclick="cp(this)">Kopyala</button></div>
+          <div class="cbody"><pre><span class="kw">cd</span> C:\Users\h7160\.gemini\antigravity\scratch\restaurant-app-github
+
+<span class="cm"># Güncel olmayan paketleri listele:</span>
+npm outdated
+
+<span class="cm"># Güvenli güncellemeler (major sürüm değişmez):</span>
+npm update
+
+<span class="cm"># Yerel test (güncelleme sonrası kırılma yok mu?):</span>
+npm run build
+npm run dev</pre></div>
+        </div>
+        <div class="cl wrn"><div class="ci2">⚠️</div><div class="ct"><strong>Major sürüm güncellemelerinde dikkat:</strong> <code>npm outdated</code>'da kırmızı renkle gösterilen paketler major güncelleme içeriyor olabilir (Next.js 14 → 15 gibi). Bunlar breaking change içerebilir. Önce changelog'u okuyun, yerel test yapın, sonra push edin.</div></div>
+      </div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ CHECKLIST ═══════════ -->
+<section class="phase" id="cl" style="border-color:rgba(34,197,94,0.14)">
+  <div class="phh" style="border-color:rgba(34,197,94,0.1)">
+    <div class="phnum" style="background:rgba(34,197,94,0.09);border-color:rgba(34,197,94,0.22);color:var(--ok)">✓</div>
+    <div>
+      <h2>Canlıya Alma Kontrol Listesi</h2>
+      <div class="sub">Tıklayarak tamamladığınız adımları işaretleyin — ilerleme otomatik hesaplanır</div>
+    </div>
+  </div>
+  <div class="phb">
+    <div class="prog-wrap">
+      <div class="prog-bar-bg"><div class="prog-bar" id="pgbar"></div></div>
+      <div class="prog-txt" id="pgtxt">0 / 25 tamamlandı</div>
+    </div>
+    <ul class="chl" id="chlist">
+      <li class="chi" onclick="toggleCh(this)"><div class="chbox">✓</div><span class="chtx">GitHub hesabı açıldı ve e-posta doğrulaması tamamlandı</span></li>
+      <li class="chi" onclick="toggleCh(this)"><div class="chbox">✓</div><span class="chtx">Netlify hesabı GitHub ile bağlantılı olarak açıldı</span></li>
+      <li class="chi" onclick="toggleCh(this)"><div class="chbox">✓</div><span class="chtx">Firebase Console'a doğru Google hesabıyla giriş yapıldı ve proje görüldü</span></li>
+      <li class="chi" onclick="toggleCh(this)"><div class="chbox">✓</div><span class="chtx">Node.js LTS indirildi ve kuruldu — <code>node --version</code> v18+ gösteriyor</span></li>
+      <li class="chi" onclick="toggleCh(this)"><div class="chbox">✓</div><span class="chtx">Git indirildi ve kuruldu — <code>git --version</code> çalışıyor</span></li>
+      <li class="chi" onclick="toggleCh(this)"><div class="chbox">✓</div><span class="chtx">Git kimliği tanımlandı (<code>user.name</code> ve <code>user.email</code>)</span></li>
+      <li class="chi" onclick="toggleCh(this)"><div class="chbox">✓</div><span class="chtx">GitHub'da <code>lezzet-kapisi</code> deposu oluşturuldu</span></li>
+      <li class="chi" onclick="toggleCh(this)"><div class="chbox">✓</div><span class="chtx"><code>git init → add → commit → branch -M main → remote add → push</code> sırayla çalıştırıldı</span></li>
+      <li class="chi" onclick="toggleCh(this)"><div class="chbox">✓</div><span class="chtx">GitHub depo sayfasında dosyalar görünüyor (src/, package.json, firestore.rules vb.)</span></li>
+      <li class="chi" onclick="toggleCh(this)"><div class="chbox">✓</div><span class="chtx">Netlify panelinde GitHub deposu seçildi ve bağlantı kuruldu</span></li>
+      <li class="chi" onclick="toggleCh(this)"><div class="chbox">✓</div><span class="chtx">Build command: <code>npm run build</code>, Publish dir: <code>.next</code> doğrulandı</span></li>
+      <li class="chi" onclick="toggleCh(this)"><div class="chbox">✓</div><span class="chtx">Tüm 10 zorunlu/önerilen ENV variable Netlify'a girildi</span></li>
+      <li class="chi" onclick="toggleCh(this)"><div class="chbox">✓</div><span class="chtx">Netlify'da "Deploy site" tıklandı ve yeşil "Published" rozeti görüldü</span></li>
+      <li class="chi" onclick="toggleCh(this)"><div class="chbox">✓</div><span class="chtx">Firebase CLI kuruldu — <code>firebase --version</code> v13+ gösteriyor</span></li>
+      <li class="chi" onclick="toggleCh(this)"><div class="chbox">✓</div><span class="chtx"><code>firebase login</code> başarıyla tamamlandı (tarayıcıda "Login Successful")</span></li>
+      <li class="chi" onclick="toggleCh(this)"><div class="chbox">✓</div><span class="chtx"><code>firebase use onlinesites-8e097</code> çalıştırıldı</span></li>
+      <li class="chi" onclick="toggleCh(this)"><div class="chbox">✓</div><span class="chtx"><code>firebase deploy --only firestore</code> "Deploy complete!" mesajıyla bitti</span></li>
+      <li class="chi" onclick="toggleCh(this)"><div class="chbox">✓</div><span class="chtx">Firebase → Authentication → Authorized domains'e Netlify adresi eklendi</span></li>
+      <li class="chi" onclick="toggleCh(this)"><div class="chbox">✓</div><span class="chtx">Firebase → Authentication → Users'da admin kullanıcısı oluşturuldu</span></li>
+      <li class="chi" onclick="toggleCh(this)"><div class="chbox">✓</div><span class="chtx">Firestore → users koleksiyonunda admin UID belgesi ve <code>role: "admin"</code> alanı oluşturuldu</span></li>
+      <li class="chi" onclick="toggleCh(this)"><div class="chbox">✓</div><span class="chtx">Canlı sitede menü sayfası açıldı, ürünler görüntülendi ve sepet çalıştı</span></li>
+      <li class="chi" onclick="toggleCh(this)"><div class="chbox">✓</div><span class="chtx">Test siparişi verildi ve Firebase Firestore'da <code>orders</code> koleksiyonunda göründü</span></li>
+      <li class="chi" onclick="toggleCh(this)"><div class="chbox">✓</div><span class="chtx">Admin paneline (<code>/admin/login</code>) giriş yapıldı ve sipariş görüntülendi</span></li>
+      <li class="chi" onclick="toggleCh(this)"><div class="chbox">✓</div><span class="chtx">(İsteğe bağlı) Gemini API Key alındı, Netlify'a eklendi ve Garson AI test edildi</span></li>
+      <li class="chi" onclick="toggleCh(this)"><div class="chbox">✓</div><span class="chtx">(İsteğe bağlı) Özel domain satın alındı, DNS ayarlandı ve Firebase'e eklendi</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ FAQ ═══════════ -->
+<section class="phase" id="faq">
+  <div class="phh">
+    <div class="phnum">?</div>
+    <div>
+      <h2>Sık Sorulan Sorular</h2>
+      <div class="sub">Başlığa tıklayarak yanıtları görüntüleyin</div>
+    </div>
+  </div>
+  <div class="phb">
+
+    <div class="fqi"><div class="fqq" onclick="toggleFaq(this)">Tüm bu platformlar gerçekten ücretsiz mi? Kredi kartı ister mi?<span class="fqar">▼</span></div>
+    <div class="fqa">Evet, hepsi tamamen ücretsiz başlanabilir. <strong>GitHub:</strong> Sınırsız public repo, kredi kartı gerektirmez. <strong>Netlify:</strong> Ücretsiz plan için kredi kartı istenmez. Aylık 100 GB bant genişliği ve 300 dakika build hakkı. <strong>Firebase:</strong> Spark planı ücretsiz, kredi kartı gerektirmez. Blaze planına geçerseniz kredi kartı gerekir ama bu isteğe bağlı. <strong>Gemini API:</strong> Ücretsiz kullanım, kota limitleri dahilinde kredi kartı gerekmez. Hiçbirinde gizli ücret yoktur.</div></div>
+
+    <div class="fqi"><div class="fqq" onclick="toggleFaq(this)">"npm run build" yerel bilgisayarda çalışıyor ama Netlify'da başarısız oluyor, neden?<span class="fqar">▼</span></div>
+    <div class="fqa">En yaygın 3 neden:<br><br>
+    <ol>
+      <li><strong>Environment variable eksik:</strong> Yerel bilgisayarda <code>.env.local</code> dosyası var ama Netlify'a girilmemiş. Her ENV değişkenini Netlify'a tek tek girin.</li>
+      <li><strong>Node sürümü farklı:</strong> Yerel Node.js v20 ama Netlify default olarak daha eski sürüm kullanabilir. Netlify → Site settings → Build settings → <strong>"Node version"</strong> alanına <code>20</code> yazın.</li>
+      <li><strong>TypeScript strict modu:</strong> Yerel build "tsconfig.json"da bazı hataları görmezden gelirken Netlify CI'da sıkı mod aktif olabilir. <code>npm run build 2>&amp;1 | head -50</code> ile ilk 50 satır hatayı görün.</li>
+    </ol></div></div>
+
+    <div class="fqi"><div class="fqq" onclick="toggleFaq(this)">Farklı bir bilgisayardan projeyi nasıl güncellerim?<span class="fqar">▼</span></div>
+    <div class="fqa">Yeni bilgisayarda şunları yapın:<br><ol>
+      <li>Git ve Node.js kurun.</li>
+      <li>GitHub'dan projeyi klonlayın: <code>git clone https://github.com/KULLANICI/lezzet-kapisi.git</code></li>
+      <li>Proje klasörüne girin: <code>cd lezzet-kapisi</code></li>
+      <li>Paketleri yükleyin: <code>npm install</code></li>
+      <li>Yeni bilgisayarda <code>.env.local</code> dosyasını oluşturun (eski bilgisayardan kopyalayın veya .env.example'ı doldurun).</li>
+      <li>Değişiklik yapın, <code>git add . && git commit -m "..." && git push</code></li>
+    </ol></div></div>
+
+    <div class="fqi"><div class="fqq" onclick="toggleFaq(this)">Projeyi Private (gizli) depo yapabilir miyim?<span class="fqar">▼</span></div>
+    <div class="fqa">Evet, Netlify'ın ücretsiz planı private depolarla da çalışır. Depo → Settings → Danger Zone → "Change repository visibility" → "Make private". Netlify'ın GitHub'a olan yetkisi private depolar için de geçerlidir. Tek dikkat: Public'den Private'a geçerseniz Netlify'ın GitHub uygulaması ayarlarında bu depoya erişim izni olduğundan emin olun.</div></div>
+
+    <div class="fqi"><div class="fqq" onclick="toggleFaq(this)">Firebase Firestore kotası dolmaya başlarsa ne yapmalıyım?<span class="fqar">▼</span></div>
+    <div class="fqa">Ücretsiz Spark planı günlük 50.000 okuma, 20.000 yazma ve 20.000 silme işlemi sunar. Kota dolmadan önce şunları yapın:<br><br>
+    <ul>
+      <li>Admin panelinde sayfayı her saniye yenilemek yerine realtime listener kullanın (kod zaten böyle yazılmış olmalı).</li>
+      <li>Menü verilerini sayfada React state'de önbelleğe alın — her bileşen yüklendiğinde Firestore'a sorgu yapmasın.</li>
+      <li>Eski/tamamlanmış siparişleri periyodik olarak <code>completed_orders</code> arşiv koleksiyonuna taşıyın.</li>
+      <li>Gerçekten çok yoğun kullanım varsa Firebase <strong>Blaze planına</strong> geçin — kullandığın kadar öde modeli, aşırı ucuz.</li>
+    </ul></div></div>
+
+    <div class="fqi"><div class="fqq" onclick="toggleFaq(this)">Yanlışlıkla .env.local dosyasını git add . ile GitHub'a yükledim, ne yapmalıyım?<span class="fqar">▼</span></div>
+    <div class="fqa">Bu ciddi bir güvenlik açığıdır. Hemen şu sırayı takip edin:<br><br>
+    <ol>
+      <li><strong>Firebase anahtarları revoke edin:</strong> Firebase Console → Project settings → Your apps → Web uygulamanız → "Regenerate key" (veya Google Cloud Console → APIs → Credentials).</li>
+      <li><strong>Gemini API key silin:</strong> Google AI Studio → API Keys → Anahtarı silin, yenisini oluşturun.</li>
+      <li><strong>VAPID anahtarlarını yeniden oluşturun:</strong> <code>npx web-push generate-vapid-keys</code></li>
+      <li><strong>GitHub deposundan dosyayı silerek temizleyin:</strong><br>
+        <code>git rm --cached .env.local</code><br>
+        <code>git commit -m "security: .env.local removed"</code><br>
+        <code>git push</code>
+      </li>
+      <li><strong>Geçmişi temizlemek için:</strong> <code>git filter-repo --path .env.local --invert-paths</code> (git-filter-repo kurulu olmalı)</li>
+      <li>Yeni anahtarları <code>.env.local</code>'a ve Netlify'ın ENV değişkenlerine girin.</li>
+    </ol></div></div>
+
+    <div class="fqi"><div class="fqq" onclick="toggleFaq(this)">Netlify yerine Vercel kullanmak istiyorum, adımlar farklı mı?<span class="fqar">▼</span></div>
+    <div class="fqa">Çok benzer. Adımlar:<br><ol>
+      <li><a href="https://vercel.com/signup" target="_blank">vercel.com/signup</a> → "Continue with GitHub" ile kaydol.</li>
+      <li>"Add New Project" → GitHub deposunu seç.</li>
+      <li>Vercel Next.js'i otomatik algılar. Build komutunu ve çıktı dizinini kendiniz ayarlamanıza gerek yok.</li>
+      <li>Environment variables bölümünü bulup tüm değişkenleri girin (aynı adımlar).</li>
+      <li>"Deploy" butonuna tıkla. Site <code>xxx.vercel.app</code> adresinde yayına girer.</li>
+    </ol>
+    <strong>Not:</strong> <code>netlify.toml</code> Vercel'de dikkate alınmaz. Bunun yerine Vercel kendi <code>vercel.json</code> formatını kullanır ama basit Next.js projeleri için yapılandırma gerekmez.</div></div>
+
+    <div class="fqi"><div class="fqq" onclick="toggleFaq(this)">Siteye çok fazla kullanıcı girerse (yoğun saatler) sistem çöker mi?<span class="fqar">▼</span></div>
+    <div class="fqa">Netlify CDN (küresel dağıtım ağı) üzerinde çalıştığı için statik dosyalar (HTML, CSS, JS) neredeyse sınırsız ölçeklenir. Firebase Firestore da Google altyapısında çalışır, otomatik ölçeklenir. Kısıtlamalar:<br><br>
+    <ul>
+      <li>Netlify ücretsiz planda aylık 100 GB bant genişliği — çok yoğun kullanımda aşılabilir.</li>
+      <li>Firebase günlük 50K okuma/20K yazma limiti — kalabalık bir restoranın normal günlük işlemleri için yeterlidir.</li>
+      <li>Netlify Functions (API routes) ücretsiz planda aylık 125K istek limiti var — Garson AI çok kullanılırsa bu limiti kontrol edin.</li>
+    </ul>
+    Büyüme halinde: Netlify Pro ($19/ay) ve Firebase Blaze (kullandığın kadar öde) ile pratik olarak sınırsız ölçeklenebilir.</div></div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>🍽️ Lezzet Kapısı PWA · Next.js 14 + Firebase + Netlify + Gemini AI</p>
+  <p style="margin-top:6px;">Bu rehber <strong>Antigravity AI</strong> tarafından hazırlanmıştır · 14 Aşama · Eksiksiz Kurulum Kılavuzu</p>
+  <p style="margin-top:6px;font-size:11.5px;color:var(--tx4)">Sorun yaşarsanız sorun giderme bölümüne (Aşama 13) bakın veya Netlify / Firebase belgelerini inceleyin.</p>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+// ── Theme Toggle ──
+const toggleBtn = document.getElementById('theme-toggle');
+if (toggleBtn) {
+  toggleBtn.addEventListener('click', () => {
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+  });
+}
+
+// ── Copy ──
+function cp(btn){
+  const pre=btn.closest('.cb').querySelector('pre');
+  navigator.clipboard.writeText(pre.innerText).then(()=>{
+    const o=btn.innerText;
+    btn.innerText='✓ Kopyalandı';btn.style.cssText='background:#22c55e;color:#fff;border-color:#22c55e';
+    setTimeout(()=>{btn.innerText=o;btn.style.cssText=''},2200);
+  });
+}
+
+// ── FAQ ──
+function toggleFaq(btn){btn.parentElement.classList.toggle('open')}
+
+// ── Detail accordion ──
+function toggleAcc(head){head.parentElement.classList.toggle('open')}
+
+// ── Checklist ──
+function toggleCh(li){
+  li.classList.toggle('done');
+  updateProgress();
+}
+function updateProgress(){
+  const items=document.querySelectorAll('#chlist .chi');
+  const done=document.querySelectorAll('#chlist .chi.done').length;
+  const total=items.length;
+  const pct=Math.round(done/total*100);
+  document.getElementById('pgbar').style.width=pct+'%';
+  document.getElementById('pgtxt').textContent=done+' / '+total+' tamamlandı — %'+pct;
+}
+
+// ── Progress bar ──
+window.addEventListener('scroll',()=>{
+  const el=document.documentElement;
+  const pct=el.scrollTop/(el.scrollHeight-el.clientHeight)*100;
+  document.getElementById('pb').style.width=pct+'%';
+});
+
+// ── Sidebar ──
+const secIds=['hero','p0','p1','p2','p3','p4','p5','p6','p7','p8','p9','p10','p11','p12','p13','p14','cl','faq'];
+const sbItems=document.querySelectorAll('.sbi');
+
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const idx=secIds.indexOf(e.target.id);
+      sbItems.forEach(n=>n.classList.remove('act'));
+      if(idx>=0&&sbItems[idx])sbItems[idx].classList.add('act');
+    }
+  });
+},{threshold:0.15});
+
+secIds.forEach(id=>{const el=document.getElementById(id);if(el)obs.observe(el)});
+
+document.querySelectorAll('.sbi').forEach(item=>{
+  item.addEventListener('click',()=>{
+    document.getElementById(item.dataset.t)?.scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
